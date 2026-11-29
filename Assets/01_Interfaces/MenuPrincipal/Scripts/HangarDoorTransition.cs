@@ -18,7 +18,7 @@ public class HangarDoorTransition : MonoBehaviour
     private float closeElapsed;
     private string pendingScenePath;
 
-    private IEnumerator Start()
+private IEnumerator Start()
     {
         if (leftDoor == null || rightDoor == null)
         {
@@ -35,13 +35,19 @@ public class HangarDoorTransition : MonoBehaviour
         yield return new WaitForSecondsRealtime(holdSeconds);
         yield return MoveDoors(-1f, openSeconds);
         opened = true;
+
+        // If the user clicked during the opening animation, close as soon as it finishes.
+        if (!string.IsNullOrEmpty(pendingScenePath))
+            BeginClose();
     }
 
-    public void CloseThenLoadScene(string scenePath)
+public void CloseThenLoadScene(string scenePath)
     {
-        if (!opened || closing || string.IsNullOrEmpty(scenePath)) return;
+        if (closing || string.IsNullOrEmpty(scenePath)) return;
+
         pendingScenePath = scenePath;
-        BeginClose();
+        if (opened)
+            BeginClose();
     }
 
     public void CloseThenQuit()

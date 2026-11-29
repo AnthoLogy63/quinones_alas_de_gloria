@@ -188,6 +188,7 @@ GameObject:
   - component: {fileID: 59691837}
   - component: {fileID: 59691836}
   - component: {fileID: 59691835}
+  - component: {fileID: 59691838}
   m_Layer: 0
   m_Name: Arte_normal
   m_TagString: Untagged
@@ -266,6 +267,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 59691833}
   m_CullTransparentMesh: 1
+--- !u!114 &59691838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 59691833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b19acbfd804da904694ebb11bcbbfdd8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LoadSceneOnClickUI
+  scenePath: Assets/01_Interfaces/Creditos/Creditos.unity
+  transition: {fileID: 32311911}
 --- !u!1 &76111369
 GameObject:
   m_ObjectHideFlags: 0
@@ -1808,6 +1823,68 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -297}
   m_SizeDelta: {x: 366, y: 489}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &900000100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 900000101}
+  - component: {fileID: 900000102}
+  m_Layer: 0
+  m_Name: AudioMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &900000101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900000100}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &900000102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2d1900dfb5b53ca944c08e4fe5cf302, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioDeMenu
+  musica: {fileID: 8300000, guid: 5a7579fefe47550ab4ce399feb4be75e, type: 3}
+  hover: {fileID: 8300000, guid: b461b330d3b65724a5838274354104dc, type: 3}
+  click: {fileID: 8300000, guid: 0a1e0a4c3ae0585490984d5190d3d405, type: 3}
+  confirmar: {fileID: 8300000, guid: 1ab0e9e50e9e53478574b64cb3883ed0, type: 3}
+  volver: {fileID: 8300000, guid: a53c085a90e752f48cdc9adc297fa520, type: 3}
+  iniciar: {fileID: 8300000, guid: ffe1c588557c5a2a878bd62228a12c5d, type: 3}
+  abrirPausa: {fileID: 8300000, guid: c986181500475620ae0617330619a082, type: 3}
+  cerrarPausa: {fileID: 8300000, guid: ab5674ec04b158aaae4f7ae8d9771630, type: 3}
+  volumenMusica: 0.2
+  volumenEfectos: 0.6
+--- !u!81 &900000103
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 582004323}
+  m_Enabled: 1
 --- !u!1 &927632440
 GameObject:
   m_ObjectHideFlags: 0
@@ -2235,7 +2312,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b19acbfd804da904694ebb11bcbbfdd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoadSceneOnClickUI
-  scenePath: Assets/02_Niveles/Nivel_00_Pruebas/PruebasAvion.unity
+  scenePath: Assets/02_Niveles/Nivel_01/Nivel_01.unity
   transition: {fileID: 32311911}
 --- !u!1 &1312228232
 GameObject:
@@ -3402,68 +3479,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2056733802}
   m_CullTransparentMesh: 1
---- !u!1 &900000100
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 900000101}
-  - component: {fileID: 900000102}
-  m_Layer: 0
-  m_Name: AudioMenu
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &900000101
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900000100}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &900000102
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900000100}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2d1900dfb5b53ca944c08e4fe5cf302, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::AudioDeMenu
-  musica: {fileID: 8300000, guid: 5a7579fefe47550ab4ce399feb4be75e, type: 3}
-  hover: {fileID: 8300000, guid: b461b330d3b65724a5838274354104dc, type: 3}
-  click: {fileID: 8300000, guid: 0a1e0a4c3ae0585490984d5190d3d405, type: 3}
-  confirmar: {fileID: 8300000, guid: 1ab0e9e50e9e53478574b64cb3883ed0, type: 3}
-  volver: {fileID: 8300000, guid: a53c085a90e752f48cdc9adc297fa520, type: 3}
-  iniciar: {fileID: 8300000, guid: ffe1c588557c5a2a878bd62228a12c5d, type: 3}
-  abrirPausa: {fileID: 8300000, guid: c986181500475620ae0617330619a082, type: 3}
-  cerrarPausa: {fileID: 8300000, guid: ab5674ec04b158aaae4f7ae8d9771630, type: 3}
-  volumenMusica: 0.2
-  volumenEfectos: 0.6
---- !u!81 &900000103
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 582004323}
-  m_Enabled: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

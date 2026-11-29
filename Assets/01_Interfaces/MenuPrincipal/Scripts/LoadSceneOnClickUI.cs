@@ -3,7 +3,7 @@ using UnityEngine.EventSystems;
 
 public class LoadSceneOnClickUI : MonoBehaviour, IPointerClickHandler
 {
-    public string scenePath = "Assets/02_Niveles/Nivel_00_Pruebas/PruebasAvion.unity";
+    public string scenePath = "Assets/02_Niveles/Nivel_01/Nivel_01.unity";
     public HangarDoorTransition transition;
 
     public void OnPointerClick(PointerEventData eventData)
