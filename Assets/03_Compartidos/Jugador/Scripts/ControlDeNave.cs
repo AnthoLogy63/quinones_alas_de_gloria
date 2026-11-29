@@ -22,6 +22,16 @@ public class ControlDeNave : MonoBehaviour
     public KeyCode teclaMorroArriba = KeyCode.UpArrow;
     public KeyCode teclaMorroAbajo = KeyCode.DownArrow;
 
+    [Header("Gravedad invertida")]
+    [Tooltip("Invierte la gravedad (el avión vuela boca abajo y cae hacia arriba). Los niveles también pueden hacerlo con InvertirGravedad() o con una ZonaDeGravedad.")]
+    public KeyCode teclaInvertirGravedad = KeyCode.G;
+    [Tooltip("Segundos mínimos entre dos inversiones hechas con la tecla.")]
+    public float enfriamientoInversion = 1f;
+    [Tooltip("Velocidad (grados/s) del giro visual al invertir la gravedad.")]
+    public float velocidadVuelco = 360f;
+    [Tooltip("Arranca el nivel con la gravedad invertida.")]
+    public bool gravedadInvertidaAlInicio = false;
+
     [Header("Motor")]
     [Tooltip("Aceleración (m/s²) a plena potencia, en la dirección del morro.")]
     public float empujeMaximo = 7f;
@@ -79,8 +89,42 @@ public class ControlDeNave : MonoBehaviour
         get
         {
             float rad = cabeceo * Mathf.Deg2Rad;
+            return new Vector3(Mathf.Cos(rad), Mathf.Sin(rad) * Signo, 0f);
+        }
+    }
+
+    /// <summary>
+    /// Con la gravedad invertida el avión cae hacia arriba y vuela boca abajo. Toda la
+    /// física se calcula en un mundo "espejo" (como si la gravedad fuera normal) y solo
+    /// se pasa al mundo real al aplicar fuerzas, así que el vuelo se comporta igual.
+    /// </summary>
+    public bool GravedadInvertida { get; private set; }
+    float Signo => GravedadInvertida ? -1f : 1f;
+    Vector3 MorroEspejo
+    {
+        get
+        {
+            float rad = cabeceo * Mathf.Deg2Rad;
             return new Vector3(Mathf.Cos(rad), Mathf.Sin(rad), 0f);
         }
+    }
+
+    /// <summary>Alterna la gravedad. El cabeceo en pantalla no cambia al invertir.</summary>
+    public void InvertirGravedad()
+    {
+        EstablecerGravedadInvertida(!GravedadInvertida);
+    }
+
+    public void EstablecerGravedadInvertida(bool invertida)
+    {
+        if (invertida == GravedadInvertida)
+            return;
+
+        GravedadInvertida = invertida;
+        // En el mundo espejo el ángulo del morro cambia de signo; en pantalla se mantiene.
+        cabeceo = -cabeceo;
+        ultimaInversion = Time.time;
+        EventosDeJuego.RaiseGravedadInvertida(invertida);
     }
     public float VelocidadAire { get; private set; }
     public bool EnTierra { get; private set; }
@@ -97,6 +141,8 @@ public class ControlDeNave : MonoBehaviour
     private bool entradaFrenos;
     private bool entradaExterna;
     private bool contactoSuelo;
+    private float ultimaInversion = -100f;
+    private float vuelcoActual;
 
     /// <summary>
     /// Sustituye al teclado (pruebas automáticas, tutoriales, repeticiones).
@@ -124,7 +170,7 @@ public class ControlDeNave : MonoBehaviour
             return;
         }
 
-        rigidBody.useGravity = true;
+        rigidBody.useGravity = false; // la gravedad la aplicamos nosotros para poder invertirla
         rigidBody.linearDamping = 0f;
         rigidBody.angularDamping = 0f;
         rigidBody.interpolation = RigidbodyInterpolation.Interpolate;
@@ -137,6 +183,8 @@ public class ControlDeNave : MonoBehaviour
 
         QuitarFriccionDeColliders();
 
+        GravedadInvertida = gravedadInvertidaAlInicio;
+        vuelcoActual = GravedadInvertida ? 180f : 0f;
         cabeceo = 0f;
         rigidBody.rotation = Quaternion.identity;
     }
@@ -165,6 +213,9 @@ public class ControlDeNave : MonoBehaviour
             entradaPotencia = AxisTeclas(teclaMasPotencia, teclaMenosPotencia);
             entradaCabeceo = AxisTeclas(teclaMorroArriba, teclaMorroAbajo);
             entradaFrenos = Input.GetKey(teclaFrenos) || Input.GetKey(KeyCode.RightShift);
+
+            if (ControlHabilitado && Input.GetKeyDown(teclaInvertirGravedad) && Time.time - ultimaInversion >= enfriamientoInversion)
+                InvertirGravedad();
         }
 
         if (audioSource == null)
@@ -198,13 +249,16 @@ public class ControlDeNave : MonoBehaviour
 
         bool mandos = ControlHabilitado;
         float pedidoPotencia = mandos ? entradaPotencia : 0f;
-        float pedidoCabeceo = mandos ? entradaCabeceo : 0f;
+        float signo = Signo;
+        // Las flechas son relativas a la pantalla: arriba siempre sube el morro en pantalla.
+        float pedidoCabeceo = mandos ? entradaCabeceo * signo : 0f;
         bool frenos = mandos && entradaFrenos;
 
         ActualizarPotencia(pedidoPotencia, dt);
 
         Vector3 v = rigidBody.linearVelocity;
         v.z = 0f;
+        v.y *= signo; // mundo espejo: aquí "arriba" es siempre contra la gravedad
         float velocidad = v.magnitude;
         VelocidadAire = velocidad;
 
@@ -213,7 +267,8 @@ public class ControlDeNave : MonoBehaviour
         float cl = CoeficienteDeSustentacion(ataque);
         EnPerdida = !EnTierra && velocidad > 3f && Mathf.Abs(ataque) > anguloDePerdida;
 
-        Vector3 aceleracion = Morro * (empujeMaximo * Potencia);
+        Vector3 morro = MorroEspejo;
+        Vector3 aceleracion = morro * (empujeMaximo * Potencia);
 
         if (velocidad > 0.5f)
         {
@@ -221,7 +276,7 @@ public class ControlDeNave : MonoBehaviour
             float v2 = velocidad * velocidad;
 
             // Sustentación: perpendicular a la trayectoria, solo si el aire entra por el morro.
-            if (Vector3.Dot(v, Morro) > 0f)
+            if (Vector3.Dot(v, morro) > 0f)
             {
                 Vector3 dirSustentacion = new Vector3(-dirV.y, dirV.x, 0f);
                 aceleracion += dirSustentacion * (coeficienteSustentacion * v2 * cl);
@@ -233,6 +288,8 @@ public class ControlDeNave : MonoBehaviour
             aceleracion -= dirV * arrastre;
         }
 
+        aceleracion.y *= signo;
+        aceleracion += Physics.gravity * signo;
         rigidBody.AddForce(aceleracion, ForceMode.Acceleration);
 
         ActualizarCabeceo(pedidoCabeceo, velocidad, trayectoria, dt);
@@ -249,7 +306,9 @@ public class ControlDeNave : MonoBehaviour
             rigidBody.linearVelocity = rigidBody.linearVelocity.normalized * limiteDeSeguridad;
 
         rigidBody.angularVelocity = Vector3.zero;
-        rigidBody.MoveRotation(Quaternion.Euler(0f, 0f, cabeceo));
+        vuelcoActual = Mathf.MoveTowards(vuelcoActual, GravedadInvertida ? 180f : 0f, velocidadVuelco * dt);
+        // Cabeceo real (en pantalla) y, al invertir, giro de 180° sobre el eje del morro.
+        rigidBody.MoveRotation(Quaternion.Euler(0f, 0f, cabeceo * signo) * Quaternion.Euler(vuelcoActual, 0f, 0f));
     }
 
     void ActualizarPotencia(float pedido, float dt)
@@ -336,7 +395,7 @@ public class ControlDeNave : MonoBehaviour
     {
         for (int i = 0; i < collision.contactCount; i++)
         {
-            if (collision.GetContact(i).normal.y > 0.6f)
+            if (collision.GetContact(i).normal.y * Signo > 0.6f)
             {
                 contactoSuelo = true;
                 return;

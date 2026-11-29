@@ -28,6 +28,7 @@ public class SeguirAvion : MonoBehaviour
     private float velocidadSuavizadoZoom;
     private float progresoZoom;
     private float alturaReferencia;
+    private ControlDeNave control;
 
     void Start()
     {
@@ -36,6 +37,9 @@ public class SeguirAvion : MonoBehaviour
             return;
 
         alturaReferencia = objetivo.position.y;
+        control = objetivo.GetComponentInChildren<ControlDeNave>();
+        if (control == null)
+            control = objetivo.GetComponentInParent<ControlDeNave>();
         float distanciaInicio = distanciaInicial > 0.1f ? distanciaInicial : 24f;
         float alturaInicio = alturaInicial;
 
@@ -103,8 +107,12 @@ public class SeguirAvion : MonoBehaviour
     float AlturaSobreElSuelo()
     {
         float masCerca = float.MaxValue;
+        if (control == null)
+            control = objetivo.GetComponentInChildren<ControlDeNave>();
+        bool invertida = control != null && control.GravedadInvertida;
+        Vector3 haciaElSuelo = invertida ? Vector3.up : Vector3.down;
         RaycastHit[] impactos = Physics.RaycastAll(
-            objetivo.position, Vector3.down, AlcanceDelSuelo, ~0, QueryTriggerInteraction.Ignore);
+            objetivo.position, haciaElSuelo, AlcanceDelSuelo, ~0, QueryTriggerInteraction.Ignore);
 
         foreach (RaycastHit impacto in impactos)
         {
@@ -116,6 +124,6 @@ public class SeguirAvion : MonoBehaviour
         if (masCerca < float.MaxValue)
             return Mathf.Max(0f, masCerca);
 
-        return Mathf.Max(0f, objetivo.position.y - alturaReferencia);
+        return Mathf.Max(0f, (objetivo.position.y - alturaReferencia) * (invertida ? -1f : 1f));
     }
 }

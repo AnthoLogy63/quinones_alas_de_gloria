@@ -125,6 +125,13 @@ public static class CrearEscenaDePruebas
         Vector3 escala = suelo.transform.localScale;
         escala.x = LargoPista;
         suelo.transform.localScale = escala;
+
+        // Techo invisible para probar la gravedad invertida (tecla G): el avion cae hacia arriba y se apoya aqui.
+        GameObject techo = new GameObject("Techo_Pruebas");
+        techo.transform.position = new Vector3(LargoPista * 0.5f, 62f, Z);
+        BoxCollider cajaTecho = techo.AddComponent<BoxCollider>();
+        cajaTecho.size = new Vector3(LargoPista + 40f, 2f, 8f);
+        techo.AddComponent<ObjetoColisionable>().tipo = TipoColision.Segura;
     }
 
     // ------------------------------------------------------------ escenario

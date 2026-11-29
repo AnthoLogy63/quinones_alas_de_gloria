@@ -35,6 +35,7 @@ public static class EventosDeJuego
     public static event Action<GameObject> EnemigoDestruido;
     public static event Action<GameObject> ObjetoRecolectado;
     public static event Action<bool> MotorCambiado;                 // encendido
+    public static event Action<bool> GravedadInvertidaCambiada;     // invertida
 
     public static void RaiseNivelIniciado() => NivelIniciado?.Invoke();
     public static void RaiseNivelCompletado(ResultadoNivel r) => NivelCompletado?.Invoke(r);
@@ -47,4 +48,5 @@ public static class EventosDeJuego
     public static void RaiseEnemigoDestruido(GameObject e) => EnemigoDestruido?.Invoke(e);
     public static void RaiseRecolectado(GameObject o) => ObjetoRecolectado?.Invoke(o);
     public static void RaiseMotor(bool encendido) => MotorCambiado?.Invoke(encendido);
+    public static void RaiseGravedadInvertida(bool invertida) => GravedadInvertidaCambiada?.Invoke(invertida);
 }
