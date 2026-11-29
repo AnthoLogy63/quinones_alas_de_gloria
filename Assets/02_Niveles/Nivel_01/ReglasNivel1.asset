@@ -16,9 +16,9 @@ MonoBehaviour:
   puntajePerdidoPorColision: 20
   maximoColisiones: 5
   invulnerabilidadTrasImpacto: 1
-  combustibleInicial: 2
+  combustibleInicial: 10
   combustibleMaximo: 100
-  consumoPorSegundo: 0
-  acumularSobrante: 0
+  consumoPorSegundo: 0.5
+  acumularSobrante: 1
   segundosSinCombustibleParaFallar: 2
   alturaMinimaFueraDeLimites: -20
