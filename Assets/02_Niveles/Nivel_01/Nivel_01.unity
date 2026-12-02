@@ -1724,7 +1724,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioDeNivel
   musica: {fileID: 8300000, guid: c0e7a64b1f735ea5bff472219dcd7f66, type: 3}
   ambiente: {fileID: 8300000, guid: 9fdaa2dbc9e350de98a79b47910b29ef, type: 3}
-  volumenMusica: 0.18
+  volumenMusica: 0.5
   volumenAmbiente: 0.08
   volumenEfectos: 0.55
   disparoJugador: {fileID: 8300000, guid: 3b67fa5a0b12507a8ed102b6ffb453d3, type: 3}
@@ -1821,6 +1821,7 @@ GameObject:
   m_Component:
   - component: {fileID: 915036320}
   - component: {fileID: 915036321}
+  - component: {fileID: 1900000001}
   m_Layer: 0
   m_Name: GestorDeNivel
   m_TagString: Untagged
@@ -3556,6 +3557,18 @@ Transform:
   - {fileID: 1836349667}
   m_Father: {fileID: 1920470974}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1900000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 915036319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b8e2d7a91c34f50a6d3e1f08c52b9a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HudDeJuego
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -1875,7 +1875,7 @@ MonoBehaviour:
   iniciar: {fileID: 8300000, guid: ffe1c588557c5a2a878bd62228a12c5d, type: 3}
   abrirPausa: {fileID: 8300000, guid: c986181500475620ae0617330619a082, type: 3}
   cerrarPausa: {fileID: 8300000, guid: ab5674ec04b158aaae4f7ae8d9771630, type: 3}
-  volumenMusica: 0.2
+  volumenMusica: 1
   volumenEfectos: 0.6
 --- !u!81 &900000103
 AudioListener:

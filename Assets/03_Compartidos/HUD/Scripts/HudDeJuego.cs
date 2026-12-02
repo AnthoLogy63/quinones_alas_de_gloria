@@ -53,12 +53,16 @@ public class HudDeJuego : MonoBehaviour
     // ---------------------------------------------------------------- UI
     private Font fuente;
     private Sprite spPanel, spBarra, spCirculo, spAro, spPergamino, spViñeta, spCristal;
+    private Sprite spPlaca, spTecla, spCuero, spPuntadaH, spPuntadaV, spBrillo, spTriangulo;
     private RectTransform raiz;
 
     private RectTransform barraCombustible, barraPotencia, rellenoProgreso, marcadorProgreso, horizonte, rotadorHorizonte;
     private Image rellenoCombustible, rellenoPotencia, destello;
     private Text txtCombustible, txtPotencia, txtPuntaje, txtVelocidad, txtAltura, txtCabeceo;
-    private Text txtAviso, txtMeta, txtAyuda;
+    private Text txtAviso, txtMeta;
+    private GameObject panelAyuda, sugerenciaAyuda;
+    private CanvasGroup grupoAyuda;
+    private float finAyuda;
     private RectTransform agujaLarga, agujaCorta;
     private float alturaMostrada;
     private readonly List<Image> remaches = new List<Image>();
@@ -133,6 +137,7 @@ public class HudDeJuego : MonoBehaviour
         meta = FindFirstObjectByType<PlataformaDeLlegada>();
         panelProgreso.SetActive(meta != null);
         tiempoInicio = Time.unscaledTime;
+        finAyuda = segundosDeAyuda > 0f ? tiempoInicio + segundosDeAyuda : 0f;
         RefrescarCasco();
     }
 
@@ -241,13 +246,16 @@ public class HudDeJuego : MonoBehaviour
         Color c = Color.white; c.a = brilloDestello * 0.9f;
         destello.color = c;
 
-        // Ayuda de controles: se apaga sola
-        if (txtAyuda != null)
+        // Ayuda de controles: aparece al empezar, se apaga sola y vuelve con H
+        if (panelAyuda != null)
         {
-            float restante = segundosDeAyuda - (Time.unscaledTime - tiempoInicio);
-            txtAyuda.gameObject.SetActive(segundosDeAyuda > 0f && restante > 0f && !capaResultado.activeSelf);
-            if (restante < 2f)
-                txtAyuda.color = new Color(Crema.r, Crema.g, Crema.b, Mathf.Clamp01(restante / 2f));
+            bool ocupado = capaResultado.activeSelf || capaPausa.activeSelf;
+            float restante = finAyuda - Time.unscaledTime;
+            bool visible = restante > 0f && !ocupado;
+            panelAyuda.SetActive(visible);
+            sugerenciaAyuda.SetActive(!visible && !ocupado);
+            if (visible)
+                grupoAyuda.alpha = Mathf.Clamp01(restante / 1.5f);
         }
 
         if (tiempoResultado > 0f && Time.unscaledTime >= tiempoResultado && !capaResultado.activeSelf)
@@ -264,6 +272,9 @@ public class HudDeJuego : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Escape) && !terminado)
             EstablecerPausa(!pausado);
+
+        if (Input.GetKeyDown(KeyCode.H) && !terminado && !pausado)
+            finAyuda = Time.unscaledTime < finAyuda ? 0f : Time.unscaledTime + 12f;
 
         if (!pausado && !terminado)
             return;
@@ -452,15 +463,16 @@ public class HudDeJuego : MonoBehaviour
     void ConstruirPuntajeYCasco()
     {
         RectTransform p = Panel(raiz, "Panel_Casco", new Vector2(0f, 1f), new Vector2(30f, -30f), new Vector2(400f, 132f));
-        Etiqueta(p, "PUNTAJE", new Vector2(24f, -16f), new Vector2(160f, 26f), TextAnchor.UpperLeft);
-        txtPuntaje = Texto(p, "100%", 54, Crema, TextAnchor.UpperRight, new Vector2(-24f, -6f), new Vector2(200f, 64f),
+        Chapa(p, "AVIÓN");
+        Etiqueta(p, "PUNTAJE", new Vector2(24f, -26f), new Vector2(160f, 26f), TextAnchor.UpperLeft);
+        txtPuntaje = Texto(p, "100%", 54, Crema, TextAnchor.UpperRight, new Vector2(-24f, -10f), new Vector2(200f, 64f),
             new Vector2(1f, 1f));
 
-        Etiqueta(p, "CASCO", new Vector2(24f, -84f), new Vector2(90f, 26f), TextAnchor.UpperLeft);
+        Etiqueta(p, "CASCO", new Vector2(24f, -88f), new Vector2(90f, 26f), TextAnchor.UpperLeft);
         for (int i = 0; i < 8; i++)
         {
             RectTransform r = Rect(p, "Casco_" + i, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f));
-            r.anchoredPosition = new Vector2(130f + i * 30f, -86f);
+            r.anchoredPosition = new Vector2(130f + i * 30f, -90f);
             r.sizeDelta = new Vector2(22f, 22f);
             Image im = r.gameObject.AddComponent<Image>();
             im.sprite = spCirculo;
@@ -473,8 +485,8 @@ public class HudDeJuego : MonoBehaviour
     {
         RectTransform p = Panel(raiz, "Panel_Progreso", new Vector2(0.5f, 1f), new Vector2(0f, -30f), new Vector2(640f, 74f));
         panelProgreso = p.gameObject;
-        Etiqueta(p, "RECORRIDO", new Vector2(24f, -10f), new Vector2(200f, 24f), TextAnchor.UpperLeft);
-        txtMeta = Texto(p, "", 22, Crema, TextAnchor.UpperRight, new Vector2(-24f, -8f), new Vector2(300f, 28f), new Vector2(1f, 1f));
+        Chapa(p, "RECORRIDO");
+        txtMeta = Texto(p, "", 22, Crema, TextAnchor.UpperRight, new Vector2(-24f, -14f), new Vector2(300f, 28f), new Vector2(1f, 1f));
 
         RectTransform pista = Rect(p, "Pista", new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f));
         pista.offsetMin = new Vector2(26f, 16f);
@@ -486,6 +498,7 @@ public class HudDeJuego : MonoBehaviour
         rellenoProgreso.offsetMin = new Vector2(2f, 2f); rellenoProgreso.offsetMax = new Vector2(-2f, -2f);
         Image rel = rellenoProgreso.gameObject.AddComponent<Image>();
         rel.sprite = spBarra; rel.type = Image.Type.Sliced; rel.color = Laton;
+        BrilloDeBarra(rellenoProgreso);
 
         marcadorProgreso = Rect(pista, "Avion", new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f));
         marcadorProgreso.sizeDelta = new Vector2(26f, 26f);
@@ -505,24 +518,26 @@ public class HudDeJuego : MonoBehaviour
 
     void ConstruirCombustibleYPotencia()
     {
-        RectTransform p = Panel(raiz, "Panel_Motor", new Vector2(0f, 0f), new Vector2(30f, 30f), new Vector2(540f, 156f));
+        RectTransform p = Panel(raiz, "Panel_Motor", new Vector2(0f, 0f), new Vector2(30f, 30f), new Vector2(540f, 166f));
+        Chapa(p, "MOTOR");
 
-        Etiqueta(p, "COMBUSTIBLE", new Vector2(24f, -14f), new Vector2(220f, 26f), TextAnchor.UpperLeft);
-        txtCombustible = Texto(p, "0.0", 32, Crema, TextAnchor.UpperRight, new Vector2(-24f, -6f), new Vector2(160f, 40f), new Vector2(1f, 1f));
-        barraCombustible = Barra(p, new Vector2(24f, -50f), 492f, 26f, out rellenoCombustible, Ambar, true);
+        Etiqueta(p, "COMBUSTIBLE", new Vector2(24f, -22f), new Vector2(220f, 26f), TextAnchor.UpperLeft);
+        txtCombustible = Texto(p, "0.0", 32, Crema, TextAnchor.UpperRight, new Vector2(-24f, -14f), new Vector2(160f, 40f), new Vector2(1f, 1f));
+        barraCombustible = Barra(p, new Vector2(24f, -54f), 492f, 26f, out rellenoCombustible, Ambar, true);
 
-        Etiqueta(p, "POTENCIA", new Vector2(24f, -92f), new Vector2(220f, 26f), TextAnchor.UpperLeft);
-        txtPotencia = Texto(p, "0%", 24, Crema, TextAnchor.UpperRight, new Vector2(-24f, -88f), new Vector2(160f, 32f), new Vector2(1f, 1f));
-        barraPotencia = Barra(p, new Vector2(24f, -120f), 492f, 16f, out rellenoPotencia, Verde, false);
+        Etiqueta(p, "POTENCIA", new Vector2(24f, -98f), new Vector2(220f, 26f), TextAnchor.UpperLeft);
+        txtPotencia = Texto(p, "0%", 24, Crema, TextAnchor.UpperRight, new Vector2(-24f, -94f), new Vector2(160f, 32f), new Vector2(1f, 1f));
+        barraPotencia = Barra(p, new Vector2(24f, -126f), 492f, 16f, out rellenoPotencia, Verde, false);
     }
 
     void ConstruirInstrumentos()
     {
-        RectTransform p = Panel(raiz, "Panel_Instrumentos", new Vector2(1f, 0f), new Vector2(-30f, 30f), new Vector2(650f, 226f));
+        RectTransform p = Panel(raiz, "Panel_Instrumentos", new Vector2(1f, 0f), new Vector2(-30f, 30f), new Vector2(650f, 240f));
+        Chapa(p, "INSTRUMENTOS");
 
         // Horizonte artificial
         RectTransform aro = Rect(p, "Horizonte", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f));
-        aro.anchoredPosition = new Vector2(22f, -20f);
+        aro.anchoredPosition = new Vector2(22f, -28f);
         aro.sizeDelta = new Vector2(150f, 150f);
         Image mascara = aro.gameObject.AddComponent<Image>();
         mascara.sprite = spCirculo;
@@ -578,6 +593,7 @@ public class HudDeJuego : MonoBehaviour
         cristal.offsetMin = cristal.offsetMax = Vector2.zero;
         Image ci = cristal.gameObject.AddComponent<Image>();
         ci.sprite = spCristal; ci.raycastTarget = false;
+        Reflejo(aro, 0.9f);
 
         RectTransform borde = Rect(p, "Aro", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f));
         borde.anchoredPosition = aro.anchoredPosition + new Vector2(-4f, 4f);
@@ -585,14 +601,14 @@ public class HudDeJuego : MonoBehaviour
         Image bi = borde.gameObject.AddComponent<Image>();
         bi.sprite = spAro; bi.color = Color.white; bi.raycastTarget = false;
 
-        txtCabeceo = Texto(p, "+0°", 22, Crema, TextAnchor.UpperCenter, new Vector2(97f, -176f), new Vector2(150f, 28f), new Vector2(0f, 1f));
+        txtCabeceo = Texto(p, "+0°", 22, Crema, TextAnchor.UpperCenter, new Vector2(97f, -186f), new Vector2(150f, 28f), new Vector2(0f, 1f));
         txtCabeceo.rectTransform.pivot = new Vector2(0.5f, 1f);
 
-        ConstruirAltimetro(p, new Vector2(196f, -20f));
+        ConstruirAltimetro(p, new Vector2(196f, -28f));
 
         // Velocidad
-        Etiqueta(p, "VELOCIDAD  km/h", new Vector2(384f, -64f), new Vector2(240f, 24f), TextAnchor.UpperLeft);
-        txtVelocidad = Texto(p, "0", 72, Crema, TextAnchor.UpperLeft, new Vector2(384f, -88f), new Vector2(240f, 84f), new Vector2(0f, 1f));
+        Etiqueta(p, "VELOCIDAD  km/h", new Vector2(384f, -78f), new Vector2(240f, 24f), TextAnchor.UpperLeft);
+        txtVelocidad = Texto(p, "0", 72, Crema, TextAnchor.UpperLeft, new Vector2(384f, -102f), new Vector2(240f, 84f), new Vector2(0f, 1f));
     }
 
     /// <summary>
@@ -645,6 +661,8 @@ public class HudDeJuego : MonoBehaviour
         Image ei = eje.gameObject.AddComponent<Image>();
         ei.sprite = spCirculo; ei.color = Laton; ei.raycastTarget = false;
 
+        Reflejo(esfera, 0.9f);
+
         // Aro de latón
         RectTransform borde = Rect(p, "AroAltimetro", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f));
         borde.anchoredPosition = pos + new Vector2(-4f, 4f);
@@ -653,7 +671,7 @@ public class HudDeJuego : MonoBehaviour
         bi.sprite = spAro; bi.raycastTarget = false;
 
         txtAltura = Texto(p, "ALTURA  0 m", 22, Crema, TextAnchor.UpperCenter,
-            new Vector2(pos.x + tam * 0.5f, -176f), new Vector2(190f, 28f), new Vector2(0f, 1f));
+            new Vector2(pos.x + tam * 0.5f, -186f), new Vector2(190f, 28f), new Vector2(0f, 1f));
         txtAltura.rectTransform.pivot = new Vector2(0.5f, 1f);
     }
 
@@ -677,11 +695,170 @@ public class HudDeJuego : MonoBehaviour
         }
     }
 
+    /// <summary>Placa de latón con el título grabado, montada sobre el borde superior del panel.</summary>
+    void Chapa(RectTransform panel, string texto)
+    {
+        RectTransform r = Rect(panel, "Chapa", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f));
+        Image im = r.gameObject.AddComponent<Image>();
+        im.sprite = spPlaca; im.type = Image.Type.Sliced; im.raycastTarget = false;
+
+        Text t = Texto(r, texto, 18, new Color(0.22f, 0.13f, 0.04f, 1f), TextAnchor.MiddleCenter, Vector2.zero, new Vector2(10f, 24f), new Vector2(0.5f, 0.5f));
+        float ancho = t.preferredWidth + 44f;
+        r.anchoredPosition = new Vector2(22f, 13f);
+        r.sizeDelta = new Vector2(ancho, 27f);
+        t.rectTransform.sizeDelta = new Vector2(ancho, 24f);
+
+        // Tornillitos a cada lado del texto
+        for (int i = 0; i < 2; i++)
+        {
+            RectTransform s = Rect(r, "Tornillo", new Vector2(i, 0.5f), new Vector2(i, 0.5f), new Vector2(0.5f, 0.5f));
+            s.anchoredPosition = new Vector2(i == 0 ? 11f : -11f, 0f);
+            s.sizeDelta = new Vector2(7f, 7f);
+            Image si = s.gameObject.AddComponent<Image>();
+            si.sprite = spCirculo; si.color = new Color(0.36f, 0.24f, 0.08f, 1f); si.raycastTarget = false;
+        }
+        Shadow sombra = r.gameObject.AddComponent<Shadow>();
+        sombra.effectColor = new Color(0f, 0f, 0f, 0.5f);
+        sombra.effectDistance = new Vector2(0f, -3f);
+    }
+
+    /// <summary>Costura de cuero alrededor de un rectángulo (líneas de puntadas en mosaico).</summary>
+    void Puntadas(RectTransform r, float margen, Color color)
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            bool horizontal = i < 2;
+            bool arriba = i == 0;
+            RectTransform l = Rect(r, "Puntadas", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f));
+            if (horizontal)
+            {
+                l.anchorMin = new Vector2(0f, arriba ? 1f : 0f); l.anchorMax = new Vector2(1f, arriba ? 1f : 0f);
+                l.offsetMin = new Vector2(margen + 4f, arriba ? -margen - 2f : margen - 2f);
+                l.offsetMax = new Vector2(-margen - 4f, arriba ? -margen + 2f : margen + 2f);
+            }
+            else
+            {
+                bool izquierda = i == 2;
+                float ax = izquierda ? 0f : 1f;
+                l.anchorMin = new Vector2(ax, 0f); l.anchorMax = new Vector2(ax, 1f);
+                l.offsetMin = new Vector2(izquierda ? margen - 2f : -margen - 2f, margen + 4f);
+                l.offsetMax = new Vector2(izquierda ? margen + 2f : -margen + 2f, -margen - 4f);
+            }
+            Image im = l.gameObject.AddComponent<Image>();
+            im.sprite = horizontal ? spPuntadaH : spPuntadaV;
+            im.type = Image.Type.Tiled;
+            im.color = color; im.raycastTarget = false;
+        }
+    }
+
+    /// <summary>Reflejo de cristal sobre un reloj.</summary>
+    void Reflejo(RectTransform padre, float alfa)
+    {
+        RectTransform r = Rect(padre, "Reflejo", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f));
+        r.offsetMin = r.offsetMax = Vector2.zero;
+        Image im = r.gameObject.AddComponent<Image>();
+        im.sprite = spBrillo; im.color = new Color(1f, 1f, 1f, alfa); im.raycastTarget = false;
+    }
+
+    /// <summary>Franja de luz en la mitad superior de una barra, para darle volumen.</summary>
+    void BrilloDeBarra(RectTransform relleno)
+    {
+        RectTransform r = Rect(relleno, "Brillo", new Vector2(0f, 0.5f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f));
+        r.offsetMin = new Vector2(1f, 0f); r.offsetMax = new Vector2(-1f, -1f);
+        Image im = r.gameObject.AddComponent<Image>();
+        im.sprite = spBarra; im.type = Image.Type.Sliced; im.color = new Color(1f, 1f, 1f, 0.22f); im.raycastTarget = false;
+    }
+
+    /// <summary>Tecla dibujada (cuerpo crema con sombra). Con texto null dibuja una flecha. Devuelve su ancho.</summary>
+    float Tecla(RectTransform fila, string texto, float x, int giroFlecha)
+    {
+        const float alto = 44f;
+        float ancho = 46f;
+        RectTransform r = Rect(fila, "Tecla", new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
+        Image im = r.gameObject.AddComponent<Image>();
+        im.sprite = spTecla; im.type = Image.Type.Sliced; im.raycastTarget = false;
+        Shadow sombra = r.gameObject.AddComponent<Shadow>();
+        sombra.effectColor = new Color(0.07f, 0.04f, 0.02f, 0.85f);
+        sombra.effectDistance = new Vector2(0f, -4f);
+
+        Color tinta = new Color(0.22f, 0.13f, 0.05f, 1f);
+        if (texto != null)
+        {
+            Text t = Texto(r, texto, 21, tinta, TextAnchor.MiddleCenter, Vector2.zero, new Vector2(10f, alto - 6f), new Vector2(0.5f, 0.5f));
+            ancho = Mathf.Max(46f, t.preferredWidth + 26f);
+            t.rectTransform.sizeDelta = new Vector2(ancho, alto - 6f);
+        }
+        else
+        {
+            RectTransform f = Rect(r, "Flecha", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f));
+            f.sizeDelta = new Vector2(20f, 20f);
+            f.localRotation = Quaternion.Euler(0f, 0f, giroFlecha);
+            Image fi = f.gameObject.AddComponent<Image>();
+            fi.sprite = spTriangulo; fi.color = tinta; fi.raycastTarget = false;
+        }
+        r.anchoredPosition = new Vector2(x, 2f);
+        r.sizeDelta = new Vector2(ancho, alto);
+        return ancho;
+    }
+
+    /// <summary>Tira de cuero cosida con las teclas de control (aparece al empezar; H la muestra u oculta).</summary>
     void ConstruirAyuda()
     {
-        txtAyuda = Texto(raiz, "D / A  potencia      Flechas arriba / abajo  morro      Shift  frenos      J / Espacio  disparar      G  gravedad      Esc  pausa",
-            22, Crema, TextAnchor.MiddleCenter, new Vector2(0f, 260f), new Vector2(1500f, 40f), new Vector2(0.5f, 0f));
-        Sombra(txtAyuda);
+        RectTransform tira = Rect(raiz, "Ayuda_Controles", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f));
+        panelAyuda = tira.gameObject;
+        tira.anchoredPosition = new Vector2(0f, 312f);
+        grupoAyuda = panelAyuda.AddComponent<CanvasGroup>();
+        grupoAyuda.blocksRaycasts = false;
+
+        Image fondo = panelAyuda.AddComponent<Image>();
+        fondo.sprite = spCuero; fondo.type = Image.Type.Sliced; fondo.raycastTarget = false;
+        Shadow sombraTira = panelAyuda.AddComponent<Shadow>();
+        sombraTira.effectColor = new Color(0f, 0f, 0f, 0.5f);
+        sombraTira.effectDistance = new Vector2(0f, -6f);
+
+        // Cada grupo: teclas y, al final, su etiqueta. "^" y "v" dibujan flechas.
+        string[][] grupos =
+        {
+            new[] { "D", "A", "Potencia" },
+            new[] { "^", "v", "Morro" },
+            new[] { "Shift", "Frenos" },
+            new[] { "J", "Espacio", "Disparar" },
+            new[] { "G", "Gravedad" },
+            new[] { "Esc", "Pausa" }
+        };
+
+        float x = 30f;
+        foreach (string[] g in grupos)
+        {
+            for (int i = 0; i < g.Length - 1; i++)
+            {
+                string k = g[i];
+                float w = k == "^" ? Tecla(tira, null, x, 0)
+                        : k == "v" ? Tecla(tira, null, x, 180)
+                        : Tecla(tira, k, x, 0);
+                x += w + 8f;
+            }
+            Text et = Texto(tira, g[g.Length - 1], 21, Crema, TextAnchor.MiddleLeft, Vector2.zero, new Vector2(10f, 30f), new Vector2(0f, 0.5f));
+            float anchoEt = et.preferredWidth + 6f;
+            et.rectTransform.anchoredPosition = new Vector2(x + 4f, 2f);
+            et.rectTransform.sizeDelta = new Vector2(anchoEt, 30f);
+            Sombra(et);
+            x += anchoEt + 38f;
+        }
+        x -= 38f - 30f;
+        tira.sizeDelta = new Vector2(x, 76f);
+        Puntadas(tira, 8f, new Color(0.96f, 0.86f, 0.62f, 0.55f));
+
+        // Recordatorio pequeño cuando la tira está oculta
+        RectTransform pista = Rect(raiz, "Ayuda_Pista", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f));
+        pista.anchoredPosition = new Vector2(0f, 292f);
+        pista.sizeDelta = new Vector2(190f, 44f);
+        sugerenciaAyuda = pista.gameObject;
+        Tecla(pista, "H", 4f, 0);
+        Text tp = Texto(pista, "Controles", 20, new Color(Crema.r, Crema.g, Crema.b, 0.85f), TextAnchor.MiddleLeft, Vector2.zero, new Vector2(120f, 30f), new Vector2(0f, 0.5f));
+        tp.rectTransform.anchoredPosition = new Vector2(62f, 2f);
+        Sombra(tp);
+        sugerenciaAyuda.SetActive(false);
     }
 
     void ConstruirCapas()
@@ -721,6 +898,7 @@ public class HudDeJuego : MonoBehaviour
         r.sizeDelta = tam;
         Image im = r.gameObject.AddComponent<Image>();
         im.sprite = spPergamino; im.type = Image.Type.Sliced; im.color = Color.white;
+        Puntadas(r, 14f, new Color(Cuero.r, Cuero.g, Cuero.b, 0.75f));
         AñadirRemaches(r, Cuero, 18f);
         return r;
     }
@@ -734,6 +912,9 @@ public class HudDeJuego : MonoBehaviour
         Image im = r.gameObject.AddComponent<Image>();
         im.sprite = spPanel; im.type = Image.Type.Sliced; im.color = Color.white;
         im.raycastTarget = false;
+        Shadow sombra = r.gameObject.AddComponent<Shadow>();
+        sombra.effectColor = new Color(0f, 0f, 0f, 0.45f);
+        sombra.effectDistance = new Vector2(0f, -6f);
         AñadirRemaches(r, Laton, 12f);
         return r;
     }
@@ -767,6 +948,7 @@ public class HudDeJuego : MonoBehaviour
         relleno = rel.gameObject.AddComponent<Image>();
         relleno.sprite = spBarra; relleno.type = Image.Type.Sliced; relleno.color = color;
         relleno.raycastTarget = false;
+        BrilloDeBarra(rel);
 
         // Las marcas van dentro del hueco de la barra, por encima del relleno.
         int cuantas = marcas ? 9 : 4;
@@ -834,13 +1016,125 @@ public class HudDeJuego : MonoBehaviour
     // =================================================================== sprites generados
     void CrearSprites()
     {
-        spPanel = Redondeado(64, 14f, 3.5f, Oliva, Laton);
+        // Paneles de instrumentos: chapa oliva con degradado y marco de latón biselado
+        spPanel = Placa(64, 14f, 4f, new Color(0.19f, 0.23f, 0.13f, 0.93f), new Color(0.07f, 0.09f, 0.05f, 0.93f),
+            new Color(0.93f, 0.76f, 0.40f, 1f), new Color(0.55f, 0.38f, 0.14f, 1f));
         spBarra = Redondeado(32, 8f, 0f, Color.white, Color.white);
         spCirculo = Redondeado(64, 32f, 0f, Color.white, Color.white);
         spAro = Redondeado(160, 80f, 5f, new Color(0f, 0f, 0f, 0f), Laton);
-        spPergamino = Redondeado(64, 16f, 6f, Pergamino, Cuero);
+        spPergamino = Placa(64, 16f, 6f, new Color(0.96f, 0.88f, 0.67f, 1f), new Color(0.88f, 0.78f, 0.55f, 1f), Cuero, Cuero);
+        // Placa de latón (títulos) y tecla (controles) y cuero (tira de ayuda)
+        spPlaca = Placa(32, 7f, 2f, new Color(0.95f, 0.79f, 0.43f, 1f), new Color(0.66f, 0.47f, 0.19f, 1f),
+            new Color(0.40f, 0.27f, 0.09f, 1f), new Color(0.30f, 0.20f, 0.07f, 1f));
+        spTecla = Placa(32, 8f, 2.5f, new Color(0.99f, 0.95f, 0.84f, 1f), new Color(0.82f, 0.74f, 0.56f, 1f),
+            new Color(0.34f, 0.22f, 0.10f, 1f), new Color(0.22f, 0.14f, 0.06f, 1f));
+        spCuero = Placa(48, 14f, 3f, new Color(0.33f, 0.20f, 0.10f, 0.96f), new Color(0.20f, 0.11f, 0.05f, 0.96f),
+            new Color(0.55f, 0.38f, 0.18f, 1f), new Color(0.13f, 0.07f, 0.03f, 1f));
+        spPuntadaH = Puntada(true);
+        spPuntadaV = Puntada(false);
+        spBrillo = Brillo(128);
+        spTriangulo = Triangulo(32);
         spViñeta = Viñeta(128);
         spCristal = Cristal(128);
+    }
+
+    /// <summary>Rectángulo redondeado con degradado vertical y bisel (luz arriba, sombra abajo).</summary>
+    static Sprite Placa(int tam, float radio, float borde, Color rellenoArriba, Color rellenoAbajo,
+                        Color bordeArriba, Color bordeAbajo)
+    {
+        Texture2D tex = new Texture2D(tam, tam, TextureFormat.RGBA32, false)
+        {
+            filterMode = FilterMode.Bilinear,
+            wrapMode = TextureWrapMode.Clamp
+        };
+        float medio = tam * 0.5f;
+        Color[] pix = new Color[tam * tam];
+        for (int y = 0; y < tam; y++)
+        {
+            float v = (y + 0.5f) / tam; // 0 abajo, 1 arriba
+            Color relleno = Color.Lerp(rellenoAbajo, rellenoArriba, v);
+            Color contorno = Color.Lerp(bordeAbajo, bordeArriba, v);
+            for (int x = 0; x < tam; x++)
+            {
+                float px = Mathf.Abs(x + 0.5f - medio) - (medio - radio);
+                float py = Mathf.Abs(y + 0.5f - medio) - (medio - radio);
+                float d = new Vector2(Mathf.Max(px, 0f), Mathf.Max(py, 0f)).magnitude
+                          + Mathf.Min(Mathf.Max(px, py), 0f) - radio;
+                float cobertura = Mathf.Clamp01(0.5f - d);
+                Color c = Color.Lerp(relleno, contorno, Mathf.Clamp01(0.5f + (d + borde)));
+                // Filo de luz justo dentro del borde, más marcado arriba
+                if (d <= -borde && d > -borde - 1.6f)
+                    c = Color.Lerp(c, Color.white, 0.16f * v);
+                c.a *= cobertura;
+                pix[y * tam + x] = c;
+            }
+        }
+        tex.SetPixels(pix);
+        tex.Apply();
+        float margen = Mathf.Ceil(radio) + 1f;
+        return Sprite.Create(tex, new Rect(0, 0, tam, tam), new Vector2(0.5f, 0.5f), 100f, 0,
+            SpriteMeshType.FullRect, new Vector4(margen, margen, margen, margen));
+    }
+
+    /// <summary>Línea de puntadas (para repetir en mosaico), como la costura de la cartera de cuero del menú.</summary>
+    static Sprite Puntada(bool horizontal)
+    {
+        int largo = 14, ancho = 4;
+        Texture2D tex = new Texture2D(horizontal ? largo : ancho, horizontal ? ancho : largo, TextureFormat.RGBA32, false)
+        {
+            filterMode = FilterMode.Point,
+            wrapMode = TextureWrapMode.Repeat
+        };
+        Color[] pix = new Color[tex.width * tex.height];
+        for (int y = 0; y < tex.height; y++)
+            for (int x = 0; x < tex.width; x++)
+            {
+                int a = horizontal ? x : y;      // a lo largo de la línea
+                int b = horizontal ? y : x;      // a lo ancho
+                bool encendido = a < 8 && (b == 1 || b == 2);
+                pix[y * tex.width + x] = encendido ? Color.white : new Color(1f, 1f, 1f, 0f);
+            }
+        tex.SetPixels(pix);
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+    }
+
+    /// <summary>Reflejo de cristal para los relojes: una elipse suave en la parte alta.</summary>
+    static Sprite Brillo(int tam)
+    {
+        Texture2D tex = new Texture2D(tam, tam, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+        Color[] pix = new Color[tam * tam];
+        for (int y = 0; y < tam; y++)
+            for (int x = 0; x < tam; x++)
+            {
+                float u = (x + 0.5f) / tam - 0.5f;
+                float v = (y + 0.5f) / tam - 0.5f;
+                float e = Mathf.Sqrt((u * u) / (0.34f * 0.34f) + ((v - 0.26f) * (v - 0.26f)) / (0.17f * 0.17f));
+                float a = Mathf.Pow(Mathf.Clamp01(1f - e), 1.6f) * 0.30f;
+                pix[y * tam + x] = new Color(1f, 1f, 1f, a);
+            }
+        tex.SetPixels(pix);
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, tam, tam), new Vector2(0.5f, 0.5f), 100f);
+    }
+
+    /// <summary>Triángulo apuntando hacia arriba (flechas de las teclas).</summary>
+    static Sprite Triangulo(int tam)
+    {
+        Texture2D tex = new Texture2D(tam, tam, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+        Color[] pix = new Color[tam * tam];
+        for (int y = 0; y < tam; y++)
+            for (int x = 0; x < tam; x++)
+            {
+                float alto = (y + 0.5f) / tam;               // 0 abajo, 1 arriba
+                float mitad = (1f - alto) * 0.5f;            // semiancho a esa altura
+                float dx = Mathf.Abs((x + 0.5f) / tam - 0.5f);
+                float cobertura = Mathf.Clamp01((mitad - dx) * tam * 0.9f + 0.5f);
+                pix[y * tam + x] = new Color(1f, 1f, 1f, alto > 0.04f && alto < 0.96f ? cobertura : 0f);
+            }
+        tex.SetPixels(pix);
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, tam, tam), new Vector2(0.5f, 0.5f), 100f);
     }
 
     /// <summary>Rectángulo redondeado con borde (distancia con signo, bordes suavizados).</summary>
