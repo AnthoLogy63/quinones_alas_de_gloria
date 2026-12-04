@@ -37,6 +37,11 @@ public static class EventosDeJuego
     public static event Action<bool> MotorCambiado;                 // encendido
     public static event Action<bool> GravedadInvertidaCambiada;     // invertida
 
+    // Segunda oportunidad (cabina en primera persona)
+    public static event Action SegundaOportunidadIniciada;
+    public static event Action<float> SegundaOportunidadProgreso;   // de 0 a 1
+    public static event Action<bool> SegundaOportunidadTerminada;   // salvado
+
     public static void RaiseNivelIniciado() => NivelIniciado?.Invoke();
     public static void RaiseNivelCompletado(ResultadoNivel r) => NivelCompletado?.Invoke(r);
     public static void RaiseNivelFallido(MotivoDerrota m) => NivelFallido?.Invoke(m);
@@ -49,4 +54,7 @@ public static class EventosDeJuego
     public static void RaiseRecolectado(GameObject o) => ObjetoRecolectado?.Invoke(o);
     public static void RaiseMotor(bool encendido) => MotorCambiado?.Invoke(encendido);
     public static void RaiseGravedadInvertida(bool invertida) => GravedadInvertidaCambiada?.Invoke(invertida);
+    public static void RaiseSegundaOportunidadIniciada() => SegundaOportunidadIniciada?.Invoke();
+    public static void RaiseSegundaOportunidadProgreso(float progreso) => SegundaOportunidadProgreso?.Invoke(progreso);
+    public static void RaiseSegundaOportunidadTerminada(bool salvado) => SegundaOportunidadTerminada?.Invoke(salvado);
 }
