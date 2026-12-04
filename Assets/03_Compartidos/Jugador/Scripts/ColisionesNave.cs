@@ -60,6 +60,17 @@ public class ColisionesNave : MonoBehaviour
         return true;
     }
 
+    /// <summary>Deja la cuenta en un valor y reactiva el daño tras una invulnerabilidad (segunda oportunidad).</summary>
+    public void Restaurar(int actuales, float segundosInvulnerable)
+    {
+        StopAllCoroutines();
+        Actuales = actuales;
+        Habilitado = true;
+        finInvulnerabilidad = Time.time + segundosInvulnerable;
+        EventosDeJuego.RaiseColisiones(Actuales, Maximo);
+        StartCoroutine(Parpadeo(segundosInvulnerable));
+    }
+
     // Retroalimentación mínima; el equipo de efectos puede reemplazarla por la suya.
     private IEnumerator Parpadeo(float duracion)
     {
