@@ -267,6 +267,10 @@ public class HudDeJuego : MonoBehaviour
 
     void ManejarTeclas()
     {
+        // La segunda oportunidad controla Time.timeScale: aquí Esc no puede pausar.
+        if (SegundaOportunidad.EnCurso)
+            return;
+
         GestorDeNivel gestor = GestorDeNivel.Instancia;
         bool terminado = capaResultado.activeSelf || tiempoResultado > 0f;
 
