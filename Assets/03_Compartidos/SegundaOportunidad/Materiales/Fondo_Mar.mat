@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Fondo_Mar
+  m_Shader: {fileID: 4800000, guid: 8fc5b4369801f104fb07e6fd76e57e30, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2910
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Olas:
+        m_Texture: {fileID: 2800000, guid: 636c4f082c187c847a6cc462fac87c00, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _MetrosPorUnidad: 10
+    - _Relieve: 2.5
+    m_Colors:
+    - _Agua: {r: 0.025, g: 0.065, b: 0.075, a: 1}
+    - _CieloAlto: {r: 0.05, g: 0.07, b: 0.09, a: 1}
+    - _CieloBajo: {r: 0.42, g: 0.26, b: 0.15, a: 1}
+    - _DireccionSol: {r: -0.24, g: 0.122, b: 0.963, a: 0}
+    - _Espuma: {r: 0.3, g: 0.27, b: 0.22, a: 1}
+    - _Sol: {r: 2.2, g: 1.5, b: 0.8, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

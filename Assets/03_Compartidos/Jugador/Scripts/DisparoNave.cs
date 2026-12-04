@@ -13,6 +13,7 @@ public class DisparoNave : MonoBehaviour
 
     private Disparador disparador;
     private ControlDeNave control;
+    private float finBloqueo;
 
     void Awake()
     {
@@ -20,8 +21,14 @@ public class DisparoNave : MonoBehaviour
         control = GetComponent<ControlDeNave>();
     }
 
+    /// <summary>Impide disparar durante unos segundos.</summary>
+    public void Bloquear(float segundos) { finBloqueo = Time.time + segundos; }
+
     void Update()
     {
+        if (Time.time < finBloqueo)
+            return;
+
         if (control != null && !control.ControlHabilitado)
             return;
 

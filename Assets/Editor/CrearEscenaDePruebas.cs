@@ -59,7 +59,7 @@ public static class CrearEscenaDePruebas
 
     static AudioClip Clip(string ruta) => AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/" + ruta);
 
-    static void ConfigurarAudio(GameObject objeto)
+    internal static void ConfigurarAudio(GameObject objeto)
     {
         AudioDeNivel audio = objeto.AddComponent<AudioDeNivel>();
         audio.musica = Clip("03_Compartidos/Audio/Musica/MUS_Combate.ogg");
@@ -75,7 +75,7 @@ public static class CrearEscenaDePruebas
         audio.derrota = Clip("01_Interfaces/NivelFallido/Audio/SFX_Nivel_Derrota.wav");
     }
 
-    static NaveJugador ConfigurarNave(Proyectil proyectil)
+    internal static NaveJugador ConfigurarNave(Proyectil proyectil)
     {
         GameObject avion = GameObject.Find("AvionRoot");
         if (avion == null)
@@ -109,7 +109,7 @@ public static class CrearEscenaDePruebas
         return nave;
     }
 
-    static void ConfigurarSuelo()
+    internal static void ConfigurarSuelo()
     {
         GameObject suelo = GameObject.Find("Ground_Collision");
         if (suelo == null)
@@ -260,20 +260,20 @@ public static class CrearEscenaDePruebas
         objeto.AddComponent<DisparadorAutomatico>().rango = rango;
     }
 
-    static void Peligroso(GameObject objeto)
+    internal static void Peligroso(GameObject objeto)
     {
         objeto.AddComponent<ObjetoColisionable>().tipo = TipoColision.Peligrosa;
         objeto.tag = ObjetoColisionable.TagPeligrosa;
     }
 
-    static Transform Grupo(Transform padre, string nombre)
+    internal static Transform Grupo(Transform padre, string nombre)
     {
         GameObject g = new GameObject(nombre);
         g.transform.SetParent(padre);
         return g.transform;
     }
 
-    static GameObject Forma(PrimitiveType tipo, string nombre, Transform padre, Vector3 posicion, Vector3 escala, Material material)
+    internal static GameObject Forma(PrimitiveType tipo, string nombre, Transform padre, Vector3 posicion, Vector3 escala, Material material)
     {
         GameObject g = GameObject.CreatePrimitive(tipo);
         g.name = nombre;
@@ -286,7 +286,7 @@ public static class CrearEscenaDePruebas
 
     // --------------------------------------------------------------- assets
 
-    static ReglasDeJuego ObtenerReglas()
+    internal static ReglasDeJuego ObtenerReglas()
     {
         ReglasDeJuego reglas = AssetDatabase.LoadAssetAtPath<ReglasDeJuego>(RutaReglas);
         if (reglas != null)
@@ -298,7 +298,7 @@ public static class CrearEscenaDePruebas
         return reglas;
     }
 
-    static Proyectil ObtenerPrefabProyectil()
+    internal static Proyectil ObtenerPrefabProyectil()
     {
         Proyectil existente = AssetDatabase.LoadAssetAtPath<Proyectil>(RutaProyectil);
         if (existente != null)
@@ -318,7 +318,7 @@ public static class CrearEscenaDePruebas
         return prefab.GetComponent<Proyectil>();
     }
 
-    static Material CrearMaterial(string nombre, Color color)
+    internal static Material CrearMaterial(string nombre, Color color)
     {
         string ruta = "Assets/02_Niveles/Nivel_00_Pruebas/Greybox/Materials/" + nombre + ".mat";
         Material m = AssetDatabase.LoadAssetAtPath<Material>(ruta);
@@ -333,7 +333,7 @@ public static class CrearEscenaDePruebas
         return m;
     }
 
-    static void AsegurarCarpeta(string carpeta)
+    internal static void AsegurarCarpeta(string carpeta)
     {
         carpeta = carpeta.Replace('\\', '/');
         if (AssetDatabase.IsValidFolder(carpeta))
