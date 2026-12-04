@@ -15,6 +15,7 @@ public class HangarDoorTransition : MonoBehaviour
 
     private bool opened;
     private bool closing;
+    public bool IsReady => opened && !closing;
     private float closeElapsed;
     private string pendingScenePath;
 

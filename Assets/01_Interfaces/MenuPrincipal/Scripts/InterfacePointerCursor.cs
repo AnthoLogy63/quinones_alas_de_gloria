@@ -31,7 +31,7 @@ public sealed class InterfacePointerCursor : MonoBehaviour
     {
         string scene = SceneManager.GetActiveScene().name;
         EventSystem events = EventSystem.current;
-        if ((scene != "MenuPrincipal" && scene != "Creditos") ||
+        if ((scene != "MenuPrincipal" && scene != "Creditos" && scene != "SeleccionNiveles") ||
             events == null || !Input.mousePresent || Cursor.lockState != CursorLockMode.None)
         {
             ShowHand(false);
