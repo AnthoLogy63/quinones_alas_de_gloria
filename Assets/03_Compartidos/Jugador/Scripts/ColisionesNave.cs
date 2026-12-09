@@ -60,6 +60,12 @@ public class ColisionesNave : MonoBehaviour
         return true;
     }
 
+    /// <summary>Hace invulnerable a la nave un rato (tonel, esquiva). No parpadea.</summary>
+    public void DarInvulnerabilidad(float segundos)
+    {
+        finInvulnerabilidad = Mathf.Max(finInvulnerabilidad, Time.time + segundos);
+    }
+
     /// <summary>Deja la cuenta en un valor y reactiva el daño tras una invulnerabilidad (segunda oportunidad).</summary>
     public void Restaurar(int actuales, float segundosInvulnerable)
     {

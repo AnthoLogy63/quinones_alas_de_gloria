@@ -27,6 +27,17 @@ public class CombustibleNave : MonoBehaviour
         EventosDeJuego.RaiseCombustible(Actual, Maximo);
     }
 
+    /// <summary>Paga un gasto puntual (acrobacias). No hace nada y devuelve false si no alcanza.</summary>
+    public bool Gastar(float cantidad)
+    {
+        if (reglas == null || Actual < cantidad)
+            return false;
+
+        Actual -= cantidad;
+        EventosDeJuego.RaiseCombustible(Actual, Maximo);
+        return true;
+    }
+
     public void Agregar(float cantidad)
     {
         Actual = Mathf.Clamp(Actual + cantidad, 0f, Maximo);

@@ -46,6 +46,8 @@ public class HudDeJuego : MonoBehaviour
     private float combustible, capacidad = 1f, combustibleMostrado;
     private bool combustibleRecibido;
     private float puntaje = 100f;
+    private int puntos;
+    private float puntosMostrados;
     private int colisiones, colisionesMax = 5;
     private float alturaBase = 1.4f;
     private float giroHorizonte;
@@ -59,7 +61,9 @@ public class HudDeJuego : MonoBehaviour
     private RectTransform barraCombustible, barraPotencia, rellenoProgreso, marcadorProgreso, horizonte, rotadorHorizonte;
     private Image rellenoCombustible, rellenoPotencia, destello;
     private Text txtCombustible, txtPotencia, txtPuntaje, txtVelocidad, txtAltura, txtCabeceo;
-    private Text txtAviso, txtMeta;
+    private Text txtAviso, txtMeta, txtPorcentaje, txtCombo, txtMandos;
+    private GameObject panelCombo;
+    private RectTransform rellenoCombo;
     private GameObject panelAyuda, sugerenciaAyuda;
     private CanvasGroup grupoAyuda;
     private float finAyuda;
@@ -93,6 +97,7 @@ public class HudDeJuego : MonoBehaviour
         ConstruirPuntajeYCasco();
         ConstruirProgreso();
         ConstruirAvisoCentral();
+        ConstruirCombo();
         ConstruirCombustibleYPotencia();
         ConstruirInstrumentos();
         ConstruirAvisosFlotantes();
@@ -109,6 +114,9 @@ public class HudDeJuego : MonoBehaviour
         EventosDeJuego.NivelFallido += AlFallar;
         EventosDeJuego.EnemigoDestruido += AlDestruirEnemigo;
         EventosDeJuego.GravedadInvertidaCambiada += AlInvertirGravedad;
+        EventosDeJuego.PuntosCambiados += AlCambiarPuntos;
+        EventosDeJuego.PuntosGanados += AlGanarPuntos;
+        EventosDeJuego.AcrobaciaRechazada += AlRechazarAcrobacia;
     }
 
     void OnDisable()
@@ -120,6 +128,9 @@ public class HudDeJuego : MonoBehaviour
         EventosDeJuego.NivelFallido -= AlFallar;
         EventosDeJuego.EnemigoDestruido -= AlDestruirEnemigo;
         EventosDeJuego.GravedadInvertidaCambiada -= AlInvertirGravedad;
+        EventosDeJuego.PuntosCambiados -= AlCambiarPuntos;
+        EventosDeJuego.PuntosGanados -= AlGanarPuntos;
+        EventosDeJuego.AcrobaciaRechazada -= AlRechazarAcrobacia;
         if (pausado)
             Time.timeScale = 1f;
     }
@@ -177,7 +188,19 @@ public class HudDeJuego : MonoBehaviour
     void AlInvertirGravedad(bool invertida)
     {
         MostrarAviso(invertida ? "GRAVEDAD INVERTIDA" : "GRAVEDAD NORMAL", Cian);
+        if (invertida && control != null && control.MandosInvertidos)
+            MostrarAviso("¡MANDOS INVERTIDOS!", Ambar);
     }
+
+    void AlCambiarPuntos(int total) { puntos = total; }
+
+    void AlGanarPuntos(string concepto, int ganados, int combo)
+    {
+        string multiplicador = combo > 1 ? "   COMBO ×" + combo : "";
+        MostrarAviso($"{concepto}   +{ganados}{multiplicador}", combo > 1 ? Ambar : Cian);
+    }
+
+    void AlRechazarAcrobacia(string motivo) { MostrarAviso(motivo, Rojo); }
 
     void AlCompletar(ResultadoNivel r)
     {
@@ -185,7 +208,8 @@ public class HudDeJuego : MonoBehaviour
         txtResultadoTitulo.text = "¡MISIÓN CUMPLIDA!";
         txtResultadoTitulo.color = Tinta;
         txtResultadoCuerpo.text =
-            $"Puntaje final:  {r.puntaje:0}%\n" +
+            $"Puntos:  {r.puntos:N0}\n" +
+            $"Integridad del avión:  {r.puntaje:0}%\n" +
             $"Impactos recibidos:  {r.colisiones} de {colisionesMax}\n" +
             $"Combustible sobrante:  {r.combustibleSobrante:0.0}";
         txtResultadoTeclas.text = "[ Enter ] Siguiente nivel     [ R ] Repetir     [ M ] Menú";
@@ -203,7 +227,7 @@ public class HudDeJuego : MonoBehaviour
             case MotivoDerrota.SinCombustible: causa = "Te quedaste sin combustible."; break;
             default: causa = "Saliste de la zona de vuelo."; break;
         }
-        txtResultadoCuerpo.text = $"{causa}\n\nImpactos:  {colisiones} de {colisionesMax}";
+        txtResultadoCuerpo.text = $"{causa}\n\nPuntos:  {puntos:N0}\nImpactos:  {colisiones} de {colisionesMax}";
         txtResultadoTeclas.text = "[ R ] Reintentar     [ M ] Menú";
     }
 
@@ -231,8 +255,15 @@ public class HudDeJuego : MonoBehaviour
         rellenoCombustible.color = colorCombustible;
         txtCombustible.color = bajo ? colorCombustible : Crema;
 
-        txtPuntaje.text = puntaje.ToString("0") + "%";
-        txtPuntaje.color = puntaje > 50f ? Crema : (puntaje > 25f ? Ambar : Rojo);
+        // Puntos: el contador rueda hasta el valor real
+        float falta = Mathf.Abs(puntos - puntosMostrados);
+        puntosMostrados = Mathf.MoveTowards(puntosMostrados, puntos, Mathf.Max(80f, falta * 5f) * dt);
+        txtPuntaje.text = Mathf.RoundToInt(puntosMostrados).ToString("N0");
+        txtPuntaje.color = falta > 1f ? Ambar : Crema;
+        txtPorcentaje.text = puntaje.ToString("0") + "%";
+        txtPorcentaje.color = puntaje > 50f ? Crema : (puntaje > 25f ? Ambar : Rojo);
+
+        ActualizarCombo();
 
         if (control != null)
             ActualizarInstrumentos(dt);
@@ -384,6 +415,23 @@ public class HudDeJuego : MonoBehaviour
 
         txtAviso.text = texto;
         txtAviso.color = color;
+
+        bool invertidos = control != null && control.MandosInvertidos;
+        txtMandos.text = invertidos ? "MANDOS INVERTIDOS" : "";
+        txtMandos.color = Parpadeo(1.2f) ? Cian : new Color(Cian.r, Cian.g, Cian.b, 0.55f);
+    }
+
+    void ActualizarCombo()
+    {
+        PuntosNave pn = nave != null ? nave.Puntos : null;
+        bool activo = pn != null && pn.Combo > 0;
+        panelCombo.SetActive(activo);
+        if (!activo)
+            return;
+
+        txtCombo.text = "COMBO  ×" + pn.Combo;
+        txtCombo.color = pn.ComboRestante < 0.3f && Parpadeo(5f) ? Rojo : Ambar;
+        rellenoCombo.anchorMax = new Vector2(pn.ComboRestante, 1f);
     }
 
     void ActualizarProgreso()
@@ -468,8 +516,10 @@ public class HudDeJuego : MonoBehaviour
     {
         RectTransform p = Panel(raiz, "Panel_Casco", new Vector2(0f, 1f), new Vector2(30f, -30f), new Vector2(400f, 132f));
         Chapa(p, "AVIÓN");
-        Etiqueta(p, "PUNTAJE", new Vector2(24f, -26f), new Vector2(160f, 26f), TextAnchor.UpperLeft);
-        txtPuntaje = Texto(p, "100%", 54, Crema, TextAnchor.UpperRight, new Vector2(-24f, -10f), new Vector2(200f, 64f),
+        Etiqueta(p, "PUNTOS", new Vector2(24f, -26f), new Vector2(160f, 26f), TextAnchor.UpperLeft);
+        txtPuntaje = Texto(p, "0", 54, Crema, TextAnchor.UpperRight, new Vector2(-24f, -10f), new Vector2(240f, 64f),
+            new Vector2(1f, 1f));
+        txtPorcentaje = Texto(p, "100%", 26, Crema, TextAnchor.UpperRight, new Vector2(-24f, -84f), new Vector2(110f, 32f),
             new Vector2(1f, 1f));
 
         Etiqueta(p, "CASCO", new Vector2(24f, -88f), new Vector2(90f, 26f), TextAnchor.UpperLeft);
@@ -514,8 +564,29 @@ public class HudDeJuego : MonoBehaviour
         mi.sprite = spCirculo; mi.color = Cuero;
     }
 
+    void ConstruirCombo()
+    {
+        RectTransform p = Panel(raiz, "Panel_Combo", new Vector2(0f, 1f), new Vector2(30f, -178f), new Vector2(400f, 58f));
+        panelCombo = p.gameObject;
+        txtCombo = Texto(p, "COMBO ×1", 28, Ambar, TextAnchor.MiddleLeft, new Vector2(24f, -6f), new Vector2(300f, 34f), new Vector2(0f, 1f));
+        Sombra(txtCombo);
+        RectTransform pista = Rect(p, "Pista", new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f));
+        pista.offsetMin = new Vector2(24f, 8f);
+        pista.offsetMax = new Vector2(-24f, 18f);
+        Image fondo = pista.gameObject.AddComponent<Image>();
+        fondo.sprite = spBarra; fondo.type = Image.Type.Sliced; fondo.color = new Color(0.04f, 0.05f, 0.03f, 1f);
+        rellenoCombo = Rect(pista, "Relleno", Vector2.zero, new Vector2(1f, 1f), Vector2.zero);
+        rellenoCombo.offsetMin = new Vector2(1f, 1f); rellenoCombo.offsetMax = new Vector2(-1f, -1f);
+        Image rel = rellenoCombo.gameObject.AddComponent<Image>();
+        rel.sprite = spBarra; rel.type = Image.Type.Sliced; rel.color = Ambar;
+        BrilloDeBarra(rellenoCombo);
+        panelCombo.SetActive(false);
+    }
+
     void ConstruirAvisoCentral()
     {
+        txtMandos = Texto(raiz, "", 30, Cian, TextAnchor.MiddleCenter, new Vector2(0f, -226f), new Vector2(700f, 40f), new Vector2(0.5f, 1f));
+        Sombra(txtMandos);
         txtAviso = Texto(raiz, "", 46, Rojo, TextAnchor.MiddleCenter, new Vector2(0f, -150f), new Vector2(900f, 70f), new Vector2(0.5f, 1f));
         Sombra(txtAviso);
     }
@@ -827,6 +898,7 @@ public class HudDeJuego : MonoBehaviour
             new[] { "^", "v", "Morro" },
             new[] { "Shift", "Frenos" },
             new[] { "J", "Espacio", "Disparar" },
+            new[] { "Q", "E", "Acrobacias" },
             new[] { "G", "Gravedad" },
             new[] { "Esc", "Pausa" }
         };

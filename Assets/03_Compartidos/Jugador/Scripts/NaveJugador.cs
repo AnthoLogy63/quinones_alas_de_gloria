@@ -17,6 +17,7 @@ public class NaveJugador : MonoBehaviour
     public CombustibleNave Combustible { get; private set; }
     public PuntajeNave Puntaje { get; private set; }
     public ColisionesNave Colisiones { get; private set; }
+    public PuntosNave Puntos { get; private set; }
 
     void Awake()
     {
@@ -25,6 +26,13 @@ public class NaveJugador : MonoBehaviour
         Combustible = GetComponent<CombustibleNave>();
         Puntaje = GetComponent<PuntajeNave>();
         Colisiones = GetComponent<ColisionesNave>();
+
+        // Se añaden solos para que los prefabs de avión existentes no tengan que cambiar.
+        Puntos = GetComponent<PuntosNave>();
+        if (Puntos == null)
+            Puntos = gameObject.AddComponent<PuntosNave>();
+        if (GetComponent<HumoDeDano>() == null)
+            gameObject.AddComponent<HumoDeDano>();
     }
 
     /// <summary>Prepara todos los sistemas para empezar un nivel.</summary>
@@ -33,6 +41,7 @@ public class NaveJugador : MonoBehaviour
         Combustible.Inicializar(reglas, combustibleInicial);
         Puntaje.Inicializar(reglas);
         Colisiones.Inicializar(reglas);
+        Puntos.Reiniciar();
         Control.ControlHabilitado = true;
         Colisiones.Habilitado = true;
     }

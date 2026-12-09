@@ -10,6 +10,8 @@ using UnityEngine;
 /// velocidad y del ángulo de ataque: en tierra hay que rodar hasta la velocidad de
 /// rotación y recién ahí levantar el morro. Con demasiado ángulo o muy poca velocidad
 /// el avión entra en pérdida y cae. Sin combustible el motor se apaga y solo planea.
+///   Acrobacias (cuestan combustible, dan puntos y se encadenan en combos):
+///   Q = tonel (giro de 360° y esquiva: invulnerable mientras gira), E = looping.
 /// </summary>
 public class ControlDeNave : MonoBehaviour
 {
@@ -31,6 +33,25 @@ public class ControlDeNave : MonoBehaviour
     public float velocidadVuelco = 360f;
     [Tooltip("Arranca el nivel con la gravedad invertida.")]
     public bool gravedadInvertidaAlInicio = false;
+    [Tooltip("Con la gravedad invertida las flechas se invierten (arriba baja el morro).")]
+    public bool invertirCabeceoConGravedad = true;
+    [Tooltip("Con la gravedad invertida D y A se invierten (D baja la potencia, A la sube).")]
+    public bool invertirPotenciaConGravedad = true;
+
+    [Header("Acrobacias - mano izquierda")]
+    public KeyCode teclaTonel = KeyCode.Q;
+    public KeyCode teclaLooping = KeyCode.E;
+    [Tooltip("Velocidad mínima para intentar una acrobacia.")]
+    public float velocidadMinimaAcrobacia = 17f;
+    [Tooltip("Combustible que cuesta cada acrobacia.")]
+    public float costoTonel = 0.8f;
+    public float costoLooping = 1.5f;
+    public float duracionTonel = 0.75f;
+    public float duracionLooping = 2.2f;
+    [Tooltip("El looping avanza hacia delante esta fracción de la velocidad (0 = círculo perfecto).")]
+    public float avanceLooping = 0.4f;
+    [Tooltip("Segundos de espera entre una acrobacia y la siguiente.")]
+    public float enfriamientoAcrobacia = 0.3f;
 
     [Header("Motor")]
     [Tooltip("Aceleración (m/s²) a plena potencia, en la dirección del morro.")]
@@ -126,6 +147,12 @@ public class ControlDeNave : MonoBehaviour
         ultimaInversion = Time.time;
         EventosDeJuego.RaiseGravedadInvertida(invertida);
     }
+    /// <summary>Acrobacia en curso (null si no hay ninguna).</summary>
+    public TipoAcrobacia? AcrobaciaActual { get; private set; }
+    /// <summary>Avance de la acrobacia en curso, de 0 a 1.</summary>
+    public float ProgresoAcrobacia { get; private set; }
+    /// <summary>true mientras los mandos están invertidos por la gravedad.</summary>
+    public bool MandosInvertidos => GravedadInvertida && (invertirCabeceoConGravedad || invertirPotenciaConGravedad);
     public float VelocidadAire { get; private set; }
     public bool EnTierra { get; private set; }
     public bool EnPerdida { get; private set; }
@@ -143,6 +170,11 @@ public class ControlDeNave : MonoBehaviour
     private bool contactoSuelo;
     private float ultimaInversion = -100f;
     private float vuelcoActual;
+    private float giroTonel;
+    private float tiempoAcrobacia;
+    private float finAcrobacia = -100f;
+    private float ultimoRechazo = -100f;
+    private float cabeceoInicioLooping, anguloVueloLooping, anguloInicialLooping, velocidadLooping;
 
     /// <summary>
     /// Sustituye al teclado (pruebas automáticas, tutoriales, repeticiones).
@@ -212,10 +244,20 @@ public class ControlDeNave : MonoBehaviour
         {
             entradaPotencia = AxisTeclas(teclaMasPotencia, teclaMenosPotencia);
             entradaCabeceo = AxisTeclas(teclaMorroArriba, teclaMorroAbajo);
+            if (GravedadInvertida)
+            {
+                if (invertirPotenciaConGravedad) entradaPotencia = -entradaPotencia;
+                if (invertirCabeceoConGravedad) entradaCabeceo = -entradaCabeceo;
+            }
             entradaFrenos = Input.GetKey(teclaFrenos) || Input.GetKey(KeyCode.RightShift);
 
-            if (ControlHabilitado && Input.GetKeyDown(teclaInvertirGravedad) && Time.time - ultimaInversion >= enfriamientoInversion)
+            if (ControlHabilitado && Input.GetKeyDown(teclaInvertirGravedad) && Time.time - ultimaInversion >= enfriamientoInversion && !AcrobaciaActual.HasValue)
                 InvertirGravedad();
+
+            if (Input.GetKeyDown(teclaTonel))
+                IntentarAcrobacia(TipoAcrobacia.Tonel);
+            if (Input.GetKeyDown(teclaLooping))
+                IntentarAcrobacia(TipoAcrobacia.Looping);
         }
 
         if (audioSource == null)
@@ -262,6 +304,12 @@ public class ControlDeNave : MonoBehaviour
         float velocidad = v.magnitude;
         VelocidadAire = velocidad;
 
+        if (ActualizarAcrobacia(dt))
+        {
+            AplicarRotacion(dt, signo); // el looping lleva el movimiento: sin aerodinámica
+            return;
+        }
+
         float trayectoria = velocidad > 0.5f ? Mathf.Atan2(v.y, v.x) * Mathf.Rad2Deg : cabeceo;
         float ataque = Mathf.DeltaAngle(trayectoria, cabeceo) + anguloCeroSustentacion;
         float cl = CoeficienteDeSustentacion(ataque);
@@ -302,13 +350,126 @@ public class ControlDeNave : MonoBehaviour
             rigidBody.linearVelocity = vel;
         }
 
+        AplicarRotacion(dt, signo);
+    }
+
+    void AplicarRotacion(float dt, float signo)
+    {
         if (rigidBody.linearVelocity.magnitude > limiteDeSeguridad)
             rigidBody.linearVelocity = rigidBody.linearVelocity.normalized * limiteDeSeguridad;
 
         rigidBody.angularVelocity = Vector3.zero;
         vuelcoActual = Mathf.MoveTowards(vuelcoActual, GravedadInvertida ? 180f : 0f, velocidadVuelco * dt);
-        // Cabeceo real (en pantalla) y, al invertir, giro de 180° sobre el eje del morro.
-        rigidBody.MoveRotation(Quaternion.Euler(0f, 0f, cabeceo * signo) * Quaternion.Euler(vuelcoActual, 0f, 0f));
+        // Cabeceo real (en pantalla) y, al invertir, giro de 180° sobre el eje del morro (más el tonel).
+        rigidBody.MoveRotation(Quaternion.Euler(0f, 0f, cabeceo * signo) * Quaternion.Euler(vuelcoActual + giroTonel, 0f, 0f));
+    }
+
+    // ------------------------------------------------------------------ acrobacias
+    /// <summary>Inicia una acrobacia si hay velocidad, combustible y la nave está en el aire.</summary>
+    public bool IntentarAcrobacia(TipoAcrobacia tipo)
+    {
+        if (!ControlHabilitado || AcrobaciaActual.HasValue || Time.time < finAcrobacia + enfriamientoAcrobacia)
+            return false;
+
+        if (EnTierra)
+            return Rechazar("DESPEGA PRIMERO");
+        if (EnPerdida || VelocidadAire < velocidadMinimaAcrobacia)
+            return Rechazar("MUY LENTO PARA ACROBACIAS");
+
+        float costo = tipo == TipoAcrobacia.Looping ? costoLooping : costoTonel;
+        if (combustible != null && !combustible.Gastar(costo))
+            return Rechazar("SIN COMBUSTIBLE PARA ACROBACIAS");
+
+        AcrobaciaActual = tipo;
+        tiempoAcrobacia = 0f;
+        ProgresoAcrobacia = 0f;
+
+        if (tipo == TipoAcrobacia.Tonel)
+        {
+            // Esquiva: durante el giro no cuentan los impactos peligrosos.
+            if (colisiones != null)
+                colisiones.DarInvulnerabilidad(duracionTonel + 0.1f);
+        }
+        else
+        {
+            Vector3 v = rigidBody.linearVelocity;
+            v.y *= Signo;
+            velocidadLooping = Mathf.Max(v.magnitude, velocidadMinimaAcrobacia);
+            anguloInicialLooping = anguloVueloLooping = Mathf.Atan2(v.y, v.x) * Mathf.Rad2Deg;
+            cabeceoInicioLooping = cabeceo;
+        }
+        return true;
+    }
+
+    bool Rechazar(string motivo)
+    {
+        if (Time.time - ultimoRechazo > 1.2f)
+        {
+            ultimoRechazo = Time.time;
+            EventosDeJuego.RaiseAcrobaciaRechazada(motivo);
+        }
+        return false;
+    }
+
+    /// <returns>true si el looping controla el movimiento este paso.</returns>
+    bool ActualizarAcrobacia(float dt)
+    {
+        if (!AcrobaciaActual.HasValue)
+            return false;
+
+        TipoAcrobacia tipo = AcrobaciaActual.Value;
+        float duracion = tipo == TipoAcrobacia.Looping ? duracionLooping : duracionTonel;
+        tiempoAcrobacia += dt;
+        float t = Mathf.Clamp01(tiempoAcrobacia / duracion);
+        ProgresoAcrobacia = t;
+
+        if (tipo == TipoAcrobacia.Tonel)
+        {
+            giroTonel = Mathf.SmoothStep(0f, 360f, t);
+            if (t >= 1f)
+                TerminarAcrobacia(true);
+            return false;
+        }
+
+        // Looping: el morro y la trayectoria giran juntos, a velocidad constante.
+        float paso = 360f / duracion * dt;
+        if (t >= 1f)
+        {
+            cabeceo = cabeceoInicioLooping;
+            anguloVueloLooping = anguloInicialLooping;
+        }
+        else
+        {
+            cabeceo += paso;
+            anguloVueloLooping += paso;
+        }
+        float rad = anguloVueloLooping * Mathf.Deg2Rad;
+        float avance = avanceLooping * velocidadLooping * Mathf.Sin(t * Mathf.PI); // nula al entrar y al salir
+        rigidBody.linearVelocity = new Vector3(Mathf.Cos(rad) * velocidadLooping + avance, Mathf.Sin(rad) * velocidadLooping * Signo, 0f);
+        if (t >= 1f)
+            TerminarAcrobacia(true);
+        return true;
+    }
+
+    void TerminarAcrobacia(bool completada)
+    {
+        TipoAcrobacia? tipo = AcrobaciaActual;
+        AcrobaciaActual = null;
+        ProgresoAcrobacia = 0f;
+        giroTonel = 0f;
+        finAcrobacia = Time.time;
+        if (completada && tipo.HasValue)
+            EventosDeJuego.RaiseAcrobacia(tipo.Value);
+    }
+
+    // Un choque corta el looping: el morro vuelve a un ángulo normal y no se cobra la acrobacia.
+    void CancelarLooping()
+    {
+        if (AcrobaciaActual != TipoAcrobacia.Looping)
+            return;
+
+        cabeceo = Mathf.Clamp(Mathf.DeltaAngle(0f, cabeceo), cabeceoMinimo, cabeceoMaximo);
+        TerminarAcrobacia(false);
     }
 
     void ActualizarPotencia(float pedido, float dt)
@@ -377,6 +538,7 @@ public class ControlDeNave : MonoBehaviour
     void OnCollisionEnter(Collision collision)
     {
         MarcarContactoConSuelo(collision);
+        CancelarLooping();
 
         if (velocidadAterrizajeBrusco <= 0f || colisiones == null || collision.contactCount == 0)
             return;

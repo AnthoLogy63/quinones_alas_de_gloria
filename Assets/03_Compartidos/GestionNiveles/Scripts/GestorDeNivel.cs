@@ -123,7 +123,8 @@ public class GestorDeNivel : MonoBehaviour
         {
             puntaje = nave.Puntaje.Actual,
             colisiones = nave.Colisiones.Actuales,
-            combustibleSobrante = nave.Combustible.Actual
+            combustibleSobrante = nave.Combustible.Actual,
+            puntos = nave.Puntos != null ? nave.Puntos.Total : 0
         };
         ProgresoJugador.GuardarSobrante(UltimoResultado.combustibleSobrante);
         EventosDeJuego.RaiseNivelCompletado(UltimoResultado);

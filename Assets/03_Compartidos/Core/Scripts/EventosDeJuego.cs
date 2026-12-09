@@ -5,11 +5,14 @@ public enum TipoColision { Segura, Peligrosa }
 
 public enum MotivoDerrota { MaximoColisiones, SinCombustible, FueraDeLimites }
 
+public enum TipoAcrobacia { Tonel, Looping }
+
 public struct ResultadoNivel
 {
     public float puntaje;
     public int colisiones;
     public float combustibleSobrante;
+    public int puntos;
 }
 
 /// <summary>
@@ -37,6 +40,12 @@ public static class EventosDeJuego
     public static event Action<bool> MotorCambiado;                 // encendido
     public static event Action<bool> GravedadInvertidaCambiada;     // invertida
 
+    // Acrobacias y puntos numéricos
+    public static event Action<TipoAcrobacia> AcrobaciaCompletada;
+    public static event Action<string> AcrobaciaRechazada;         // motivo
+    public static event Action<int> PuntosCambiados;                // total
+    public static event Action<string, int, int> PuntosGanados;     // concepto, puntos, combo
+
     // Segunda oportunidad (cabina en primera persona)
     public static event Action SegundaOportunidadIniciada;
     public static event Action<float> SegundaOportunidadProgreso;   // de 0 a 1
@@ -54,6 +63,10 @@ public static class EventosDeJuego
     public static void RaiseRecolectado(GameObject o) => ObjetoRecolectado?.Invoke(o);
     public static void RaiseMotor(bool encendido) => MotorCambiado?.Invoke(encendido);
     public static void RaiseGravedadInvertida(bool invertida) => GravedadInvertidaCambiada?.Invoke(invertida);
+    public static void RaiseAcrobacia(TipoAcrobacia t) => AcrobaciaCompletada?.Invoke(t);
+    public static void RaiseAcrobaciaRechazada(string motivo) => AcrobaciaRechazada?.Invoke(motivo);
+    public static void RaisePuntos(int total) => PuntosCambiados?.Invoke(total);
+    public static void RaisePuntosGanados(string concepto, int puntos, int combo) => PuntosGanados?.Invoke(concepto, puntos, combo);
     public static void RaiseSegundaOportunidadIniciada() => SegundaOportunidadIniciada?.Invoke();
     public static void RaiseSegundaOportunidadProgreso(float progreso) => SegundaOportunidadProgreso?.Invoke(progreso);
     public static void RaiseSegundaOportunidadTerminada(bool salvado) => SegundaOportunidadTerminada?.Invoke(salvado);
