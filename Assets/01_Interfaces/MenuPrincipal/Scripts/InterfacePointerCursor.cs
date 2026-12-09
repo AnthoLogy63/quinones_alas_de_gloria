@@ -31,7 +31,7 @@ public sealed class InterfacePointerCursor : MonoBehaviour
     {
         string scene = SceneManager.GetActiveScene().name;
         EventSystem events = EventSystem.current;
-        if ((scene != "MenuPrincipal" && scene != "Creditos" && scene != "SeleccionNiveles") ||
+        if ((scene != "MenuPrincipal" && scene != "Creditos" && scene != "SeleccionNiveles" && scene != "Configuracion") ||
             events == null || !Input.mousePresent || Cursor.lockState != CursorLockMode.None)
         {
             ShowHand(false);
@@ -57,7 +57,11 @@ public sealed class InterfacePointerCursor : MonoBehaviour
                 clickable = control.isActiveAndEnabled && control.IsInteractable();
             }
             else
-                clickable = ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) != null;
+            {
+                clickable = ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) != null ||
+                            ExecuteEvents.GetEventHandler<IPointerDownHandler>(hits[0].gameObject) != null ||
+                            ExecuteEvents.GetEventHandler<IDragHandler>(hits[0].gameObject) != null;
+            }
         }
         ShowHand(clickable);
     }

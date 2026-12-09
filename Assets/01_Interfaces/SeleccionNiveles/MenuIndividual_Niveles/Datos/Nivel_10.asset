@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 871ac0ec787308245840af1e632f4039, type: 3}
+  m_Name: Nivel_10
+  m_EditorClassIdentifier: Assembly-CSharp::NivelData
+  numeroNivel: 10
+  tituloNivel: "NIVEL 10 \xB7 EL \xDALTIMO AMANECER \u2014 PARTE II"
+  nombreEscena: Nivel_10
+  tituloImagen: "El sacrificio de un h\xE9roe del Per\xFA"
+  historia: "Al llegar a Quebrada Seca, la escuadrilla inici\xF3 el ataque contra
+    las posiciones militares ecuatorianas. Las primeras aeronaves realizaron sus
+    pasadas y, despu\xE9s, la patrulla integrada por Qui\xF1ones y el alf\xE9rez
+    Manuel Rivera inici\xF3 su aproximaci\xF3n bajo fuego de fusiles y ametralladoras.
+    La misi\xF3n formaba parte de las operaciones de apoyo a\xE9reo a las fuerzas
+    peruanas en la zona.\r\n\r\nDurante la maniobra, el NA-50 de Qui\xF1ones fue
+    alcanzado por fuego desde tierra y se incendi\xF3. Seg\xFAn el relato recogido
+    por la Fuerza A\xE9rea del Per\xFA a partir del testimonio de su acompa\xF1ante,
+    el aviador mantuvo el control de la aeronave y la dirigi\xF3 hacia las posiciones
+    enemigas. Qui\xF1ones muri\xF3 durante la acci\xF3n, el 23 de julio de 1941,
+    a los 27 a\xF1os.\r\n\r\nSu sacrificio pas\xF3 a convertirse en uno de los s\xEDmbolos
+    m\xE1s recordados de la aviaci\xF3n militar peruana. El 10 de mayo de 1966, mediante
+    la Ley N.\xBA 16126, fue declarado H\xE9roe Nacional y Patrono de la Fuerza A\xE9rea
+    del Per\xFA. En 2007 recibi\xF3 la denominaci\xF3n honor\xEDfica de Gran General
+    del Aire del Per\xFA. El desenlace del videojuego debe presentarse con respeto
+    y solemnidad, como homenaje a su vida y legado."
+  fraseConmemorativa: "\xABCay\xF3 en cumplimiento del deber; su ejemplo permanece
+    en el cielo del Per\xFA.\xBB"
+  imagenPreview: {fileID: 0}
+  estrellasObtenidas: 0

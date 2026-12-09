@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 871ac0ec787308245840af1e632f4039, type: 3}
+  m_Name: Nivel_08
+  m_EditorClassIdentifier: Assembly-CSharp::NivelData
+  numeroNivel: 8
+  tituloNivel: "NIVEL 8 \xB7 EL RUGIDO DE LA TORMENTA"
+  nombreEscena: Nivel_08
+  tituloImagen: "Entre el fuego y la misi\xF3n"
+  historia: "Este nivel presenta una operaci\xF3n de ataque a posiciones terrestres
+    dise\xF1ada para la jugabilidad. El escenario se inspira en el contexto general
+    de las operaciones a\xE9reas de 1941 en la frontera norte, donde la aviaci\xF3n
+    ten\xEDa la funci\xF3n de apoyar el avance de las fuerzas terrestres y actuar
+    contra posiciones militares determinadas.\r\n\r\nLas secuencias de aproximaci\xF3n,
+    los objetivos, las defensas y los ataques que aparecen en esta misi\xF3n son
+    una recreaci\xF3n ficticia. No corresponden a una operaci\xF3n espec\xEDfica
+    atribuida a Qui\xF1ones ni deben confundirse con el ataque hist\xF3rico a Quebrada
+    Seca, que se aborda en los dos \xFAltimos niveles.\r\n\r\nLa experiencia busca
+    transmitir la dificultad de operar bajo presi\xF3n, reconocer objetivos y completar
+    una misi\xF3n mientras el entorno representa una amenaza constante. As\xED, el
+    jugador se prepara para el desenlace hist\xF3rico que inspira la \xFAltima parte
+    del videojuego, sin presentar los acontecimientos ficticios como hechos documentados."
+  fraseConmemorativa: "\xABLa grandeza se revela cuando el deber exige m\xE1s.\xBB"
+  imagenPreview: {fileID: 0}
+  estrellasObtenidas: 0

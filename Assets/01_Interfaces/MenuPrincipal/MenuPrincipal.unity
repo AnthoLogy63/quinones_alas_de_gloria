@@ -234,7 +234,7 @@ MonoBehaviour:
   subtitleCanvasGroup: {fileID: 285029618}
   hangarTransition: {fileID: 32311911}
   fadeDuration: 0.2
-  hoverSubtitle: "Cr\xE9ditos \u2014 Conoce al equipo detr\xE1s de Alas de Gloria"
+  hoverSubtitle: CREDITOS
 --- !u!114 &59691836
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -495,7 +495,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: 0, y: 36}
-  m_SizeDelta: {x: 860, y: 54}
+  m_SizeDelta: {x: 860, y: 62}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &285029616
 MonoBehaviour:
@@ -922,6 +922,7 @@ GameObject:
   - component: {fileID: 513871762}
   - component: {fileID: 513871761}
   - component: {fileID: 513871760}
+  - component: {fileID: 513871763}
   m_Layer: 0
   m_Name: Arte_normal
   m_TagString: Untagged
@@ -966,8 +967,7 @@ MonoBehaviour:
   subtitleCanvasGroup: {fileID: 285029618}
   hangarTransition: {fileID: 32311911}
   fadeDuration: 0.2
-  hoverSubtitle: "Opciones \u2014 Configura el audio, gr\xE1ficos y controles del
-    juego"
+  hoverSubtitle: OPCIONES
 --- !u!114 &513871761
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1006,6 +1006,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 513871758}
   m_CullTransparentMesh: 1
+--- !u!114 &513871763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 513871758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b19acbfd804da904694ebb11bcbbfdd8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LoadSceneOnClickUI
+  scenePath: Assets/01_Interfaces/Configuracion/Configuracion.unity
+  transition: {fileID: 32311911}
 --- !u!1 &549971190
 GameObject:
   m_ObjectHideFlags: 0
@@ -1441,7 +1455,7 @@ MonoBehaviour:
   subtitleCanvasGroup: {fileID: 285029618}
   hangarTransition: {fileID: 32311911}
   fadeDuration: 0.2
-  hoverSubtitle: "Niveles \u2014 Selecciona la misi\xF3n o el campo de pruebas"
+  hoverSubtitle: SELECCIONAR NIVEL
 --- !u!114 &606778791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1823,7 +1837,7 @@ MonoBehaviour:
   subtitleCanvasGroup: {fileID: 285029618}
   hangarTransition: {fileID: 32311911}
   fadeDuration: 0.2
-  hoverSubtitle: "Salir \u2014 Cierra el juego y vuelve al escritorio"
+  hoverSubtitle: SALIR DEL JUEGO
 --- !u!114 &767673702
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2395,7 +2409,7 @@ MonoBehaviour:
   subtitleCanvasGroup: {fileID: 285029618}
   hangarTransition: {fileID: 32311911}
   fadeDuration: 0.2
-  hoverSubtitle: "Iniciar \u2014 Comienza o contin\xFAa la misi\xF3n"
+  hoverSubtitle: CONTINUAR
 --- !u!114 &1251065652
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3083,8 +3097,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 31
+  m_fontSizeBase: 31
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 871ac0ec787308245840af1e632f4039, type: 3}
+  m_Name: Nivel_09
+  m_EditorClassIdentifier: Assembly-CSharp::NivelData
+  numeroNivel: 9
+  tituloNivel: "NIVEL 9 \xB7 EL \xDALTIMO AMANECER \u2014 PARTE I"
+  nombreEscena: Nivel_09
+  tituloImagen: Rumbo a Quebrada Seca
+  historia: "El 23 de julio de 1941, tras el aplazamiento del ataque previsto para
+    el d\xEDa anterior por las condiciones meteorol\xF3gicas, se prepar\xF3 una nueva
+    salida contra las posiciones ecuatorianas de Quebrada Seca, en la zona del r\xEDo
+    Zarumilla. El objetivo era neutralizar la artiller\xEDa ubicada en ese puesto,
+    dentro de las operaciones militares desarrolladas en la frontera norte.\r\n\r\nA
+    las 07:50 de la ma\xF1ana despegaron cuatro aviones North American NA-50. La
+    formaci\xF3n estaba integrada por el teniente comandante Antonio Alberti, el
+    teniente Fernando Parraud, el teniente Jos\xE9 Abelardo Qui\xF1ones y el alf\xE9rez
+    Manuel Rivera. Qui\xF1ones particip\xF3 como parte de la escuadrilla, pilotando
+    uno de los \xABToritos\xBB destinados a la operaci\xF3n.\r\n\r\nLa misi\xF3n
+    avanz\xF3 hacia el sector de Quebrada Seca para apoyar las acciones de la Primera
+    Divisi\xF3n Ligera del Ej\xE9rcito. Este nivel representa el despegue y el desplazamiento
+    hacia la zona de operaciones, concentr\xE1ndose en la expectativa previa al ataque.
+    La secuencia jugable es una interpretaci\xF3n narrativa del traslado y no una
+    reconstrucci\xF3n exacta de cada movimiento de la escuadrilla."
+  fraseConmemorativa: "\xABHay vuelos que ponen a prueba el destino y el deber.\xBB"
+  imagenPreview: {fileID: 0}
+  estrellasObtenidas: 0

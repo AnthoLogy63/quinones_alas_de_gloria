@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 871ac0ec787308245840af1e632f4039, type: 3}
+  m_Name: Nivel_04
+  m_EditorClassIdentifier: Assembly-CSharp::NivelData
+  numeroNivel: 4
+  tituloNivel: "NIVEL 4 \xB7 ALAS DE ACERO"
+  nombreEscena: Nivel_04
+  tituloImagen: El piloto del North American NA-50
+  historia: "Despu\xE9s de graduarse, Qui\xF1ones inici\xF3 su vida como oficial
+    en el Escuadr\xF3n de Aviaci\xF3n N.\xBA 4, con sede en Anc\xF3n. Durante esta
+    etapa ampli\xF3 su experiencia con aeronaves militares y se calific\xF3 como
+    paracaidista. Su formaci\xF3n no se limit\xF3 al pilotaje: tambi\xE9n desarroll\xF3
+    capacidades que ser\xEDan importantes para las operaciones de la aviaci\xF3n
+    militar.\r\n\r\nPosteriormente pas\xF3 por la base a\xE9rea de Las Palmas y fue
+    destinado al XXI Escuadr\xF3n de Caza, vinculado al Primer Grupo A\xE9reo con
+    sede en Chiclayo. All\xED integr\xF3 la Escuadrilla de Caza N.\xBA 41 y particip\xF3
+    en actividades de alta acrobacia. Tambi\xE9n form\xF3 parte de la unidad de paracaidistas,
+    que realiz\xF3 en 1939 uno de los primeros lanzamientos colectivos de este tipo
+    en Sudam\xE9rica.\r\n\r\nEn Chiclayo se especializ\xF3 en los aviones de caza
+    North American NA-50, conocidos como \xABToritos\xBB. Estas aeronaves ser\xEDan
+    las que utilizar\xEDa durante las operaciones de 1941. En 1941 ascendi\xF3 al
+    grado de teniente de Aeron\xE1utica y continu\xF3 su preparaci\xF3n como piloto
+    de caza. Esta etapa representa su consolidaci\xF3n como oficial y su transici\xF3n
+    hacia responsabilidades operativas."
+  fraseConmemorativa: "\xABLa preparaci\xF3n forja el car\xE1cter de quienes sirven.\xBB"
+  imagenPreview: {fileID: 0}
+  estrellasObtenidas: 0

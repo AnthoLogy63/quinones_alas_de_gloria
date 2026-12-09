@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/01_Interfaces/MenuPrincipal/MenuPrincipal.unity
     guid: cee007443dab9d448a22c01480e718b8
   - enabled: 1
+    path: Assets/01_Interfaces/Configuracion/Configuracion.unity
+    guid: adea8734d33f86a42b7fb4c894fb2911
+  - enabled: 1
     path: Assets/02_Niveles/Nivel_00_Pruebas/PruebasAvion.unity
     guid: b6d68901c1dc6e64fb7402e49f905adf
   - enabled: 1
@@ -23,5 +26,23 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/01_Interfaces/SeleccionNiveles/SeleccionNiveles.unity
     guid: 3a8689bc211d5084a8eb580adbccec52
+  - enabled: 1
+    path: Assets/02_Niveles/Nivel_02/Nivel_02.unity
+    guid: 3f0fe70701e6f7b42880ac648c82b347
+  - enabled: 1
+    path: Assets/02_Niveles/Nivel_03/Nivel_03.unity
+    guid: e46210b1cbe9575478b7b16c14cb6b07
+  - enabled: 1
+    path: Assets/02_Niveles/Nivel_04/Nivel_04.unity
+    guid: 53d4bfe516ae3194e9812d36bf2f3cde
+  - enabled: 1
+    path: Assets/02_Niveles/Nivel_05/Nivel_05.unity
+    guid: 8b755bb8fd503754e99482c5d5dc8ede
+  - enabled: 1
+    path: Assets/02_Niveles/Nivel_06/Nivel_06.unity
+    guid: b62c430864cd5fc4b9d1b0c526095c68
+  - enabled: 1
+    path: Assets/02_Niveles/Nivel_07/Nivel_07.unity
+    guid: c2c1737d1b575a04baaf00bc6f4b2a03
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

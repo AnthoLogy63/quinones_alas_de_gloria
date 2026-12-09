@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 871ac0ec787308245840af1e632f4039, type: 3}
+  m_Name: Nivel_05
+  m_EditorClassIdentifier: Assembly-CSharp::NivelData
+  numeroNivel: 5
+  tituloNivel: "NIVEL 5 \xB7 VIENTOS DE GUERRA"
+  nombreEscena: Nivel_05
+  tituloImagen: Vigilancia sobre la frontera norte
+  historia: "En 1941, el conflicto entre Per\xFA y Ecuador elev\xF3 la tensi\xF3n
+    en la frontera norte, especialmente en la zona del r\xEDo Zarumilla. La aviaci\xF3n
+    peruana fue incorporada a las operaciones para brindar protecci\xF3n y cobertura
+    a las fuerzas terrestres, adem\xE1s de prestar apoyo a\xE9reo cuando fuera necesario.
+    Qui\xF1ones integraba la Escuadrilla de Caza N.\xBA 41, equipada con aviones
+    North American NA-50.\r\n\r\nEl 5 de julio de 1941, ante los movimientos de tropas
+    ecuatorianas en la frontera, la escuadrilla fue destinada al Teatro de Operaciones
+    del Norte. Desde all\xED deb\xEDa apoyar a la Primera Divisi\xF3n Ligera del
+    Ej\xE9rcito peruano. Sus tareas exig\xEDan preparaci\xF3n, coordinaci\xF3n con
+    las fuerzas en tierra y capacidad para operar en un escenario de tensi\xF3n militar.\r\n\r\nEn
+    los primeros d\xEDas de operaciones se realizaron patrullajes ante alertas sobre
+    la presencia de aeronaves enemigas. Uno de esos vuelos ocurri\xF3 el 7 de julio:
+    los aviones despegaron para recorrer la zona fronteriza, aunque no llegaron a
+    establecer contacto y retornaron a su base. El nivel toma como referencia estas
+    tareas de vigilancia y cobertura a\xE9rea, sin atribuirle a Qui\xF1ones una misi\xF3n
+    de reconocimiento fotogr\xE1fico no confirmada."
+  fraseConmemorativa: "\xABServir al Per\xFA tambi\xE9n exige observar, prevenir
+    y proteger.\xBB"
+  imagenPreview: {fileID: 0}
+  estrellasObtenidas: 0
