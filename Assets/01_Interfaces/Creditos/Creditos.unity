@@ -176,6 +176,7 @@ MonoBehaviour:
   holdSeconds: 1.5
   openSeconds: 1.2
   closeSeconds: 0.85
+  audioMenu: {fileID: 376094723}
 --- !u!1 &59691833
 GameObject:
   m_ObjectHideFlags: 0
@@ -228,7 +229,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuHoverUI
   hoverVisual: {fileID: 549971190}
-  audioMenu: {fileID: 900000102}
+  audioMenu: {fileID: 376094723}
 --- !u!114 &59691836
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -745,16 +746,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2d1900dfb5b53ca944c08e4fe5cf302, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioDeMenu
-  musica: {fileID: 0}
+  musica: {fileID: 8300000, guid: f05acf496520558cb7eecd80af99d714, type: 3}
   hover: {fileID: 8300000, guid: b461b330d3b65724a5838274354104dc, type: 3}
-  click: {fileID: 0}
-  confirmar: {fileID: 0}
-  volver: {fileID: 0}
-  iniciar: {fileID: 0}
-  abrirPausa: {fileID: 0}
-  cerrarPausa: {fileID: 0}
+  click: {fileID: 8300000, guid: 0a1e0a4c3ae0585490984d5190d3d405, type: 3}
+  confirmar: {fileID: 8300000, guid: 1ab0e9e50e9e53478574b64cb3883ed0, type: 3}
+  volver: {fileID: 8300000, guid: a53c085a90e752f48cdc9adc297fa520, type: 3}
+  iniciar: {fileID: 8300000, guid: ffe1c588557c5a2a878bd62228a12c5d, type: 3}
+  abrirPausa: {fileID: 8300000, guid: c986181500475620ae0617330619a082, type: 3}
+  cerrarPausa: {fileID: 8300000, guid: ab5674ec04b158aaae4f7ae8d9771630, type: 3}
   volumenMusica: 0.2
   volumenEfectos: 0.6
+  puertaAbrir: {fileID: 8300000, guid: ad59d530a55e5f51a72afeaba0181560, type: 3}
+  puertaCerrar: {fileID: 8300000, guid: 19d90f8dfa7e5dcda1a7c0ca2bfad78b, type: 3}
+  volumenPuertas: 0.55
 --- !u!4 &376094724
 Transform:
   m_ObjectHideFlags: 0
@@ -1070,7 +1074,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuHoverUI
   hoverVisual: {fileID: 417492268}
-  audioMenu: {fileID: 900000102}
+  audioMenu: {fileID: 376094723}
 --- !u!114 &513871761
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1538,7 +1542,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuHoverUI
   hoverVisual: {fileID: 1363717379}
-  audioMenu: {fileID: 900000102}
+  audioMenu: {fileID: 376094723}
 --- !u!114 &606778791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1976,7 +1980,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuHoverUI
   hoverVisual: {fileID: 594362289}
-  audioMenu: {fileID: 900000102}
+  audioMenu: {fileID: 376094723}
 --- !u!114 &767673702
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2846,7 +2850,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuHoverUI
   hoverVisual: {fileID: 1005040722}
-  audioMenu: {fileID: 900000102}
+  audioMenu: {fileID: 376094723}
 --- !u!114 &1251065652
 MonoBehaviour:
   m_ObjectHideFlags: 0

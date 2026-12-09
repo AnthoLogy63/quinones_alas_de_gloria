@@ -21,6 +21,8 @@ public class AudioDeNivel : MonoBehaviour
     public AudioClip combustibleBajo;
     public AudioClip victoria;
     public AudioClip derrota;
+    public AudioClip gravedadInvertir;
+    public AudioClip gravedadRestaurar;
     [Min(0f)] public float umbralCombustibleBajo = 2f;
 
     private AudioSource fuenteMusica;
@@ -56,6 +58,7 @@ public class AudioDeNivel : MonoBehaviour
         EventosDeJuego.CombustibleCambiado += AlCambiarCombustible;
         EventosDeJuego.NivelCompletado += AlCompletar;
         EventosDeJuego.NivelFallido += AlFallar;
+        EventosDeJuego.GravedadInvertidaCambiada += AlCambiarGravedad;
         AlIniciar();
     }
 
@@ -69,6 +72,7 @@ public class AudioDeNivel : MonoBehaviour
         EventosDeJuego.CombustibleCambiado -= AlCambiarCombustible;
         EventosDeJuego.NivelCompletado -= AlCompletar;
         EventosDeJuego.NivelFallido -= AlFallar;
+        EventosDeJuego.GravedadInvertidaCambiada -= AlCambiarGravedad;
         if (fuenteMusica != null) fuenteMusica.Stop();
         if (fuenteAmbiente != null) fuenteAmbiente.Stop();
         if (fuenteEfectos != null) fuenteEfectos.Stop();
@@ -141,6 +145,11 @@ public class AudioDeNivel : MonoBehaviour
 
     void AlCompletar(ResultadoNivel resultado) => Terminar(victoria);
     void AlFallar(MotivoDerrota motivo) => Terminar(derrota);
+
+    void AlCambiarGravedad(bool invertida)
+    {
+        if (!terminado) Reproducir(invertida ? gravedadInvertir : gravedadRestaurar);
+    }
 
     void Terminar(AudioClip resultado)
     {

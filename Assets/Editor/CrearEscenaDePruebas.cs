@@ -73,6 +73,8 @@ public static class CrearEscenaDePruebas
         audio.combustibleBajo = Clip("03_Compartidos/Jugador/Audio/SFX_Avion_CombustibleBajo.wav");
         audio.victoria = Clip("01_Interfaces/NivelCompletado/Audio/SFX_Nivel_Victoria.wav");
         audio.derrota = Clip("01_Interfaces/NivelFallido/Audio/SFX_Nivel_Derrota.wav");
+        audio.gravedadInvertir = Clip("03_Compartidos/Audio/SFX/SFX_Gravedad_Invertir.wav");
+        audio.gravedadRestaurar = Clip("03_Compartidos/Audio/SFX/SFX_Gravedad_Restaurar.wav");
     }
 
     internal static NaveJugador ConfigurarNave(Proyectil proyectil)

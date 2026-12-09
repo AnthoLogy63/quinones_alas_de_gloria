@@ -7460,6 +7460,8 @@ MonoBehaviour:
   volumenAmbiente: 0.08
   volumenEfectos: 0.55
   umbralCombustibleBajo: 2
+  gravedadInvertir: {fileID: 8300000, guid: 0fbb15e7c6b35ad2b5c9f003ab619666, type: 3}
+  gravedadRestaurar: {fileID: 8300000, guid: 930ba878559e55449aeb28e1ab816e6d, type: 3}
 --- !u!1 &900000200
 GameObject:
   m_ObjectHideFlags: 0

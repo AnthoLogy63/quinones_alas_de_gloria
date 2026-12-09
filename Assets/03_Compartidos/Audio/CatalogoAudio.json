@@ -27,7 +27,7 @@
       "duracion_segundos": 0.04,
       "sha256": "dc917bc98124827c174cb12a3bb9129fba7416a2a23a19619d241a60f42cf5a8",
       "guid": "b461b330d3b65724a5838274354104dc",
-      "estado": "Asignado al menú principal; hover y clic conectados a los cinco controles existentes"
+      "estado": "Conectado en menu principal, selector y creditos"
     },
     {
       "ruta": "Assets/01_Interfaces/MenuPrincipal/Audio/SFX/SFX_Menu_Click.wav",
@@ -41,7 +41,7 @@
       "duracion_segundos": 0.007,
       "sha256": "cb5a07bfd54cab3f15cbcc09278a993be8b32d0100ed4261e4d01e5f128b7eab",
       "guid": "0a1e0a4c3ae0585490984d5190d3d405",
-      "estado": "Asignado al menú principal; hover y clic conectados a los cinco controles existentes"
+      "estado": "Conectado en menu principal, selector y creditos"
     },
     {
       "ruta": "Assets/01_Interfaces/MenuPrincipal/Audio/SFX/SFX_Menu_Confirmar.wav",
@@ -55,7 +55,7 @@
       "duracion_segundos": 0.29,
       "sha256": "9b1120f8a25098a99f423d617e46a04c90c94e34567613e1cf62a49c1b91a726",
       "guid": "1ab0e9e50e9e53478574b64cb3883ed0",
-      "estado": "Asignado al menú principal; hover y clic conectados a los cinco controles existentes"
+      "estado": "Conectado en menu principal, selector y creditos"
     },
     {
       "ruta": "Assets/01_Interfaces/MenuPrincipal/Audio/SFX/SFX_Menu_Volver.wav",
@@ -69,7 +69,7 @@
       "duracion_segundos": 0.061,
       "sha256": "673b1af52b5ad13977f8be4cf1b044b5370c776bb2493888348369c36746f16c",
       "guid": "a53c085a90e752f48cdc9adc297fa520",
-      "estado": "Asignado al menú principal; hover y clic conectados a los cinco controles existentes"
+      "estado": "Conectado en menu principal, selector y creditos"
     },
     {
       "ruta": "Assets/01_Interfaces/MenuPrincipal/Audio/SFX/SFX_Menu_Iniciar.wav",
@@ -83,7 +83,7 @@
       "duracion_segundos": 0.49,
       "sha256": "1b17842859a1ee05cbf0786b9f391f66394727cd5c3aa608e755b45674592b70",
       "guid": "ffe1c588557c5a2a878bd62228a12c5d",
-      "estado": "Asignado al menú principal; hover y clic conectados a los cinco controles existentes"
+      "estado": "Conectado en menu principal, selector y creditos"
     },
     {
       "ruta": "Assets/01_Interfaces/Pausa/Audio/SFX/SFX_Pausa_Abrir.wav",
@@ -167,7 +167,7 @@
       "duracion_segundos": 88.615,
       "sha256": "cb14b0b8cf0d853cc7013188aad084189a5394f92f71c08147d45cf954653bf3",
       "guid": "f05acf496520558cb7eecd80af99d714",
-      "estado": "Preparado para asignar en Unity"
+      "estado": "Asignada al controlador activo de Creditos"
     },
     {
       "ruta": "Assets/03_Compartidos/Jugador/Audio/SFX_Avion_Motor_Loop.wav",
@@ -489,7 +489,68 @@
       "duracion_segundos": 108.0,
       "sha256": "e1ff1cac71fe7ccd4e5535ddf90e7a183d83a3e489cf06d686e89fc17de96f0f",
       "guid": "c836d38725e658d999a7f2cc028168d5",
-      "estado": "Conectado a las escenas actuales"
+      "estado": "Asignada a niveles 6, 7, 8, 9 y pruebas de combate"
+    },
+    {
+      "ruta": "Assets/01_Interfaces/MenuPrincipal/Audio/SFX/SFX_Hangar_Abrir.wav",
+      "uso": "SFX_Hangar_Abrir",
+      "autor": "Kenney",
+      "licencia": "CC0-1.0",
+      "fuente": "https://kenney.nl/assets/sci-fi-sounds",
+      "original": "Audio/doorOpen_000.ogg",
+      "modificacion": "Conformado a 1.2 s para apertura del hangar; tono reducido 25%, ajuste de tempo, entrada/salida suave y pico -6 dBFS.",
+      "bucle": false,
+      "duracion_segundos": 1.2,
+      "sha256": "8310f419309aecfc2e5c0be4cf90d4c0ffb1f1151ed76eef18e3aa2048799fce",
+      "guid": "ad59d530a55e5f51a72afeaba0181560",
+      "estado": "Conectado a HangarDoorTransition en menú, selector y créditos",
+      "fecha_incorporacion": "2026-12-08"
+    },
+    {
+      "ruta": "Assets/01_Interfaces/MenuPrincipal/Audio/SFX/SFX_Hangar_Cerrar.wav",
+      "uso": "SFX_Hangar_Cerrar",
+      "autor": "Kenney",
+      "licencia": "CC0-1.0",
+      "fuente": "https://kenney.nl/assets/sci-fi-sounds",
+      "original": "Audio/doorClose_000.ogg",
+      "modificacion": "Conformado a 0.85 s para cierre del hangar; tono reducido 25%, ajuste de tempo, salida suave y pico -6 dBFS.",
+      "bucle": false,
+      "duracion_segundos": 0.85,
+      "sha256": "a930463916c16cbc970fa5bab0c3c42b760acf6f2d3b4b36ccf3aa6e7a42d0e8",
+      "guid": "19d90f8dfa7e5dcda1a7c0ca2bfad78b",
+      "estado": "Conectado a HangarDoorTransition en menú, selector y créditos",
+      "fecha_incorporacion": "2026-12-08"
+    },
+    {
+      "ruta": "Assets/03_Compartidos/Audio/SFX/SFX_Gravedad_Invertir.wav",
+      "uso": "SFX_Gravedad_Invertir",
+      "autor": "Kenney",
+      "licencia": "CC0-1.0",
+      "fuente": "https://kenney.nl/assets/sci-fi-sounds",
+      "original": "Audio/forceField_000.ogg",
+      "modificacion": "Efecto de campo de fuerza adaptado a inversión de gravedad; tono +8%, envolvente y pico -6 dBFS.",
+      "bucle": false,
+      "duracion_segundos": 0.883,
+      "sha256": "f3730ae3888188de406cb821f07dfdadf5ae7e2be65cbe15ed82df61093eb2fd",
+      "guid": "0fbb15e7c6b35ad2b5c9f003ab619666",
+      "estado": "Conectado a GravedadInvertidaCambiada en niveles 1–9 y escenas de pruebas",
+      "fecha_incorporacion": "2026-12-08"
+    },
+    {
+      "ruta": "Assets/03_Compartidos/Audio/SFX/SFX_Gravedad_Restaurar.wav",
+      "uso": "SFX_Gravedad_Restaurar",
+      "autor": "Kenney",
+      "licencia": "CC0-1.0",
+      "fuente": "https://kenney.nl/assets/sci-fi-sounds",
+      "original": "Audio/forceField_002.ogg",
+      "modificacion": "Variante distinta para gravedad normal; tono -10%, envolvente y pico -6 dBFS.",
+      "bucle": false,
+      "duracion_segundos": 1.061,
+      "sha256": "3d8961309c67feb074742bcc7402cdb6917c0f50bd8e48af2583bc4d3d900f2d",
+      "guid": "930ba878559e55449aeb28e1ab816e6d",
+      "estado": "Conectado a GravedadInvertidaCambiada en niveles 1–9 y escenas de pruebas",
+      "fecha_incorporacion": "2026-12-08"
     }
-  ]
+  ],
+  "actualizado": "2026-12-08"
 }

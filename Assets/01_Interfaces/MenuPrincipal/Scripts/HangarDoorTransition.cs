@@ -12,6 +12,7 @@ public class HangarDoorTransition : MonoBehaviour
     public float holdSeconds = 1.5f;
     public float openSeconds = 1.2f;
     public float closeSeconds = 0.85f;
+    public AudioDeMenu audioMenu;
 
     private bool opened;
     private bool closing;
@@ -34,6 +35,7 @@ private IEnumerator Start()
 
         yield return null;
         yield return new WaitForSecondsRealtime(holdSeconds);
+        if (audioMenu != null) audioMenu.AbrirHangar();
         yield return MoveDoors(-1f, openSeconds);
         opened = true;
 
@@ -62,6 +64,7 @@ public void CloseThenLoadScene(string scenePath)
     {
         closing = true;
         closeElapsed = 0f;
+        if (audioMenu != null) audioMenu.CerrarHangar();
         if (leftImage != null) leftImage.raycastTarget = true;
         if (rightImage != null) rightImage.raycastTarget = true;
 

@@ -1,9 +1,16 @@
-param([string]$UnityEditorPath)
+param(
+    [string]$UnityEditorPath,
+    [ValidateSet('Componentes', 'Escenas')][string]$Modo = 'Componentes',
+    [string]$ValidationDirectory = 'Builds\AudioValidation'
+)
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$scratch = Join-Path $repoRoot 'Temp\AudioValidation'
-
+$scratch = [IO.Path]::GetFullPath((Join-Path $repoRoot $ValidationDirectory))
+$buildsRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'Builds')) + [IO.Path]::DirectorySeparatorChar
+if (-not $scratch.StartsWith($buildsRoot, [StringComparison]::OrdinalIgnoreCase)) {
+    throw 'La copia de validación debe quedar dentro de Builds del repositorio.'
+}
 if (-not $UnityEditorPath) {
     $versionText = Get-Content -LiteralPath (Join-Path $repoRoot 'ProjectSettings\ProjectVersion.txt') -Raw
     $declaredVersion = [regex]::Match($versionText, '(?m)^m_EditorVersion: (.+)').Groups[1].Value.Trim()
@@ -13,33 +20,51 @@ if (-not (Test-Path -LiteralPath $UnityEditorPath -PathType Leaf)) {
     throw 'No se encontró ese Unity. Indica el ejecutable instalado con -UnityEditorPath.'
 }
 $validationVersion = Split-Path (Split-Path (Split-Path $UnityEditorPath -Parent) -Parent) -Leaf
-New-Item -ItemType Directory -Force -Path (Join-Path $scratch 'Assets\Editor'), (Join-Path $scratch 'Packages'), (Join-Path $scratch 'ProjectSettings') | Out-Null
-"m_EditorVersion: $validationVersion" | Set-Content -LiteralPath (Join-Path $scratch 'ProjectSettings\ProjectVersion.txt')
-'{"dependencies":{"com.unity.ugui":"2.0.0","com.unity.modules.audio":"1.0.0","com.unity.modules.physics":"1.0.0","com.unity.modules.imgui":"1.0.0","com.unity.modules.ui":"1.0.0","com.unity.modules.animation":"1.0.0"}}' | Set-Content -LiteralPath (Join-Path $scratch 'Packages\manifest.json')
+New-Item -ItemType Directory -Force -Path $scratch | Out-Null
 
-function Copy-ToValidation([string]$Source) {
-    $relative = [IO.Path]::GetRelativePath($repoRoot, $Source)
-    $destination = Join-Path $scratch $relative
-    New-Item -ItemType Directory -Force -Path (Split-Path $destination -Parent) | Out-Null
-    Copy-Item -LiteralPath $Source -Destination $destination -Force
-    if (Test-Path -LiteralPath "$Source.meta") {
-        Copy-Item -LiteralPath "$Source.meta" -Destination "$destination.meta" -Force
+# Conservar escenas, prefabs, materiales, etiquetas y GUID sin abrir el original.
+# Builds se ignora en Git y Unity no lo elimina como ocurre con Temp.
+foreach ($folder in @('Assets', 'ProjectSettings')) {
+    $destination = Join-Path $scratch $folder
+    New-Item -ItemType Directory -Force -Path $destination | Out-Null
+    Get-ChildItem -LiteralPath (Join-Path $repoRoot $folder) -Force | ForEach-Object {
+        Copy-Item -LiteralPath $_.FullName -Destination $destination -Recurse -Force
     }
 }
+"m_EditorVersion: $validationVersion" | Set-Content -LiteralPath (Join-Path $scratch 'ProjectSettings\ProjectVersion.txt')
+$sourceManifest = Get-Content -LiteralPath (Join-Path $repoRoot 'Packages\manifest.json') -Raw | ConvertFrom-Json
+$dependencies = [ordered]@{}
+foreach ($package in @('com.unity.render-pipelines.universal', 'com.unity.ugui')) {
+    $version = $sourceManifest.dependencies.$package
+    if ($version) { $dependencies[$package] = $version }
+}
+foreach ($module in @('audio', 'physics', 'imgui', 'ui', 'animation', 'particlesystem', 'terrain', 'terrainphysics', 'jsonserialize')) {
+    $dependencies["com.unity.modules.$module"] = '1.0.0'
+}
+New-Item -ItemType Directory -Force -Path (Join-Path $scratch 'Packages') | Out-Null
+@{ dependencies = $dependencies } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $scratch 'Packages\manifest.json')
 
-Get-ChildItem -LiteralPath (Join-Path $repoRoot 'Assets') -Recurse -File -Filter '*.cs' | ForEach-Object { Copy-ToValidation $_.FullName }
-$catalogPath = Join-Path $repoRoot 'Assets\03_Compartidos\Audio\CatalogoAudio.json'
-$catalog = Get-Content -LiteralPath $catalogPath -Raw | ConvertFrom-Json
-foreach ($entry in $catalog.archivos) { Copy-ToValidation (Join-Path $repoRoot $entry.ruta) }
-Copy-ToValidation $catalogPath
-Copy-ToValidation (Join-Path $repoRoot 'Assets\01_Interfaces\MenuPrincipal\Prefabs\AudioMenu.prefab')
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Editor\ComprobarAudio.cs') -Destination (Join-Path $scratch 'Assets\Editor\ComprobarAudio.cs') -Force
-
-$log = Join-Path $scratch 'validation.log'
-$unityArgs = @('-batchmode', '-nographics', '-projectPath', ('"' + $scratch + '"'), '-executeMethod', 'ComprobarAudio.Run', '-logFile', ('"' + $log + '"'))
+$testRoot = Join-Path $scratch 'Assets\AudioSceneChecks'
+foreach ($folder in @('Editor', 'Runtime')) {
+    $destination = if ($folder -eq 'Editor') { Join-Path $testRoot 'Editor' } else { $testRoot }
+    New-Item -ItemType Directory -Force -Path $destination | Out-Null
+    Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot $folder) -File -Filter '*.cs' | ForEach-Object {
+        Copy-Item -LiteralPath $_.FullName -Destination $destination -Force
+    }
+}
+$stamp = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
+$log = Join-Path $scratch "audio-$Modo-$stamp.log"
+$entryPoint = if ($Modo -eq 'Escenas') { 'IniciarRevisionAudio.Run' } else { 'ComprobarAudio.Run' }
+$marker = if ($Modo -eq 'Escenas') { 'AUDIO_PLAYMODE_PASS' } else { 'AUDIO_VALIDATION_PASS' }
+$unityArgs = @('-batchmode', '-nographics', '-projectPath', ('"' + $scratch + '"'), '-executeMethod', $entryPoint, '-logFile', ('"' + $log + '"'))
 $audioValidationProcess = Start-Process -FilePath $UnityEditorPath -ArgumentList $unityArgs -WindowStyle Hidden -PassThru
 $audioValidationProcess.WaitForExit()
-if ($audioValidationProcess.ExitCode -ne 0 -or -not (Select-String -LiteralPath $log -Pattern 'AUDIO_VALIDATION_PASS' -Quiet)) {
+if ($audioValidationProcess.ExitCode -ne 0 -or -not (Select-String -LiteralPath $log -Pattern $marker -Quiet)) {
     throw "Falló la validación. Consulta $log"
 }
-Write-Output "AUDIO_VALIDATION_PASS — Unity $validationVersion; 35 clips y controladores. Registro: $log"
+$catalog = Get-Content -LiteralPath (Join-Path $repoRoot 'Assets\03_Compartidos\Audio\CatalogoAudio.json') -Raw | ConvertFrom-Json
+Write-Output "$marker — Unity $validationVersion; $($catalog.archivos.Count) clips; modo $Modo. Registro: $log"
+if ($Modo -eq 'Escenas') {
+    $report = Get-Content -LiteralPath (Join-Path $scratch 'audio-scenes-result.json') -Raw | ConvertFrom-Json
+    Write-Output "Comprobaciones superadas: $($report.checks.Count). Diagnósticos del editor: $($report.editorDiagnostics.Count)."
+}

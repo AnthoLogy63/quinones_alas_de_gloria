@@ -54,3 +54,6 @@ MonoBehaviour:
   cerrarPausa: {fileID: 8300000, guid: ab5674ec04b158aaae4f7ae8d9771630, type: 3}
   volumenMusica: 0.2
   volumenEfectos: 0.6
+  puertaAbrir: {fileID: 8300000, guid: ad59d530a55e5f51a72afeaba0181560, type: 3}
+  puertaCerrar: {fileID: 8300000, guid: 19d90f8dfa7e5dcda1a7c0ca2bfad78b, type: 3}
+  volumenPuertas: 0.55

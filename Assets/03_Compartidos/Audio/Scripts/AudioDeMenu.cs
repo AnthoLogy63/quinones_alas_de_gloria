@@ -12,6 +12,10 @@ public class AudioDeMenu : MonoBehaviour
     public AudioClip iniciar;
     public AudioClip abrirPausa;
     public AudioClip cerrarPausa;
+    [Header("Puertas del hangar")]
+    public AudioClip puertaAbrir;
+    public AudioClip puertaCerrar;
+    [Range(0f, 1f)] public float volumenPuertas = 0.55f;
     [Range(0f, 1f)] public float volumenMusica = 0.2f;
     [Range(0f, 1f)] public float volumenEfectos = 0.6f;
 
@@ -43,9 +47,9 @@ public class AudioDeMenu : MonoBehaviour
         if (fuenteEfectos != null) fuenteEfectos.Stop();
     }
 
-    void Reproducir(AudioClip clip)
+    void Reproducir(AudioClip clip, float volumen = 1f)
     {
-        if (clip != null && isActiveAndEnabled) fuenteEfectos.PlayOneShot(clip);
+        if (clip != null && isActiveAndEnabled) fuenteEfectos.PlayOneShot(clip, Mathf.Clamp01(volumen));
     }
 
     public void Hover() => Reproducir(hover);
@@ -55,4 +59,6 @@ public class AudioDeMenu : MonoBehaviour
     public void Iniciar() => Reproducir(iniciar);
     public void AbrirPausa() => Reproducir(abrirPausa);
     public void CerrarPausa() => Reproducir(cerrarPausa);
+    public void AbrirHangar() => Reproducir(puertaAbrir, volumenPuertas);
+    public void CerrarHangar() => Reproducir(puertaCerrar, volumenPuertas);
 }

@@ -1,13 +1,13 @@
 # Audio — Alas de Gloria
 
-Se añadieron 35 audios (5 músicas y 30 efectos/ambientes) organizados por su uso.
+Hay 39 audios incorporados (5 músicas y 34 efectos/ambientes) organizados por su uso.
 `CatalogoAudio.json` guarda la ruta exacta, autor, licencia, adaptación, duración,
 GUID y SHA-256 de cada archivo. Todos se descargaron de Kenney u OpenGameArt.
 
 ## Dónde encontrar cada sonido
 
 - `01_Interfaces/MenuPrincipal/Audio/Musica`: música del menú.
-- `01_Interfaces/MenuPrincipal/Audio/SFX`: hover, clic, confirmar, volver e iniciar.
+- `01_Interfaces/MenuPrincipal/Audio/SFX`: hover, clic, confirmar, volver, iniciar y puertas del hangar.
 - `01_Interfaces/Pausa/Audio/SFX`: abrir y cerrar pausa.
 - `01_Interfaces/NivelCompletado/Audio`: victoria.
 - `01_Interfaces/NivelFallido/Audio`: derrota.
@@ -16,39 +16,51 @@ GUID y SHA-256 de cada archivo. Todos se descargaron de Kenney u OpenGameArt.
 - `03_Compartidos/Jugador/Audio`: motor, variantes de vuelo, disparo, impacto,
   aviso de combustible, aterrizaje y explosión del jugador.
 - `03_Compartidos/Enemigos/Audio`: disparos de enemigo/torreta y explosión.
-- `03_Compartidos/Audio/SFX`: recoger combustible, impacto de bala, choque e impulso.
+- `03_Compartidos/Audio/SFX`: recoger combustible, impacto de bala, choque, impulso e inversión/restauración de gravedad.
 - `03_Compartidos/Audio/Musica`: música para combate.
 - `02_Niveles/Nivel_01/Audio`: música provisional del tutorial y ambiente de viento.
 
 Las rutas anteriores parten de `Assets/`. Los efectos están en WAV PCM16 mono
-a 44.1 kHz, con picos a -3 dBFS. La música está en OGG Vorbis estéreo, con
+a 44.1 kHz, con picos a -3 dBFS; los cuatro efectos de puertas y gravedad usan -6 dBFS. La música está en OGG Vorbis estéreo, con
 importación en streaming. Los archivos originales descargados y herramientas
-de preparación temporal están en `Temp/` y no se suben a Git.
+de preparación temporal están en `Temp/` o `Builds/` y no se suben a Git.
 
 ## Qué ya está conectado
 
-`Nivel_01` y `PruebasAvion` tienen un objeto **AudioNivel**, con `AudioDeNivel`:
+Los niveles 1–9 y las escenas de pruebas tienen un objeto **AudioNivel**, con `AudioDeNivel`:
 
 - Música y viento en fuentes independientes, con volúmenes iniciales bajos.
+- Música tranquila en niveles 1–5 y `MUS_Combate` en niveles 6–9.
+- Efectos distintos para invertir y restaurar gravedad, una vez por cambio real de estado.
 - Disparo del jugador, del enemigo volador y de la torreta.
 - Impactos de daño válido, respetando el contador y la invulnerabilidad existentes.
 - Recogida de combustible y destrucción de enemigos.
 - Aviso al bajar de 2 unidades de combustible; no avisa en el tutorial sin consumo.
 - Jingle de victoria/derrota; detiene música y ambiente al terminar.
 
-El motor nuevo está asignado al prefab `AvionRoot` (usado por `Nivel_01`) y al
+El motor está asignado al prefab compartido `AvionRoot` y al
 avión de `PruebasAvion`, con volumen 0.35. `ControlDeNave` conserva el encendido
 y apagado al pulsar/soltar aceleración o elevación. El generador de la escena
 de pruebas también asigna estos sonidos al volver a crearla.
 
-## Menú principal
+## Menú, selector y créditos
 
 En `01_Interfaces/MenuPrincipal/Prefabs/AudioMenu.prefab` hay un prefab con
 `AudioDeMenu` y los clips asignados. La escena `MenuPrincipal.unity` ya incluye
 su controlador, música, un AudioListener en la cámara y sonido de hover/clic
 en sus cinco controles. `MenuHoverUI` conserva el comportamiento visual y añade
 audio; las acciones de navegación siguen siendo responsabilidad de interfaces.
-El generador `CrearMenuPrincipal` también conserva esta configuración.
+El selector tiene su propio controlador con la música del menú y sus once controles
+enlazados. Créditos utiliza `MUS_Creditos` y el botón Volver; el controlador antiguo
+inactivo se conserva deshabilitado para evitar duplicados.
+
+En las tres escenas, `HangarDoorTransition.audioMenu` apunta al controlador de audio:
+`AbrirHangar` se emite al comenzar la apertura y `CerrarHangar` al iniciar el cierre.
+Los WAV duran 1.2 s y 0.85 s respectivamente, conforme a las animaciones actuales.
+El selector conserva su transición desactivada; sus botones no quedan bloqueados
+por esa referencia antigua ni emiten puertas que no se estén moviendo.
+`volumenPuertas` permite ajustar estos efectos sin cambiar el volumen de los botones.
+El generador `CrearMenuPrincipal` también conserva los enlaces de sus controles.
 
 1. En escenas nuevas, arrastrar **AudioMenu**. La música empieza sola. No añadir
    otra instancia al menú actual, que ya tiene una.
@@ -57,7 +69,7 @@ El generador `CrearMenuPrincipal` también conserva esta configuración.
 3. Para hover, añadir un `EventTrigger` con `Pointer Enter` y llamar a
    `AudioDeMenu.Hover`. La selección con teclado puede usar el evento `Select`.
 4. `AbrirPausa` y `CerrarPausa` quedan disponibles para la pantalla de pausa.
-5. Las músicas de introducción y créditos están listas para sus futuras escenas.
+5. La música de créditos ya está conectada; la introducción sigue disponible para asignar.
 
 Los sonidos de clic deben reproducirse antes de destruir/cambiar la escena;
 la transición de pantalla debe permitir que termine el efecto si se desea oírlo
@@ -90,7 +102,11 @@ no está documentada por esta incorporación.
 
 ## Verificación
 
-`Tests/Audio/VerificarAudio.ps1` importa una copia mínima en `Temp/AudioValidation`
-y prueba los controladores y los 35 AudioClips con un Unity instalado, sin abrir
-el proyecto original. Se usa el editor declarado si está disponible o se puede
-pasar `-UnityEditorPath` explícitamente. No sustituye una prueba auditiva en juego.
+`Tests/Audio/VerificarAudio.ps1` importa una copia aislada en `Builds/AudioValidation`,
+sin abrir el proyecto original. `-Modo Componentes` comprueba los controladores y
+los 39 AudioClips. `-Modo Escenas` ejecuta Play Mode sobre menú, selector, créditos,
+niveles 1–9 y la prueba de segunda oportunidad; verifica reproducción, transiciones,
+eventos y recargas. Se usa el editor declarado o se puede pasar `-UnityEditorPath`.
+Las pruebas de escenas silencian la salida del equipo y guardan su informe en
+`audio-scenes-result.json`; los diagnósticos del editor se registran aparte de los
+errores del juego. No sustituyen una escucha para ajustar la mezcla al gusto.

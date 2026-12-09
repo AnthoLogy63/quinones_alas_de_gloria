@@ -4042,7 +4042,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a7d6333eadc526eaf6b6c3140566c40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioDeNivel
-  musica: {fileID: 8300000, guid: c0e7a64b1f735ea5bff472219dcd7f66, type: 3}
+  musica: {fileID: 8300000, guid: c836d38725e658d999a7f2cc028168d5, type: 3}
   ambiente: {fileID: 8300000, guid: 9fdaa2dbc9e350de98a79b47910b29ef, type: 3}
   volumenMusica: 0.5
   volumenAmbiente: 0.08
@@ -4057,6 +4057,8 @@ MonoBehaviour:
   victoria: {fileID: 8300000, guid: f2ef8cb9f9235a418e52c895766e75ef, type: 3}
   derrota: {fileID: 8300000, guid: 4e1d0f690f9254928a088fa563a6981e, type: 3}
   umbralCombustibleBajo: 2
+  gravedadInvertir: {fileID: 8300000, guid: 0fbb15e7c6b35ad2b5c9f003ab619666, type: 3}
+  gravedadRestaurar: {fileID: 8300000, guid: 930ba878559e55449aeb28e1ab816e6d, type: 3}
 --- !u!4 &1558275665
 Transform:
   m_ObjectHideFlags: 0

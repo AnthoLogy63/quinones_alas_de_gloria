@@ -1,5 +1,5 @@
 ALAS DE GLORIA — CRÉDITOS DE AUDIO
-Selección incorporada el 25 de noviembre de 2026.
+Selección inicial: 25 de noviembre de 2026. Puertas y gravedad: 8 de diciembre de 2026.
 
 INCLUIR ESTOS CRÉDITOS EN LA PANTALLA O DOCUMENTACIÓN DISTRIBUIDA CON EL JUEGO:
 
@@ -26,10 +26,14 @@ enemigos y torreta. El sonido de torreta es una adaptación provisional.
 
 OTROS AUTORES (CC0, ATRIBUCIÓN VOLUNTARIA):
 
-Kenney — Interface Sounds, Impact Sounds, Music Jingles.
+Kenney — Interface Sounds, Impact Sounds, Music Jingles, Sci-Fi Sounds.
 https://kenney.nl/assets/interface-sounds
 https://kenney.nl/assets/impact-sounds
 https://kenney.nl/assets/music-jingles
+https://kenney.nl/assets/sci-fi-sounds
+Puertas: doorOpen_000 y doorClose_000; gravedad: forceField_000 y forceField_002.
+Cambios: WAV mono, cambios de tono y tempo, fundidos y pico -6 dBFS.
+Puertas ajustadas a 1.2 s (apertura) y 0.85 s (cierre).
 Los textos originales de licencia están en la carpeta Licencias.
 
 Brandon Morris / HaelDB — "Orchestra Loop" (música del menú; se eligió CC0).
@@ -53,6 +57,6 @@ https://opengameart.org/content/explosions-4
 CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
 
 El archivo CatalogoAudio.json identifica fuente, licencia, adaptación,
-duración y huella SHA-256 de cada uno de los 35 archivos añadidos.
+duración y huella SHA-256 de cada uno de los 39 archivos incorporados.
 propulsor.mp3 ya existía antes de esta selección; no se le atribuye una
 licencia ni un autor nuevos y se conserva como respaldo.

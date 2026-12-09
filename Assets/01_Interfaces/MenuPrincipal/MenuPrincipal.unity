@@ -176,6 +176,7 @@ MonoBehaviour:
   holdSeconds: 1.5
   openSeconds: 1.2
   closeSeconds: 0.85
+  audioMenu: {fileID: 900000102}
 --- !u!1 &59691833
 GameObject:
   m_ObjectHideFlags: 0
@@ -2002,6 +2003,9 @@ MonoBehaviour:
   cerrarPausa: {fileID: 8300000, guid: ab5674ec04b158aaae4f7ae8d9771630, type: 3}
   volumenMusica: 1
   volumenEfectos: 0.6
+  puertaAbrir: {fileID: 8300000, guid: ad59d530a55e5f51a72afeaba0181560, type: 3}
+  puertaCerrar: {fileID: 8300000, guid: 19d90f8dfa7e5dcda1a7c0ca2bfad78b, type: 3}
+  volumenPuertas: 0.55
 --- !u!81 &900000103
 AudioListener:
   m_ObjectHideFlags: 0
