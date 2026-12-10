@@ -28,6 +28,8 @@ public sealed class SubmenuNivelUI : MonoBehaviour
 
     [Header("Botones")]
     [SerializeField] private Button botonIniciar;
+    [SerializeField] private Button botonRegresar;
+    [SerializeField] private HangarDoorTransition hangarTransition;
 
     private NivelData nivelActual;
     private Coroutine animacionActual;
@@ -54,6 +56,11 @@ public sealed class SubmenuNivelUI : MonoBehaviour
         if (botonCerrarFondo != null)
         {
             botonCerrarFondo.onClick.AddListener(Cerrar);
+        }
+
+        if (botonRegresar != null)
+        {
+            botonRegresar.onClick.AddListener(Cerrar);
         }
 
         if (botonIniciar != null)
@@ -112,7 +119,7 @@ public sealed class SubmenuNivelUI : MonoBehaviour
     public void Cerrar()
     {
         if (panelDeslizable == null) return;
-        IniciarAnimacion(posicionSalidaIzquierda, true);
+        IniciarAnimacion(posicionCerrada, true);
     }
 
     public void IniciarNivelActual()
@@ -123,7 +130,35 @@ public sealed class SubmenuNivelUI : MonoBehaviour
             Debug.LogWarning($"La escena '{nivelActual.nombreEscena}' aún no existe o no está en Build Settings.", this);
             return;
         }
-        SceneManager.LoadScene(nivelActual.nombreEscena);
+        if (hangarTransition != null)
+        {
+            if (!hangarTransition.gameObject.activeSelf) hangarTransition.gameObject.SetActive(true);
+            hangarTransition.transform.SetAsLastSibling();
+            hangarTransition.CloseThenLoadScene(nivelActual.nombreEscena);
+            return;
+        }
+        if (animacionActual != null) StopCoroutine(animacionActual);
+        animacionActual = StartCoroutine(TransicionYLoadScene(nivelActual.nombreEscena));
+    }
+
+    private IEnumerator TransicionYLoadScene(string sceneName)
+    {
+        if (botonIniciar != null) botonIniciar.interactable = false;
+        if (fondoOscuro != null)
+        {
+            fondoOscuro.gameObject.SetActive(true);
+            float startAlpha = fondoOscuro.alpha;
+            float elapsed = 0f;
+            float dur = 0.35f;
+            while (elapsed < dur)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                fondoOscuro.alpha = Mathf.Lerp(startAlpha, 1f, elapsed / dur);
+                yield return null;
+            }
+            fondoOscuro.alpha = 1f;
+        }
+        SceneManager.LoadScene(sceneName);
     }
 
     private void IniciarAnimacion(Vector2 destino, bool desactivarAlTerminar)

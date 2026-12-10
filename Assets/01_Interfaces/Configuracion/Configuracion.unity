@@ -194,6 +194,82 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 798064861}
   m_CullTransparentMesh: 1
+--- !u!1 &799763578
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 799763581}
+  - component: {fileID: 799763580}
+  - component: {fileID: 799763579}
+  m_Layer: 0
+  m_Name: Hover_Volver
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &799763579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 799763578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -1526881826188281225, guid: 7013fe3cf21ab694794d77359fbd127d,
+    type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &799763580
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 799763578}
+  m_CullTransparentMesh: 1
+--- !u!224 &799763581
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 799763578}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.2265716, y: 3.5694962, z: 1.2265716}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1355995646}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 44, y: -70}
+  m_SizeDelta: {x: 280, y: 96}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &867793315
 GameObject:
   m_ObjectHideFlags: 0
@@ -549,6 +625,7 @@ RectTransform:
   - {fileID: 1766496520}
   - {fileID: 1267226098}
   - {fileID: 867793316}
+  - {fileID: 799763581}
   - {fileID: 1543758746}
   - {fileID: 2064963255}
   m_Father: {fileID: 0}
@@ -669,7 +746,6 @@ GameObject:
   - component: {fileID: 1543758748}
   - component: {fileID: 1543758747}
   - component: {fileID: 1543758751}
-  - component: {fileID: 1543758752}
   m_Layer: 0
   m_Name: Boton_Volver
   m_TagString: Untagged
@@ -722,7 +798,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d136fd3ed36f7ae4eafc46e556bf0431, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuHoverUI
-  hoverVisual: {fileID: 0}
+  hoverVisual: {fileID: 799763578}
   audioMenu: {fileID: 0}
   subtitleText: {fileID: 0}
   subtitleCanvasGroup: {fileID: 0}
@@ -780,20 +856,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AlphaHitTestImageUI
   alphaThreshold: 0.1
---- !u!114 &1543758752
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1543758745}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9e535420a8664a419385b2e39faa30a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpriteHoverSwapUI
-  normalSprite: {fileID: 21300000, guid: a397b12933639cb45bf12b455a52d8d8, type: 3}
-  hoverSprite: {fileID: 21300000, guid: fd042611ebca25f4c92e072d213bdef5, type: 3}
 --- !u!1 &1588817954
 GameObject:
   m_ObjectHideFlags: 0
@@ -1168,6 +1230,7 @@ MonoBehaviour:
   holdSeconds: 1.5
   openSeconds: 1.2
   closeSeconds: 0.85
+  audioMenu: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
