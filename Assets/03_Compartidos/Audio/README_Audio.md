@@ -2,7 +2,9 @@
 
 Hay 39 audios incorporados (5 músicas y 34 efectos/ambientes) organizados por su uso.
 `CatalogoAudio.json` guarda la ruta exacta, autor, licencia, adaptación, duración,
-GUID y SHA-256 de cada archivo. Todos se descargaron de Kenney u OpenGameArt.
+GUID y SHA-256 de cada archivo. Los efectos proceden de Kenney u OpenGameArt;
+la alarma de cabina es original del proyecto. La música de créditos es una mezcla
+suave de «Himno a Quiñones», de la banda de la FAP, digitalizada por Vinilos Militares del Perú.
 
 ## Dónde encontrar cada sonido
 
@@ -21,7 +23,8 @@ GUID y SHA-256 de cada archivo. Todos se descargaron de Kenney u OpenGameArt.
 - `02_Niveles/Nivel_01/Audio`: música provisional del tutorial y ambiente de viento.
 
 Las rutas anteriores parten de `Assets/`. Los efectos están en WAV PCM16 mono
-a 44.1 kHz, con picos a -3 dBFS; los cuatro efectos de puertas y gravedad usan -6 dBFS. La música está en OGG Vorbis estéreo, con
+a 44.1 kHz. Las puertas y las seis muestras bélicas aprobadas usan picos a -6 dBFS;
+los demás efectos conservan su mezcla anterior. La música está en OGG Vorbis estéreo, con
 importación en streaming. Los archivos originales descargados y herramientas
 de preparación temporal están en `Temp/` o `Builds/` y no se suben a Git.
 
@@ -31,7 +34,7 @@ Los niveles 1–9 y las escenas de pruebas tienen un objeto **AudioNivel**, con 
 
 - Música y viento en fuentes independientes, con volúmenes iniciales bajos.
 - Música tranquila en niveles 1–5 y `MUS_Combate` en niveles 6–9.
-- Efectos distintos para invertir y restaurar gravedad, una vez por cambio real de estado.
+- Efecto mecánico de maniobra al invertir y restaurar gravedad, una vez por cambio real de estado.
 - Disparo del jugador, del enemigo volador y de la torreta.
 - Impactos de daño válido, respetando el contador y la invulnerabilidad existentes.
 - Recogida de combustible y destrucción de enemigos.
@@ -81,8 +84,8 @@ EventTrigger/OnClick para el mismo efecto, porque se duplicaría el sonido.
 
 Encendido, acelerar, desacelerar, apagado y despegue son variantes diseñadas del
 mismo bucle de hélice, con cambios de tono y envolventes; no son grabaciones
-independientes de esas maniobras. La torreta usa una variante grave del disparo
-de ametralladora como efecto provisional, y el impulso se diseñó con viento.
+independientes de esas maniobras. Jugador, enemigo y torreta usan la misma muestra
+aprobada de ametralladora pesada; el impulso se diseñó con viento.
 
 Las variantes de motor, aterrizaje, explosión del jugador, impacto de bala,
 choque adicional, ráfaga e impulso están disponibles en las carpetas, sin
@@ -90,12 +93,49 @@ inventar eventos nuevos ni activar mecánicas que todavía no existen. El motor
 continuo, el daño y el resto de eventos enumerados arriba sí están enlazados.
 La selección requiere una escucha en Play Mode para ajustar la mezcla al gusto.
 
+## Muestras bélicas aprobadas — 13 de diciembre de 2026
+
+Se instalaron exactamente los WAV aprobados, conservando los nombres y GUID de
+los clips existentes. No hace falta reasignarlos en cada escena y el catálogo
+sigue teniendo 39 archivos:
+
+- Gasolina: golpe metálico, vertido breve y cierre de tapa en `SFX_Combustible_Recoger`.
+- Choque: crujido de fuselaje en `SFX_Avion_Impacto`, respetando invulnerabilidad.
+- Combustible bajo: dos pitidos de cabina en `SFX_Avion_CombustibleBajo`.
+- Disparos: ametralladora pesada en jugador, enemigo y torreta.
+- Destrucción: explosión grave con restos metálicos en `SFX_Enemigo_Explosion`.
+- Gravedad: la misma maniobra mecánica aprobada en invertir y restaurar.
+
+Las seis muestras ocupan nueve clips compartidos por los niveles y escenas de
+pruebas. Son diseños sonoros; no grabaciones de aeronaves militares reales.
+Los botones, músicas de menú/niveles y puertas del hangar conservan sus archivos anteriores.
+La música de créditos se actualizó por separado según la elección posterior del usuario.
+
+## Créditos — Himno a Quiñones, mezcla suave
+
+`MUS_Creditos.ogg` usa el fragmento 05:30–07:33 de «Mi Perú - Fuerza Aérea Vol. 1»,
+interpretado por la Banda Sinfónica de la Fuerza Aérea del Perú y digitalizado por
+Vinilos Militares del Perú. Se conserva el nombre, GUID e importación en streaming,
+por lo que el controlador activo de Créditos mantiene su referencia y volumen 0.2.
+
+La mezcla reduce el tempo un 6% sin cambiar la altura de las notas, suaviza los
+agudos, aplica limpieza y compresión ligeras, añade reverberación sutil y fundidos
+de entrada/salida de 2.4/4 s. Es una mezcla de la grabación existente; conserva su
+instrumentación y melodía. Dura aproximadamente 130 s y se reproduce en bucle.
+El nivel medido del OGG es -18.11 LUFS, con pico real -2.77 dBTP, sin saturación.
+
+La música anterior se puede recuperar desde Git. La fuente, el WAV de trabajo y
+una muestra MP3 de 30 s están en `Builds/AudioCreditos_20261213`, fuera de Assets.
+
 ## Créditos y licencias
 
 Incluir el contenido de **CREDITOS_AUDIO.txt** en los créditos o documentación
 que se distribuya con el juego. El motor, la introducción y los disparos usan
-licencias **CC BY**, que requieren atribución; los demás audios seleccionados
-son CC0. El catálogo identifica cada caso y los cambios realizados.
+licencias **CC BY**, que requieren atribución. Las demás fuentes externas de efectos son
+CC0 y la alarma es original del proyecto. Para la grabación de «Himno a Quiñones»
+no se ha verificado una licencia abierta; su procedencia se registra en
+`Licencias/Himno_Quinones_Fuente.txt`. El catálogo identifica cada caso,
+las mezclas de varias fuentes y los cambios realizados.
 
 `propulsor.mp3` era del proyecto y se conserva como respaldo. Su procedencia
 no está documentada por esta incorporación.

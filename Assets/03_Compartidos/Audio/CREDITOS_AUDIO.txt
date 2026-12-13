@@ -1,5 +1,6 @@
 ALAS DE GLORIA — CRÉDITOS DE AUDIO
 Selección inicial: 25 de noviembre de 2026. Puertas y gravedad: 8 de diciembre de 2026.
+Mezcla bélica aprobada: 13 de diciembre de 2026.
 
 INCLUIR ESTOS CRÉDITOS EN LA PANTALLA O DOCUMENTACIÓN DISTRIBUIDA CON EL JUEGO:
 
@@ -21,8 +22,8 @@ Disparos del jugador, enemigo y torreta: "Light Machine Gun" por KuraiWolf.
 https://opengameart.org/content/light-machine-gun
 Licencia Creative Commons Attribution 4.0:
 https://creativecommons.org/licenses/by/4.0/
-Cambios: conversión a WAV mono y normalización; variaciones de tono para
-enemigos y torreta. El sonido de torreta es una adaptación provisional.
+Cambios: WAV mono, tono reducido 10%, filtros y capa grave original de 85 Hz;
+pico -6 dBFS. Misma mezcla aprobada para jugador, enemigo y torreta.
 
 OTROS AUTORES (CC0, ATRIBUCIÓN VOLUNTARIA):
 
@@ -31,19 +32,27 @@ https://kenney.nl/assets/interface-sounds
 https://kenney.nl/assets/impact-sounds
 https://kenney.nl/assets/music-jingles
 https://kenney.nl/assets/sci-fi-sounds
-Puertas: doorOpen_000 y doorClose_000; gravedad: forceField_000 y forceField_002.
+Puertas: doorOpen_000 y doorClose_000.
+Gravedad: engineCircular_000 e impactMetal_000.
+Choque: impactMetal_heavy_000 y explosionCrunch_000.
+Explosión de enemigo: lowFrequency_explosion_000 e impactMetal_000, mezclados
+con explosion2.ogg de EZduzziteh.
 Cambios: WAV mono, cambios de tono y tempo, fundidos y pico -6 dBFS.
 Puertas ajustadas a 1.2 s (apertura) y 0.85 s (cierre).
 Los textos originales de licencia están en la carpeta Licencias.
+
+Vehicle — Fantasy Sound Effects (Tinysized SFX).
+https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx
+Gasolina: metal-hammer-hit-01, water-pour-01 y bottle-plastic-lid-screw-01.
+Choque: metal-fork-scrape-01.
+Cambios: recortes, filtros, ajuste de tono, fundidos, mezcla y pico -6 dBFS.
+Licencia y texto del paquete: Licencias/Vehicle_tinysized.txt.
 
 Brandon Morris / HaelDB — "Orchestra Loop" (música del menú; se eligió CC0).
 https://opengameart.org/content/orchestra-loop
 
 Akikazer — "Menu Loop" (música provisional del tutorial).
 https://opengameart.org/content/menu-loop
-
-SpiderDave — "A New Day" (música de créditos).
-https://opengameart.org/content/a-new-day
 
 Emma_MA — "Determined Pursuit (epic orchestra loop)" (combate).
 https://opengameart.org/content/determined-pursuit-epic-orchestra-loop
@@ -56,7 +65,25 @@ https://opengameart.org/content/explosions-4
 
 CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
 
+DISEÑO ORIGINAL DEL PROYECTO:
+Alarma de combustible: síntesis original de dos tonos con armónicos
+a 420/540 Hz y ruido de fondo; no contiene grabaciones externas.
+
 El archivo CatalogoAudio.json identifica fuente, licencia, adaptación,
 duración y huella SHA-256 de cada uno de los 39 archivos incorporados.
 propulsor.mp3 ya existía antes de esta selección; no se le atribuye una
 licencia ni un autor nuevos y se conserva como respaldo.
+
+MÚSICA DE CRÉDITOS — GRABACIÓN SELECCIONADA POR EL USUARIO:
+
+«Himno a Quiñones», del disco «Mi Perú - Fuerza Aérea Vol. 1».
+Interpretación: Banda Sinfónica de la Fuerza Aérea del Perú.
+Digitalización publicada por Vinilos Militares del Perú.
+Fuente, tramo 05:30–07:33:
+https://www.youtube.com/watch?v=vcmGgplv37E&t=330s
+Ficha del disco:
+https://vinilosmilitaresperu.com/vinilos-peruanos.html
+Cambios: recorte, limpieza ligera, ecualización cálida, tempo -6% sin cambio
+de tono, reverberación, compresión suave, normalización y fundidos.
+No se ha verificado una licencia abierta para esta grabación. No se atribuye CC0.
+Detalles de procedencia: Licencias/Himno_Quinones_Fuente.txt.
