@@ -94,3 +94,11 @@ desktop.ini
 # IDEs & Editors
 .idea/
 .vscode/
+
+# Blender: respaldos automaticos, renders y previews locales
+*.blend1
+Fuentes/Blender/render_final*/
+Fuentes/Blender/Previews/
+
+# Respaldos locales de cinematicas
+Respaldo_Cinematicas/
