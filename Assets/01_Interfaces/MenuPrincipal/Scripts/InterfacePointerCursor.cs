@@ -30,8 +30,12 @@ public sealed class InterfacePointerCursor : MonoBehaviour
     private void LateUpdate()
     {
         string scene = SceneManager.GetActiveScene().name;
+        bool pausaAbierta = SceneManager.GetSceneByName("Pausa").isLoaded;
+        bool configuracionAbierta = SceneManager.GetSceneByName("Configuracion").isLoaded;
+        bool nivelFallidoAbierto = SceneManager.GetSceneByName("NivelFallido").isLoaded;
+        bool interfazValida = scene == "MenuPrincipal" || scene == "Creditos" || scene == "SeleccionNiveles" || scene == "Configuracion" || scene == "Pausa" || scene == "NivelFallido" || pausaAbierta || configuracionAbierta || nivelFallidoAbierto;
         EventSystem events = EventSystem.current;
-        if ((scene != "MenuPrincipal" && scene != "Creditos" && scene != "SeleccionNiveles" && scene != "Configuracion") ||
+        if (!interfazValida ||
             events == null || !Input.mousePresent || Cursor.lockState != CursorLockMode.None)
         {
             ShowHand(false);

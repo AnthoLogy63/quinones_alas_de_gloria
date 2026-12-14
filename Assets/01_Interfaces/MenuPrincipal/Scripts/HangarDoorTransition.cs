@@ -12,6 +12,8 @@ public class HangarDoorTransition : MonoBehaviour
     public float holdSeconds = 1.5f;
     public float openSeconds = 1.2f;
     public float closeSeconds = 0.85f;
+    [Tooltip("Si está desactivado, la transición comienza abierta y no tapa la escena al cargarla.")]
+    public bool abrirAlIniciar = true;
     public AudioDeMenu audioMenu;
 
     private bool opened;
@@ -19,6 +21,8 @@ public class HangarDoorTransition : MonoBehaviour
     public bool IsReady => opened && !closing;
     private float closeElapsed;
     private string pendingScenePath;
+    private string pendingUnloadSceneName;
+    private LoadSceneMode pendingLoadMode = LoadSceneMode.Single;
 
 private IEnumerator Start()
     {
@@ -32,6 +36,16 @@ private IEnumerator Start()
         rightDoor.anchoredPosition = Vector2.zero;
         if (leftImage != null) leftImage.raycastTarget = false;
         if (rightImage != null) rightImage.raycastTarget = false;
+
+        if (!abrirAlIniciar)
+        {
+            opened = true;
+            float halfWidth = GetHalfWidth();
+            leftDoor.anchoredPosition = new Vector2(-halfWidth, 0f);
+            rightDoor.anchoredPosition = new Vector2(halfWidth, 0f);
+            if (!string.IsNullOrEmpty(pendingScenePath) || !string.IsNullOrEmpty(pendingUnloadSceneName)) BeginClose();
+            yield break;
+        }
 
         yield return null;
         yield return new WaitForSecondsRealtime(holdSeconds);
@@ -49,14 +63,48 @@ public void CloseThenLoadScene(string scenePath)
         if (closing || string.IsNullOrEmpty(scenePath)) return;
 
         pendingScenePath = scenePath;
+        pendingUnloadSceneName = null;
+        pendingLoadMode = LoadSceneMode.Single;
         if (opened)
             BeginClose();
+    }
+
+    public void CloseThenLoadSceneAdditive(string scenePath)
+    {
+        if (closing || string.IsNullOrEmpty(scenePath)) return;
+
+        pendingScenePath = scenePath;
+        pendingUnloadSceneName = null;
+        pendingLoadMode = LoadSceneMode.Additive;
+        if (opened) BeginClose();
+    }
+
+    public void CloseThenUnloadScene(string sceneName)
+    {
+        if (closing || string.IsNullOrEmpty(sceneName)) return;
+
+        pendingScenePath = null;
+        pendingUnloadSceneName = sceneName;
+        if (opened) BeginClose();
+    }
+
+    public void AbrirSinAnimacion()
+    {
+        if (leftDoor == null || rightDoor == null) return;
+        closing = false;
+        opened = true;
+        float halfWidth = GetHalfWidth();
+        leftDoor.anchoredPosition = new Vector2(-halfWidth, 0f);
+        rightDoor.anchoredPosition = new Vector2(halfWidth, 0f);
+        if (leftImage != null) leftImage.raycastTarget = false;
+        if (rightImage != null) rightImage.raycastTarget = false;
     }
 
     public void CloseThenQuit()
     {
         if (!opened || closing) return;
         pendingScenePath = null;
+        pendingUnloadSceneName = null;
         BeginClose();
     }
 
@@ -88,9 +136,18 @@ public void CloseThenLoadScene(string scenePath)
             closing = false;
             leftDoor.anchoredPosition = Vector2.zero;
             rightDoor.anchoredPosition = Vector2.zero;
+            if (!string.IsNullOrEmpty(pendingUnloadSceneName))
+            {
+                string sceneToUnload = pendingUnloadSceneName;
+                pendingUnloadSceneName = null;
+                SceneManager.UnloadSceneAsync(sceneToUnload);
+                return;
+            }
             if (!string.IsNullOrEmpty(pendingScenePath))
             {
-                SceneManager.LoadScene(pendingScenePath);
+                string sceneToLoad = pendingScenePath;
+                pendingScenePath = null;
+                SceneManager.LoadScene(sceneToLoad, pendingLoadMode);
                 return;
             }
 #if UNITY_EDITOR

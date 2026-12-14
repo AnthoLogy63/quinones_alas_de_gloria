@@ -786,6 +786,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoadSceneOnClickUI
   scenePath: Assets/01_Interfaces/MenuPrincipal/MenuPrincipal.unity
   transition: {fileID: 2064963256}
+  volverAPausaSiExiste: 1
 --- !u!114 &1543758748
 MonoBehaviour:
   m_ObjectHideFlags: 0
