@@ -30,8 +30,12 @@ public sealed class InterfacePointerCursor : MonoBehaviour
     private void LateUpdate()
     {
         string scene = SceneManager.GetActiveScene().name;
+        bool pausaAbierta = SceneManager.GetSceneByName("Pausa").isLoaded;
+        bool configuracionAbierta = SceneManager.GetSceneByName("Configuracion").isLoaded;
+        bool nivelFallidoAbierto = SceneManager.GetSceneByName("NivelFallido").isLoaded;
+        bool interfazValida = scene == "MenuPrincipal" || scene == "Creditos" || scene == "SeleccionNiveles" || scene == "Configuracion" || scene == "Pausa" || scene == "NivelFallido" || pausaAbierta || configuracionAbierta || nivelFallidoAbierto;
         EventSystem events = EventSystem.current;
-        if ((scene != "MenuPrincipal" && scene != "Creditos" && scene != "SeleccionNiveles") ||
+        if (!interfazValida ||
             events == null || !Input.mousePresent || Cursor.lockState != CursorLockMode.None)
         {
             ShowHand(false);
@@ -57,7 +61,11 @@ public sealed class InterfacePointerCursor : MonoBehaviour
                 clickable = control.isActiveAndEnabled && control.IsInteractable();
             }
             else
-                clickable = ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) != null;
+            {
+                clickable = ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) != null ||
+                            ExecuteEvents.GetEventHandler<IPointerDownHandler>(hits[0].gameObject) != null ||
+                            ExecuteEvents.GetEventHandler<IDragHandler>(hits[0].gameObject) != null;
+            }
         }
         ShowHand(clickable);
     }

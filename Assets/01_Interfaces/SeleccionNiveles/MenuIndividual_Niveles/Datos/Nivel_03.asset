@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 871ac0ec787308245840af1e632f4039, type: 3}
+  m_Name: Nivel_03
+  m_EditorClassIdentifier: Assembly-CSharp::NivelData
+  numeroNivel: 3
+  tituloNivel: "NIVEL 3 \xB7 DESAFIANDO AL CIELO"
+  nombreEscena: Nivel_03
+  tituloImagen: El vuelo invertido de 1939
+  historia: "El 21 de enero de 1939, Jos\xE9 Abelardo Qui\xF1ones se gradu\xF3 como
+    alf\xE9rez de Aeron\xE1utica en la promoci\xF3n Comandante Jos\xE9 Lucas Raguz.
+    Culmin\xF3 su formaci\xF3n con 307 horas y 34 minutos de vuelo y obtuvo el reconocimiento
+    Ala de Oro, otorgado por sus destacadas calificaciones y por alcanzar el primer
+    puesto en la especialidad de piloto de caza.\r\n\r\nDurante la ceremonia de graduaci\xF3n
+    particip\xF3 en una demostraci\xF3n de alta acrobacia. En ella realiz\xF3 maniobras
+    invertidas a muy baja altura, mostrando un dominio excepcional de la aeronave
+    y una gran precisi\xF3n en el control del vuelo. La exhibici\xF3n llam\xF3 la
+    atenci\xF3n de los asistentes y qued\xF3 como uno de los episodios m\xE1s recordados
+    de su formaci\xF3n.\r\n\r\nEste reconocimiento marc\xF3 el inicio de su carrera
+    como oficial de la aviaci\xF3n militar peruana. Su habilidad no se limitaba a
+    ejecutar maniobras llamativas: era el resultado de la preparaci\xF3n, la pr\xE1ctica
+    constante y la confianza adquirida durante a\xF1os de instrucci\xF3n. El nivel
+    toma como inspiraci\xF3n aquella demostraci\xF3n de destreza a\xE9rea de 1939."
+  fraseConmemorativa: "\xABEl valor tambi\xE9n se demuestra dominando el cielo.\xBB"
+  imagenPreview: {fileID: 0}
+  estrellasObtenidas: 0

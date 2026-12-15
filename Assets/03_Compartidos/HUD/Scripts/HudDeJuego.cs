@@ -18,6 +18,10 @@ public class HudDeJuego : MonoBehaviour
 {
     [Header("Opciones")]
     public string escenaMenu = "MenuPrincipal";
+    [Tooltip("Escena overlay que se carga al pausar dentro de un nivel.")]
+    public string escenaPausa = "Pausa";
+    [Tooltip("Escena overlay que se carga al perder una misión.")]
+    public string escenaNivelFallido = "NivelFallido";
     [Tooltip("Segundos que se muestra la ayuda de controles al empezar (0 = no mostrar).")]
     public float segundosDeAyuda = 14f;
     [Tooltip("Segundos de espera antes de mostrar la pantalla de resultado.")]
@@ -79,6 +83,8 @@ public class HudDeJuego : MonoBehaviour
     private Text[] lineasAviso;
 
     private bool pausado;
+    private bool pausaSceneLoaded;
+    private bool falloSceneLoaded;
     private float tiempoResultado = -1f;
     private float tiempoInicio;
     private float brilloDestello;
@@ -133,6 +139,8 @@ public class HudDeJuego : MonoBehaviour
         EventosDeJuego.AcrobaciaRechazada -= AlRechazarAcrobacia;
         if (pausado)
             Time.timeScale = 1f;
+        CerrarEscenaPausa();
+        CerrarEscenaNivelFallido();
     }
 
     void Start()
@@ -229,6 +237,13 @@ public class HudDeJuego : MonoBehaviour
         }
         txtResultadoCuerpo.text = $"{causa}\n\nPuntos:  {puntos:N0}\nImpactos:  {colisiones} de {colisionesMax}";
         txtResultadoTeclas.text = "[ R ] Reintentar     [ M ] Menú";
+        capaResultado.SetActive(false);
+        Time.timeScale = 0f;
+        if (!falloSceneLoaded && !string.IsNullOrEmpty(escenaNivelFallido))
+        {
+            SceneManager.LoadScene(escenaNivelFallido, LoadSceneMode.Additive);
+            falloSceneLoaded = true;
+        }
     }
 
     // =================================================================== bucle
@@ -280,7 +295,7 @@ public class HudDeJuego : MonoBehaviour
         // Ayuda de controles: aparece al empezar, se apaga sola y vuelve con H
         if (panelAyuda != null)
         {
-            bool ocupado = capaResultado.activeSelf || capaPausa.activeSelf;
+            bool ocupado = capaResultado.activeSelf || pausado;
             float restante = finAyuda - Time.unscaledTime;
             bool visible = restante > 0f && !ocupado;
             panelAyuda.SetActive(visible);
@@ -289,7 +304,7 @@ public class HudDeJuego : MonoBehaviour
                 grupoAyuda.alpha = Mathf.Clamp01(restante / 1.5f);
         }
 
-        if (tiempoResultado > 0f && Time.unscaledTime >= tiempoResultado && !capaResultado.activeSelf)
+        if (!falloSceneLoaded && tiempoResultado > 0f && Time.unscaledTime >= tiempoResultado && !capaResultado.activeSelf)
         {
             capaResultado.SetActive(true);
             capaPausa.SetActive(false);
@@ -306,7 +321,7 @@ public class HudDeJuego : MonoBehaviour
         bool terminado = capaResultado.activeSelf || tiempoResultado > 0f;
 
         if (Input.GetKeyDown(KeyCode.Escape) && !terminado)
-            EstablecerPausa(!pausado);
+            AlternarPausa();
 
         if (Input.GetKeyDown(KeyCode.H) && !terminado && !pausado)
             finAyuda = Time.unscaledTime < finAyuda ? 0f : Time.unscaledTime + 12f;
@@ -336,7 +351,56 @@ public class HudDeJuego : MonoBehaviour
     {
         pausado = valor;
         Time.timeScale = valor ? 0f : 1f;
-        capaPausa.SetActive(valor);
+        capaPausa.SetActive(false);
+
+        if (valor)
+        {
+            if (!pausaSceneLoaded && !string.IsNullOrEmpty(escenaPausa))
+            {
+                SceneManager.LoadScene(escenaPausa, LoadSceneMode.Additive);
+                pausaSceneLoaded = true;
+            }
+        }
+        else
+        {
+            CerrarEscenaPausa();
+        }
+    }
+
+    // Puede enlazarse directamente al OnClick de cualquier botón de pausa del HUD.
+    public void AlternarPausa()
+    {
+        if (!capaResultado.activeSelf) EstablecerPausa(!pausado);
+    }
+
+    // Lo llama la escena overlay Pausa al cerrarse para sincronizar el estado del HUD.
+    public void NotificarPausaCerrada()
+    {
+        pausado = false;
+        Time.timeScale = 1f;
+        capaPausa.SetActive(false);
+        pausaSceneLoaded = false;
+    }
+
+    void CerrarEscenaPausa()
+    {
+        if (string.IsNullOrEmpty(escenaPausa))
+            return;
+
+        Scene escena = SceneManager.GetSceneByName(escenaPausa);
+        if (escena.IsValid() && escena.isLoaded)
+            SceneManager.UnloadSceneAsync(escena);
+
+        pausaSceneLoaded = false;
+    }
+
+    void CerrarEscenaNivelFallido()
+    {
+        if (string.IsNullOrEmpty(escenaNivelFallido)) return;
+        Scene escena = SceneManager.GetSceneByName(escenaNivelFallido);
+        if (escena.IsValid() && escena.isLoaded)
+            SceneManager.UnloadSceneAsync(escena);
+        falloSceneLoaded = false;
     }
 
     static bool Parpadeo(float hz) { return Mathf.Sin(Time.unscaledTime * hz * Mathf.PI * 2f) > 0f; }

@@ -34,11 +34,11 @@ foreach ($folder in @('Assets', 'ProjectSettings')) {
 "m_EditorVersion: $validationVersion" | Set-Content -LiteralPath (Join-Path $scratch 'ProjectSettings\ProjectVersion.txt')
 $sourceManifest = Get-Content -LiteralPath (Join-Path $repoRoot 'Packages\manifest.json') -Raw | ConvertFrom-Json
 $dependencies = [ordered]@{}
-foreach ($package in @('com.unity.render-pipelines.universal', 'com.unity.ugui')) {
+foreach ($package in @('com.unity.render-pipelines.universal', 'com.unity.ugui', 'com.unity.timeline')) {
     $version = $sourceManifest.dependencies.$package
     if ($version) { $dependencies[$package] = $version }
 }
-foreach ($module in @('audio', 'physics', 'imgui', 'ui', 'animation', 'particlesystem', 'terrain', 'terrainphysics', 'jsonserialize')) {
+foreach ($module in @('audio', 'physics', 'imgui', 'ui', 'animation', 'particlesystem', 'terrain', 'terrainphysics', 'jsonserialize', 'director', 'video', 'imageconversion')) {
     $dependencies["com.unity.modules.$module"] = '1.0.0'
 }
 New-Item -ItemType Directory -Force -Path (Join-Path $scratch 'Packages') | Out-Null

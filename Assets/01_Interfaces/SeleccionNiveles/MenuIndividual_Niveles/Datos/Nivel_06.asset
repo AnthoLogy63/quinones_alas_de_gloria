@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 871ac0ec787308245840af1e632f4039, type: 3}
+  m_Name: Nivel_06
+  m_EditorClassIdentifier: Assembly-CSharp::NivelData
+  numeroNivel: 6
+  tituloNivel: "NIVEL 6 \xB7 SOMBRAS SOBRE LA FRONTERA"
+  nombreEscena: Nivel_06
+  tituloImagen: Un cielo bajo amenaza
+  historia: "Durante julio de 1941, las operaciones a\xE9reas en el norte peruano
+    se desarrollaron bajo una presi\xF3n creciente. La escuadrilla deb\xEDa estar
+    preparada para proteger a las fuerzas terrestres y responder a las necesidades
+    del frente. Las alertas, las condiciones del terreno y la posibilidad de fuego
+    desde tierra convert\xEDan cada salida en una tarea de riesgo.\r\n\r\nEl 12 de
+    julio, la escuadrilla recibi\xF3 la orden de retornar a Chiclayo y ser reemplazada
+    por otras aeronaves. Qui\xF1ones consideraba que los aviones NA-50 que pilotaba
+    ofrec\xEDan mejores condiciones para cumplir las tareas asignadas y expres\xF3
+    su deseo de continuar al servicio en el frente. En una carta dirigida al teniente
+    coronel Manuel Odr\xEDa manifest\xF3 su voluntad de servir a la patria con el
+    avi\xF3n que tripulaba.\r\n\r\nEl 20 de julio se dispuso neutralizar posiciones
+    ecuatorianas, entre ellas el puesto de Quebrada Seca. El ataque previsto para
+    el d\xEDa 22 tuvo que aplazarse debido a la nubosidad baja. Este contexto permite
+    representar la incertidumbre y el peligro de las operaciones previas a la misi\xF3n
+    final, sin convertir el nivel en la descripci\xF3n de un combate individual no
+    documentado."
+  fraseConmemorativa: "\xABEl coraje no elimina el peligro: permite enfrentarlo.\xBB"
+  imagenPreview: {fileID: 0}
+  estrellasObtenidas: 0

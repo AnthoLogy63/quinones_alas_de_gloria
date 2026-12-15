@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 871ac0ec787308245840af1e632f4039, type: 3}
+  m_Name: Nivel_01
+  m_EditorClassIdentifier: Assembly-CSharp::NivelData
+  numeroNivel: 1
+  tituloNivel: "NIVEL 1 \xB7 ALAS DE UN SUE\xD1O"
+  nombreEscena: Nivel_01
+  tituloImagen: "Los primeros sue\xF1os de vuelo"
+  historia: "Jos\xE9 Abelardo Qui\xF1ones Gonzales naci\xF3 el 22 de abril de 1914
+    en el puerto de Pimentel, en Lambayeque. Fue el tercero de cuatro hermanos y
+    pas\xF3 sus primeros a\xF1os entre el entorno familiar y la parcela agr\xEDcola
+    conocida como El Palmo. Desde peque\xF1o mostr\xF3 curiosidad por la naturaleza
+    y, seg\xFAn recuerdos familiares, disfrutaba observando el vuelo de las aves
+    sobre la costa.\r\n\r\nSu vida escolar comenz\xF3 en Pimentel y continu\xF3 en
+    el Colegio Nacional San Jos\xE9 de Chiclayo. All\xED conoci\xF3 al director Karl
+    Weiss, quien promov\xEDa el inter\xE9s por la aeron\xE1utica y acercaba a sus
+    estudiantes a la construcci\xF3n y el vuelo de planeadores. Esta experiencia
+    despert\xF3 y fortaleci\xF3 la vocaci\xF3n de Qui\xF1ones por convertirse en
+    aviador.\r\n\r\nEn 1928 se traslad\xF3 a Lima para continuar sus estudios en
+    el Colegio Sagrados Corazones de La Recoleta y, posteriormente, en el Colegio
+    Nuestra Se\xF1ora de Guadalupe, donde termin\xF3 la secundaria en 1933. Durante
+    esos a\xF1os destac\xF3 por su disciplina, su rendimiento acad\xE9mico y su participaci\xF3n
+    deportiva. Su inter\xE9s por el vuelo, que hab\xEDa comenzado en la ni\xF1ez,
+    se convirti\xF3 en un objetivo de vida."
+  fraseConmemorativa: "\xABLos grandes vuelos comienzan con un sue\xF1o.\xBB"
+  imagenPreview: {fileID: 0}
+  estrellasObtenidas: 3

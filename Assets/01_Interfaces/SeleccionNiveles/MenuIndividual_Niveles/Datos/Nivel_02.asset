@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 871ac0ec787308245840af1e632f4039, type: 3}
+  m_Name: Nivel_02
+  m_EditorClassIdentifier: Assembly-CSharp::NivelData
+  numeroNivel: 2
+  tituloNivel: "NIVEL 2 \xB7 EL LLAMADO DE LOS CIELOS"
+  nombreEscena: Nivel_02
+  tituloImagen: El comienzo de una vida entre aviones
+  historia: "Al terminar sus estudios escolares, Qui\xF1ones decidi\xF3 seguir la
+    carrera de aviador militar. Convencer a su padre de que apoyara esa elecci\xF3n
+    no fue sencillo, pero finalmente logr\xF3 postular a la Escuela Central de Aviaci\xF3n
+    Jorge Ch\xE1vez, en la base a\xE9rea de Las Palmas, Lima. En 1935 ingres\xF3
+    como cadete y form\xF3 parte de la promoci\xF3n Comandante Jos\xE9 Lucas Raguz.\r\n\r\nSu
+    formaci\xF3n combin\xF3 clases te\xF3ricas, instrucci\xF3n militar, preparaci\xF3n
+    f\xEDsica y numerosas horas de pr\xE1ctica. En los hangares y campos de vuelo
+    aprendi\xF3 a reconocer las aeronaves, seguir procedimientos y desarrollar el
+    control necesario para pilotar. Su facilidad para asimilar las t\xE9cnicas de
+    vuelo hizo que destacara entre sus compa\xF1eros.\r\n\r\nUno de los hitos de
+    esta etapa fue realizar su primer vuelo en solitario en un avi\xF3n Morane-Saulnier
+    MS.316, despu\xE9s de aproximadamente cuatro horas y cuarenta minutos de instrucci\xF3n
+    con un instructor. Esta temprana destreza confirm\xF3 sus condiciones como piloto
+    y anticip\xF3 el reconocimiento que obtendr\xEDa al graduarse. La etapa representa
+    el paso de una vocaci\xF3n juvenil a una preparaci\xF3n profesional."
+  fraseConmemorativa: "\xABLa disciplina convierte la vocaci\xF3n en grandeza.\xBB"
+  imagenPreview: {fileID: 0}
+  estrellasObtenidas: 0

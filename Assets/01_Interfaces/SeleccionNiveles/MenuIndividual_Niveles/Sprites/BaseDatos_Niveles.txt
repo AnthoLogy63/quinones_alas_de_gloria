@@ -1,0 +1,183 @@
+DISEÑO BIOGRÁFICO Y NARRATIVO DE LOS NIVELES
+Proyecto: José Abelardo Quiñones
+Documento de referencia para el videojuego | 10 niveles | Unity | Estilo 2.5D
+
+PROPÓSITO
+Presentar los diez niveles a través de momentos de la vida y trayectoria aeronáutica de José Abelardo Quiñones Gonzales. Cada nivel contiene el título de la misión, un título breve para la imagen de acompañamiento, una reseña histórica y una frase conmemorativa original.
+
+CRITERIO DE RIGOR HISTÓRICO
+Los niveles 1 al 6 y 9 al 10 se apoyan en hechos o contextos documentados de la vida de Quiñones y del conflicto de 1941. Los niveles 7 y 8 son recreaciones ficticias creadas para la jugabilidad; no deben presentarse como misiones históricas que él haya realizado. Las frases conmemorativas son textos originales del proyecto, no citas históricas del héroe.
+
+============================================================
+NIVEL 1 · ALAS DE UN SUEÑO
+
+TÍTULO DE LA IMAGEN: Los primeros sueños de vuelo
+
+HISTORIA
+José Abelardo Quiñones Gonzales nació el 22 de abril de 1914 en el puerto de Pimentel, en Lambayeque. Fue el tercero de cuatro hermanos y pasó sus primeros años entre el entorno familiar y la parcela agrícola conocida como El Palmo. Desde pequeño mostró curiosidad por la naturaleza y, según recuerdos familiares, disfrutaba observando el vuelo de las aves sobre la costa.
+
+Su vida escolar comenzó en Pimentel y continuó en el Colegio Nacional San José de Chiclayo. Allí conoció al director Karl Weiss, quien promovía el interés por la aeronáutica y acercaba a sus estudiantes a la construcción y el vuelo de planeadores. Esta experiencia despertó y fortaleció la vocación de Quiñones por convertirse en aviador.
+
+En 1928 se trasladó a Lima para continuar sus estudios en el Colegio Sagrados Corazones de La Recoleta y, posteriormente, en el Colegio Nuestra Señora de Guadalupe, donde terminó la secundaria en 1933. Durante esos años destacó por su disciplina, su rendimiento académico y su participación deportiva. Su interés por el vuelo, que había comenzado en la niñez, se convirtió en un objetivo de vida.
+
+FRASE CONMEMORATIVA
+«Los grandes vuelos comienzan con un sueño.»
+
+============================================================
+NIVEL 2 · EL LLAMADO DE LOS CIELOS
+
+TÍTULO DE LA IMAGEN: El comienzo de una vida entre aviones
+
+HISTORIA
+Al terminar sus estudios escolares, Quiñones decidió seguir la carrera de aviador militar. Convencer a su padre de que apoyara esa elección no fue sencillo, pero finalmente logró postular a la Escuela Central de Aviación Jorge Chávez, en la base aérea de Las Palmas, Lima. En 1935 ingresó como cadete y formó parte de la promoción Comandante José Lucas Raguz.
+
+Su formación combinó clases teóricas, instrucción militar, preparación física y numerosas horas de práctica. En los hangares y campos de vuelo aprendió a reconocer las aeronaves, seguir procedimientos y desarrollar el control necesario para pilotar. Su facilidad para asimilar las técnicas de vuelo hizo que destacara entre sus compañeros.
+
+Uno de los hitos de esta etapa fue realizar su primer vuelo en solitario en un avión Morane-Saulnier MS.316, después de aproximadamente cuatro horas y cuarenta minutos de instrucción con un instructor. Esta temprana destreza confirmó sus condiciones como piloto y anticipó el reconocimiento que obtendría al graduarse. La etapa representa el paso de una vocación juvenil a una preparación profesional.
+
+FRASE CONMEMORATIVA
+«La disciplina convierte la vocación en grandeza.»
+
+============================================================
+NIVEL 3 · DESAFIANDO AL CIELO
+
+TÍTULO DE LA IMAGEN: El vuelo invertido de 1939
+
+HISTORIA
+El 21 de enero de 1939, José Abelardo Quiñones se graduó como alférez de Aeronáutica en la promoción Comandante José Lucas Raguz. Culminó su formación con 307 horas y 34 minutos de vuelo y obtuvo el reconocimiento Ala de Oro, otorgado por sus destacadas calificaciones y por alcanzar el primer puesto en la especialidad de piloto de caza.
+
+Durante la ceremonia de graduación participó en una demostración de alta acrobacia. En ella realizó maniobras invertidas a muy baja altura, mostrando un dominio excepcional de la aeronave y una gran precisión en el control del vuelo. La exhibición llamó la atención de los asistentes y quedó como uno de los episodios más recordados de su formación.
+
+Este reconocimiento marcó el inicio de su carrera como oficial de la aviación militar peruana. Su habilidad no se limitaba a ejecutar maniobras llamativas: era el resultado de la preparación, la práctica constante y la confianza adquirida durante años de instrucción. El nivel toma como inspiración aquella demostración de destreza aérea de 1939.
+
+FRASE CONMEMORATIVA
+«El valor también se demuestra dominando el cielo.»
+
+============================================================
+NIVEL 4 · ALAS DE ACERO
+
+TÍTULO DE LA IMAGEN: El piloto del North American NA-50
+
+HISTORIA
+Después de graduarse, Quiñones inició su vida como oficial en el Escuadrón de Aviación N.º 4, con sede en Ancón. Durante esta etapa amplió su experiencia con aeronaves militares y se calificó como paracaidista. Su formación no se limitó al pilotaje: también desarrolló capacidades que serían importantes para las operaciones de la aviación militar.
+
+Posteriormente pasó por la base aérea de Las Palmas y fue destinado al XXI Escuadrón de Caza, vinculado al Primer Grupo Aéreo con sede en Chiclayo. Allí integró la Escuadrilla de Caza N.º 41 y participó en actividades de alta acrobacia. También formó parte de la unidad de paracaidistas, que realizó en 1939 uno de los primeros lanzamientos colectivos de este tipo en Sudamérica.
+
+En Chiclayo se especializó en los aviones de caza North American NA-50, conocidos como «Toritos». Estas aeronaves serían las que utilizaría durante las operaciones de 1941. En 1941 ascendió al grado de teniente de Aeronáutica y continuó su preparación como piloto de caza. Esta etapa representa su consolidación como oficial y su transición hacia responsabilidades operativas.
+
+FRASE CONMEMORATIVA
+«La preparación forja el carácter de quienes sirven.»
+
+============================================================
+NIVEL 5 · VIENTOS DE GUERRA
+
+TÍTULO DE LA IMAGEN: Vigilancia sobre la frontera norte
+
+HISTORIA
+En 1941, el conflicto entre Perú y Ecuador elevó la tensión en la frontera norte, especialmente en la zona del río Zarumilla. La aviación peruana fue incorporada a las operaciones para brindar protección y cobertura a las fuerzas terrestres, además de prestar apoyo aéreo cuando fuera necesario. Quiñones integraba la Escuadrilla de Caza N.º 41, equipada con aviones North American NA-50.
+
+El 5 de julio de 1941, ante los movimientos de tropas ecuatorianas en la frontera, la escuadrilla fue destinada al Teatro de Operaciones del Norte. Desde allí debía apoyar a la Primera División Ligera del Ejército peruano. Sus tareas exigían preparación, coordinación con las fuerzas en tierra y capacidad para operar en un escenario de tensión militar.
+
+En los primeros días de operaciones se realizaron patrullajes ante alertas sobre la presencia de aeronaves enemigas. Uno de esos vuelos ocurrió el 7 de julio: los aviones despegaron para recorrer la zona fronteriza, aunque no llegaron a establecer contacto y retornaron a su base. El nivel toma como referencia estas tareas de vigilancia y cobertura aérea, sin atribuirle a Quiñones una misión de reconocimiento fotográfico no confirmada.
+
+FRASE CONMEMORATIVA
+«Servir al Perú también exige observar, prevenir y proteger.»
+
+============================================================
+NIVEL 6 · SOMBRAS SOBRE LA FRONTERA
+
+TÍTULO DE LA IMAGEN: Un cielo bajo amenaza
+
+HISTORIA
+Durante julio de 1941, las operaciones aéreas en el norte peruano se desarrollaron bajo una presión creciente. La escuadrilla debía estar preparada para proteger a las fuerzas terrestres y responder a las necesidades del frente. Las alertas, las condiciones del terreno y la posibilidad de fuego desde tierra convertían cada salida en una tarea de riesgo.
+
+El 12 de julio, la escuadrilla recibió la orden de retornar a Chiclayo y ser reemplazada por otras aeronaves. Quiñones consideraba que los aviones NA-50 que pilotaba ofrecían mejores condiciones para cumplir las tareas asignadas y expresó su deseo de continuar al servicio en el frente. En una carta dirigida al teniente coronel Manuel Odría manifestó su voluntad de servir a la patria con el avión que tripulaba.
+
+El 20 de julio se dispuso neutralizar posiciones ecuatorianas, entre ellas el puesto de Quebrada Seca. El ataque previsto para el día 22 tuvo que aplazarse debido a la nubosidad baja. Este contexto permite representar la incertidumbre y el peligro de las operaciones previas a la misión final, sin convertir el nivel en la descripción de un combate individual no documentado.
+
+FRASE CONMEMORATIVA
+«El coraje no elimina el peligro: permite enfrentarlo.»
+
+============================================================
+NIVEL 7 · FUEGO EN LOS CIELOS
+
+TÍTULO DE LA IMAGEN: Combate aéreo en la frontera
+
+HISTORIA
+Este nivel introduce un enfrentamiento entre aeronaves creado para el videojuego. Su ambientación toma como referencia el clima de tensión del conflicto peruano-ecuatoriano de 1941, cuando las fuerzas aéreas cumplían labores de patrullaje, protección y apoyo a las unidades terrestres. Sin embargo, no representa una misión concreta documentada de José Abelardo Quiñones.
+
+La presencia de aeronaves adversarias, los intercambios de disparos y la persecución en el aire son recursos ficticios incorporados para ampliar los desafíos y variar la experiencia de juego. No deben interpretarse como una reconstrucción de un combate aéreo en el que Quiñones haya participado ni como un episodio confirmado de su biografía.
+
+La misión busca transmitir la tensión de volar en un espacio aéreo hostil y poner a prueba la habilidad del jugador para maniobrar, mantener el control de la aeronave y alcanzar una ruta segura. La figura de Quiñones funciona como referencia de valentía, preparación y servicio, mientras que el enfrentamiento pertenece exclusivamente a la ficción del videojuego.
+
+FRASE CONMEMORATIVA
+«La valentía se mantiene firme incluso en medio de la adversidad.»
+
+============================================================
+NIVEL 8 · EL RUGIDO DE LA TORMENTA
+
+TÍTULO DE LA IMAGEN: Entre el fuego y la misión
+
+HISTORIA
+Este nivel presenta una operación de ataque a posiciones terrestres diseñada para la jugabilidad. El escenario se inspira en el contexto general de las operaciones aéreas de 1941 en la frontera norte, donde la aviación tenía la función de apoyar el avance de las fuerzas terrestres y actuar contra posiciones militares determinadas.
+
+Las secuencias de aproximación, los objetivos, las defensas y los ataques que aparecen en esta misión son una recreación ficticia. No corresponden a una operación específica atribuida a Quiñones ni deben confundirse con el ataque histórico a Quebrada Seca, que se aborda en los dos últimos niveles.
+
+La experiencia busca transmitir la dificultad de operar bajo presión, reconocer objetivos y completar una misión mientras el entorno representa una amenaza constante. Así, el jugador se prepara para el desenlace histórico que inspira la última parte del videojuego, sin presentar los acontecimientos ficticios como hechos documentados.
+
+FRASE CONMEMORATIVA
+«La grandeza se revela cuando el deber exige más.»
+
+============================================================
+NIVEL 9 · EL ÚLTIMO AMANECER — PARTE I
+
+TÍTULO DE LA IMAGEN: Rumbo a Quebrada Seca
+
+HISTORIA
+El 23 de julio de 1941, tras el aplazamiento del ataque previsto para el día anterior por las condiciones meteorológicas, se preparó una nueva salida contra las posiciones ecuatorianas de Quebrada Seca, en la zona del río Zarumilla. El objetivo era neutralizar la artillería ubicada en ese puesto, dentro de las operaciones militares desarrolladas en la frontera norte.
+
+A las 07:50 de la mañana despegaron cuatro aviones North American NA-50. La formación estaba integrada por el teniente comandante Antonio Alberti, el teniente Fernando Parraud, el teniente José Abelardo Quiñones y el alférez Manuel Rivera. Quiñones participó como parte de la escuadrilla, pilotando uno de los «Toritos» destinados a la operación.
+
+La misión avanzó hacia el sector de Quebrada Seca para apoyar las acciones de la Primera División Ligera del Ejército. Este nivel representa el despegue y el desplazamiento hacia la zona de operaciones, concentrándose en la expectativa previa al ataque. La secuencia jugable es una interpretación narrativa del traslado y no una reconstrucción exacta de cada movimiento de la escuadrilla.
+
+FRASE CONMEMORATIVA
+«Hay vuelos que ponen a prueba el destino y el deber.»
+
+============================================================
+NIVEL 10 · EL ÚLTIMO AMANECER — PARTE II
+
+TÍTULO DE LA IMAGEN: El sacrificio de un héroe del Perú
+
+HISTORIA
+Al llegar a Quebrada Seca, la escuadrilla inició el ataque contra las posiciones militares ecuatorianas. Las primeras aeronaves realizaron sus pasadas y, después, la patrulla integrada por Quiñones y el alférez Manuel Rivera inició su aproximación bajo fuego de fusiles y ametralladoras. La misión formaba parte de las operaciones de apoyo aéreo a las fuerzas peruanas en la zona.
+
+Durante la maniobra, el NA-50 de Quiñones fue alcanzado por fuego desde tierra y se incendió. Según el relato recogido por la Fuerza Aérea del Perú a partir del testimonio de su acompañante, el aviador mantuvo el control de la aeronave y la dirigió hacia las posiciones enemigas. Quiñones murió durante la acción, el 23 de julio de 1941, a los 27 años.
+
+Su sacrificio pasó a convertirse en uno de los símbolos más recordados de la aviación militar peruana. El 10 de mayo de 1966, mediante la Ley N.º 16126, fue declarado Héroe Nacional y Patrono de la Fuerza Aérea del Perú. En 2007 recibió la denominación honorífica de Gran General del Aire del Perú. El desenlace del videojuego debe presentarse con respeto y solemnidad, como homenaje a su vida y legado.
+
+FRASE CONMEMORATIVA
+«Cayó en cumplimiento del deber; su ejemplo permanece en el cielo del Perú.»
+
+============================================================
+REFERENCIAS HISTÓRICAS DE CONSULTA
+
+1. Escuela Superior Conjunta de las Fuerzas Armadas del Perú. “109 años del natalicio del Capitán FAP José Abelardo Quiñones Gonzales Gran General del Aire”. 22 de abril de 2023.
+   https://www.esffaa.edu.pe/220423-protocolo-quinones/
+
+2. Escuela Superior Conjunta de las Fuerzas Armadas del Perú. “Natalicio del Capitán FAP José Abelardo Quiñones Gonzales ‘Gran General del Aire’”. 22 de abril de 2022.
+   https://www.esffaa.edu.pe/natalicio-quinones/
+
+3. Escuela Superior Conjunta de las Fuerzas Armadas del Perú. “Inmolación del Cap. FAP José Abelardo Quiñones Gonzales y aniversario de la Fuerza Aérea del Perú (parte 1)”. 21 de julio de 2023.
+   https://www.esffaa.edu.pe/21-07-23-fap-quinones-1/
+
+4. Escuela Superior Conjunta de las Fuerzas Armadas del Perú. “Aniversario de la inmolación del Capitán FAP José Abelardo Quiñones Gonzales, Gran General del Aire del Perú, y aniversario institucional de la Fuerza Aérea del Perú”.
+   https://www.esffaa.edu.pe/aniversario-de-la-inmolacion-del-capitan-fap-jose-abelardo-quinones-gonzales-gran-general-del-aire-del-peru-y-aniversario-institucional-de-la-fuerza-aerea-del-peru/
+
+5. Escuela Superior Conjunta de las Fuerzas Armadas del Perú. “Capitán FAP José Abelardo Quiñones, un héroe en el aire”. 22 de julio de 2021.
+   https://www.esffaa.edu.pe/capitan-fap-jose-abelardo-quinones-un-heroe-en-el-aire/
+
+6. Ministerio de Educación del Perú. “José Abelardo Quiñones Gonzales”, cuaderno de trabajo de Comunicación para quinto grado de Educación Primaria.
+   https://repositorio.minedu.gob.pe/bitstream/handle/20.500.12799/6274/Comunicaci%C3%B3n%205%20cuaderno%20de%20trabajo%20para%20quinto%20grado%20de%20Educaci%C3%B3n%20Primaria%202019.pdf?isAllowed=y&sequence=1
+
+NOTA PARA LA SIGUIENTE VERSIÓN
+Antes de cerrar el guion definitivo, conviene contrastar los detalles operativos y las secuencias de vuelo con documentación histórica adicional de la Fuerza Aérea del Perú. Los niveles 7 y 8 deben mantener una identificación explícita como recreaciones de jugabilidad. Las frases conmemorativas son originales del proyecto y no deben atribuirse a José Abelardo Quiñones.

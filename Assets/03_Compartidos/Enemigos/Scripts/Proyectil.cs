@@ -43,7 +43,7 @@ public class Proyectil : MonoBehaviour
 
     void OnTriggerEnter(Collider otro)
     {
-        if (otro.isTrigger)
+        if (otro.isTrigger && otro.GetComponentInParent<DestruibleAlContacto>() == null)
             return;
         if (emisor != null && otro.transform.IsChildOf(emisor.transform))
             return;

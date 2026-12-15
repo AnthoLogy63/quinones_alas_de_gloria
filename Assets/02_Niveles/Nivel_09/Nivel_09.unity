@@ -3487,6 +3487,7 @@ Transform:
   - {fileID: 2015547612}
   - {fileID: 803784053}
   - {fileID: 1982573548}
+  - {fileID: 1702935228}
   m_Father: {fileID: 143984528}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1488102434
@@ -3690,9 +3691,9 @@ MonoBehaviour:
   combustibleBajo: {fileID: 8300000, guid: b32e491135be55629b320c86ccff7a69, type: 3}
   victoria: {fileID: 8300000, guid: f2ef8cb9f9235a418e52c895766e75ef, type: 3}
   derrota: {fileID: 8300000, guid: 4e1d0f690f9254928a088fa563a6981e, type: 3}
-  umbralCombustibleBajo: 2
   gravedadInvertir: {fileID: 8300000, guid: 0fbb15e7c6b35ad2b5c9f003ab619666, type: 3}
   gravedadRestaurar: {fileID: 8300000, guid: 930ba878559e55449aeb28e1ab816e6d, type: 3}
+  umbralCombustibleBajo: 2
 --- !u!4 &1558275665
 Transform:
   m_ObjectHideFlags: 0
@@ -4368,6 +4369,92 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1697683766}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1702935227
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1484427329}
+    m_Modifications:
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8249992846049594264, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_Name
+      value: CabinaSegundaOportunidad
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: da976d0e8ead4804b88741b078209299, type: 3}
+--- !u!4 &1702935228 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+    type: 3}
+  m_PrefabInstance: {fileID: 1702935227}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1702935229 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5042096156037024913, guid: da976d0e8ead4804b88741b078209299,
+    type: 3}
+  m_PrefabInstance: {fileID: 1702935227}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 575cc690ced4e514ba62656e8dd67aaf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SegundaOportunidad
 --- !u!1001 &1704215829
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4676,6 +4763,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b8e2d7a91c34f50a6d3e1f08c52b9a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudDeJuego
+  escenaPausa: Pausa
   escenaMenu: MenuPrincipal
   segundosDeAyuda: 14
   retrasoResultado: 0.9
@@ -5243,7 +5331,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GestorDeNivel
   reglas: {fileID: 11400000, guid: b98fd00f1b37b7540917496a67b82b22, type: 2}
   nave: {fileID: 284226915}
-  segundaOportunidad: {fileID: 0}
+  segundaOportunidad: {fileID: 1702935229}
 --- !u!1001 &2040575410
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 871ac0ec787308245840af1e632f4039, type: 3}
+  m_Name: Nivel_07
+  m_EditorClassIdentifier: Assembly-CSharp::NivelData
+  numeroNivel: 7
+  tituloNivel: "NIVEL 7 \xB7 FUEGO EN LOS CIELOS"
+  nombreEscena: Nivel_07
+  tituloImagen: "Combate a\xE9reo en la frontera"
+  historia: "Este nivel introduce un enfrentamiento entre aeronaves creado para el
+    videojuego. Su ambientaci\xF3n toma como referencia el clima de tensi\xF3n del
+    conflicto peruano-ecuatoriano de 1941, cuando las fuerzas a\xE9reas cumpl\xEDan
+    labores de patrullaje, protecci\xF3n y apoyo a las unidades terrestres. Sin embargo,
+    no representa una misi\xF3n concreta documentada de Jos\xE9 Abelardo Qui\xF1ones.\r\n\r\nLa
+    presencia de aeronaves adversarias, los intercambios de disparos y la persecuci\xF3n
+    en el aire son recursos ficticios incorporados para ampliar los desaf\xEDos y
+    variar la experiencia de juego. No deben interpretarse como una reconstrucci\xF3n
+    de un combate a\xE9reo en el que Qui\xF1ones haya participado ni como un episodio
+    confirmado de su biograf\xEDa.\r\n\r\nLa misi\xF3n busca transmitir la tensi\xF3n
+    de volar en un espacio a\xE9reo hostil y poner a prueba la habilidad del jugador
+    para maniobrar, mantener el control de la aeronave y alcanzar una ruta segura.
+    La figura de Qui\xF1ones funciona como referencia de valent\xEDa, preparaci\xF3n
+    y servicio, mientras que el enfrentamiento pertenece exclusivamente a la ficci\xF3n
+    del videojuego."
+  fraseConmemorativa: "\xABLa valent\xEDa se mantiene firme incluso en medio de la
+    adversidad.\xBB"
+  imagenPreview: {fileID: 0}
+  estrellasObtenidas: 0

@@ -15461,6 +15461,7 @@ Transform:
   - {fileID: 2015547612}
   - {fileID: 803784053}
   - {fileID: 1982573548}
+  - {fileID: 238388276}
   m_Father: {fileID: 143984528}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1485701216
@@ -22919,6 +22920,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudDeJuego
   escenaMenu: MenuPrincipal
+  escenaPausa: Pausa
   segundosDeAyuda: 14
   retrasoResultado: 0.9
 --- !u!1001 &1913376523
@@ -23901,7 +23903,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GestorDeNivel
   reglas: {fileID: 11400000, guid: 3e64cab9865e46b448615044e856762e, type: 2}
   nave: {fileID: 284226915}
-  segundaOportunidad: {fileID: 0}
+  segundaOportunidad: {fileID: 238388277}
 --- !u!1001 &2027094321
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24652,6 +24654,92 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 2144281030}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &238388275
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1484427329}
+    m_Modifications:
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8249992846049594264, guid: da976d0e8ead4804b88741b078209299,
+        type: 3}
+      propertyPath: m_Name
+      value: CabinaSegundaOportunidad
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: da976d0e8ead4804b88741b078209299, type: 3}
+--- !u!4 &238388276 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3340138079108072406, guid: da976d0e8ead4804b88741b078209299,
+    type: 3}
+  m_PrefabInstance: {fileID: 238388275}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &238388277 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5042096156037024913, guid: da976d0e8ead4804b88741b078209299,
+    type: 3}
+  m_PrefabInstance: {fileID: 238388275}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 575cc690ced4e514ba62656e8dd67aaf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SegundaOportunidad
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
