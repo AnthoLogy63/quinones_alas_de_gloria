@@ -33,5 +33,5 @@ MonoBehaviour:
     del videojuego."
   fraseConmemorativa: "\xABLa valent\xEDa se mantiene firme incluso en medio de la
     adversidad.\xBB"
-  imagenPreview: {fileID: 0}
+  imagenPreview: {fileID: 21300000, guid: 5c7e1a904b2d4f6a8e3b0c9d1f2a4007, type: 3}
   estrellasObtenidas: 0

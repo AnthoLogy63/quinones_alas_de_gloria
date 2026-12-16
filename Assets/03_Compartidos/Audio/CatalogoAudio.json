@@ -122,16 +122,17 @@
     {
       "ruta": "Assets/01_Interfaces/NivelCompletado/Audio/SFX_Nivel_Victoria.wav",
       "uso": "SFX_Nivel_Victoria",
-      "autor": "Kenney",
+      "autor": "Spring Spring",
       "licencia": "CC0-1.0",
-      "fuente": "https://kenney.nl/assets/music-jingles",
-      "original": "Audio/Pizzicato jingles/jingles_PIZZI00.ogg",
-      "modificacion": "Conversión a WAV PCM16, 44.1 kHz mono; pico a -3 dBFS.",
+      "fuente": "https://opengameart.org/content/just-a-random-fanfare",
+      "original": "fanfare.ogg",
+      "modificacion": "Conversión a WAV PCM16, 44.1 kHz mono; filtro paso alto 60 Hz, recorte de silencio final a 10.0 s con fundido suave y pico a -3 dBFS.",
       "bucle": false,
-      "duracion_segundos": 0.494,
-      "sha256": "99c26d41195d24ee17ea1ebb7ee94092155ecb864a8e46920cfbb475a119fb28",
+      "duracion_segundos": 10.0,
+      "sha256": "96c18ceab7035653fabeb9d8e578395e58c2cf77cd3e5d829276c1a0757c9c1d",
       "guid": "f2ef8cb9f9235a418e52c895766e75ef",
-      "estado": "Conectado a las escenas actuales"
+      "estado": "Conectado a las escenas actuales (niveles 1–10 y pruebas); conserva el GUID existente",
+      "fecha_actualizacion": "2026-12-16"
     },
     {
       "ruta": "Assets/01_Interfaces/NivelFallido/Audio/SFX_Nivel_Derrota.wav",
