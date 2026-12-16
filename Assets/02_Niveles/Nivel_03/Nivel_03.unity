@@ -15,9 +15,9 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.75, g: 0.81, b: 0.86, a: 1}
-  m_FogMode: 1
-  m_FogDensity: 0.01
+  m_FogColor: {r: 0.7607843, g: 0.8235294, b: 0.87058824, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.0018
   m_LinearFogStart: 65
   m_LinearFogEnd: 260
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
@@ -37,7 +37,7 @@ RenderSettings:
   m_ReflectionBounces: 1
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
-  m_Sun: {fileID: 0}
+  m_Sun: {fileID: 1707140885}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -330,7 +330,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -351,6 +351,55 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1 &32404880
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 32404882}
+  - component: {fileID: 32404881}
+  m_Layer: 0
+  m_Name: Volume_N3_Exhibicion
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &32404881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 32404880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 7df6c79f38119951a9e99ae0b51bcbbd, type: 2}
+--- !u!4 &32404882
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 32404880}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &56633000
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4983,9 +5032,9 @@ MonoBehaviour:
   combustibleBajo: {fileID: 8300000, guid: b32e491135be55629b320c86ccff7a69, type: 3}
   victoria: {fileID: 8300000, guid: f2ef8cb9f9235a418e52c895766e75ef, type: 3}
   derrota: {fileID: 8300000, guid: 4e1d0f690f9254928a088fa563a6981e, type: 3}
-  umbralCombustibleBajo: 2
   gravedadInvertir: {fileID: 8300000, guid: 0fbb15e7c6b35ad2b5c9f003ab619666, type: 3}
   gravedadRestaurar: {fileID: 8300000, guid: 930ba878559e55449aeb28e1ab816e6d, type: 3}
+  umbralCombustibleBajo: 2
 --- !u!1 &915036319
 GameObject:
   m_ObjectHideFlags: 0
@@ -5033,6 +5082,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GestorDeNivel
   reglas: {fileID: 11400000, guid: 7712e3d610139064192eaa92f1c683ca, type: 2}
   nave: {fileID: 1823122807}
+  segundaOportunidad: {fileID: 0}
 --- !u!1001 &919108935
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8970,6 +9020,23 @@ Transform:
   - {fileID: 605705663}
   m_Father: {fileID: 1900545980}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1900000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 915036319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b8e2d7a91c34f50a6d3e1f08c52b9a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HudDeJuego
+  escenaMenu: MenuPrincipal
+  escenaPausa: Pausa
+  escenaNivelFallido: NivelFallido
+  segundosDeAyuda: 14
+  retrasoResultado: 0.9
 --- !u!1 &1900545979
 GameObject:
   m_ObjectHideFlags: 0
@@ -9533,19 +9600,6 @@ Transform:
   - {fileID: 105035158}
   m_Father: {fileID: 1920470974}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1900000001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 915036319}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4b8e2d7a91c34f50a6d3e1f08c52b9a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HudDeJuego
-  escenaPausa: Pausa
 --- !u!1001 &2131744399
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9641,3 +9695,4 @@ SceneRoots:
   m_Roots:
   - {fileID: 1920470974}
   - {fileID: 900000101}
+  - {fileID: 32404882}
