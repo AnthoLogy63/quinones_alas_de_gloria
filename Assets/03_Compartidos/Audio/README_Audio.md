@@ -150,3 +150,26 @@ eventos y recargas. Se usa el editor declarado o se puede pasar `-UnityEditorPat
 Las pruebas de escenas silencian la salida del equipo y guardan su informe en
 `audio-scenes-result.json`; los diagnósticos del editor se registran aparte de los
 errores del juego. No sustituyen una escucha para ajustar la mezcla al gusto.
+
+## Inicio peruano y ajustes de sonido — 15–16 de diciembre de 2026
+
+El menú principal, selector y configuración usan **«Marcha Misión Cumplida»**
+(tramo 08:52–12:47 de «Mi Perú - Fuerza Aérea Vol. 1», Banda Sinfónica de la FAP),
+conservando el nombre y GUID de `MUS_Menu_Principal` y manteniéndola distinta de
+«Himno a Quiñones», que queda exclusiva para Créditos. La procedencia se registra
+junto a créditos; no se le atribuye una licencia abierta nueva.
+
+Las agujas Aguja_Musica y Aguja_Efectos de Configuración controlan valores
+independientes de 0 a 1 y los guardan en PlayerPrefs (Audio.Musica y Audio.Efectos).
+El valor es un multiplicador de la mezcla original de cada fuente; cero silencia
+y subirlo restaura el volumen. Afecta fuentes existentes y escenas nuevas,
+incluyendo motor, viento, efectos de cabina y botones. Se usa tiempo sin escala
+para que los cambios funcionen mientras el juego está pausado.
+
+Configuración tiene su propia música para previsualizar el ajuste al entrar
+desde el menú. Si ya hay música de otra escena sonando, evita iniciar otra pista.
+La aguja de brillo conserva su comportamiento anterior.
+
+El recorrido Play Mode comprueba las agujas reales, separación de canales,
+silencio, recuperación desde cero, persistencia y volumen al cambiar de escena.
+Restaura las preferencias existentes al terminar, incluso al fallar una aserción.

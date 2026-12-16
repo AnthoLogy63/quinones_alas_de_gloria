@@ -15,3 +15,16 @@ Este registro no constituye permiso de los titulares ni una declaracion CC0.
 Adaptacion tecnica: recorte de bordes, limpieza ligera, ecualizacion suave,
 tempo -6% conservando tono, reverberacion sutil, compresion, normalizacion
 y fundidos de 2.4 s / 4 s. Melodia e instrumentacion de la grabacion conservadas.
+
+---
+Obra (menu principal / espera): Marcha Mision Cumplida.
+Disco: Mi Peru - Fuerza Aerea Vol. 1, L.P. 2727.
+Interprete indicado: Banda Sinfonica de la Fuerza Aerea del Peru.
+Digitalizacion: Vinilos Militares del Peru.
+Fuente: https://www.youtube.com/watch?v=vcmGgplv37E&t=532s
+Tramo de la fuente: 08:52-12:47.
+Seleccion y adaptacion solicitadas por el usuario el 2026-12-16.
+No se ha verificado una licencia abierta para esta grabacion. No se atribuye CC0.
+Adaptacion tecnica: recorte de bordes, limpieza ligera, ecualizacion calida,
+reverberacion sutil, compresion suave, normalizacion (-18 LUFS / -3 dBTP)
+y fundidos de 1.2 s / 2.5 s. Melodia e instrumentacion conservadas.

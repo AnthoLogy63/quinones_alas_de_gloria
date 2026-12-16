@@ -83,6 +83,7 @@ public class RevisionAudioPlayMode : MonoBehaviour
 
     IEnumerator CheckAll()
     {
+        yield return AuditAjustes();
         yield return null;
         yield return null;
         var doors = FindAnyObjectByType<HangarDoorTransition>();
@@ -126,15 +127,20 @@ public class RevisionAudioPlayMode : MonoBehaviour
         for (int level = 1; level <= 9; level++)
         {
             string path = $"Assets/02_Niveles/Nivel_0{level}/Nivel_0{level}.unity";
+            Time.timeScale = 1f;
             ProgresoJugador.NuevaPartida();
             yield return SceneManager.LoadSceneAsync(path);
+            var loadedPlane = FindAnyObjectByType<NaveJugador>();
+            if (loadedPlane != null) { loadedPlane.Cuerpo.constraints = RigidbodyConstraints.FreezeAll; loadedPlane.Control.UsarEntradaExterna(0f,0f,false); }
+            foreach (var automatico in FindObjectsByType<DisparadorAutomatico>(FindObjectsSortMode.None)) automatico.enabled = false;
+            Time.timeScale = 1f;
             yield return null;
             yield return null;
             AudioListener.volume = 0f;
             var audio = FindAnyObjectByType<AudioDeNivel>();
             var manager = GestorDeNivel.Instancia;
             var plane = FindAnyObjectByType<NaveJugador>();
-            Check(audio != null && manager != null && plane != null, "Faltan componentes de audio/juego en " + path);
+            Check(audio != null && manager != null && plane != null, "Faltan componentes de audio/juego en " + path + " escena="+SceneManager.GetActiveScene().name+" audio="+(audio!=null)+" gestor="+(manager!=null)+" nave="+(plane!=null));
             Check(manager.Estado == EstadoNivel.Jugando, "El nivel no se inicializó: " + path);
             foreach (var shooter in FindObjectsByType<DisparadorAutomatico>(FindObjectsSortMode.None)) shooter.enabled = false;
             plane.Cuerpo.constraints = RigidbodyConstraints.FreezeAll;
@@ -234,9 +240,86 @@ public class RevisionAudioPlayMode : MonoBehaviour
             Check(manager.Estado == EstadoNivel.Fallido && !music.isPlaying && !ambient.isPlaying && effects.isPlaying,
                 "Derrota sin jingle o bucles activos: " + path);
             Pass($"Nivel {level}: derrota con jingle; recarga sin duplicados");
+            yield return null;
+            var resultadoScene = SceneManager.GetSceneByName("NivelFallido");
+            if (resultadoScene.isLoaded) yield return SceneManager.UnloadSceneAsync(resultadoScene);
+            Time.timeScale = 1f;
         }
         yield return AuditInterfaces();
         yield return AuditSecondChance();
+    }
+
+    IEnumerator AuditAjustes()
+    {
+        string[] keys = { "Audio.Musica", "Audio.Efectos" };
+        bool[] had = { PlayerPrefs.HasKey(keys[0]), PlayerPrefs.HasKey(keys[1]) };
+        float[] previous = { PlayerPrefs.GetFloat(keys[0], 1f), PlayerPrefs.GetFloat(keys[1], 1f) };
+        var musical = gameObject.AddComponent<AudioSource>(); musical.volume = 0.4f;
+        var fx = gameObject.AddComponent<AudioSource>(); fx.volume = 0.6f;
+        try
+        {
+            AjustesSonido.Establecer(true, 1f); AjustesSonido.Establecer(false, 1f);
+            AjustesSonido.Registrar(musical, true); AjustesSonido.Registrar(fx, false);
+            yield return SceneManager.LoadSceneAsync("Assets/01_Interfaces/Configuracion/Configuracion.unity");
+            yield return null;
+            Check(FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length == 1, "Configuracion abierta sola debe tener exactamente un AudioListener");
+            var configAudio = FindAnyObjectByType<AudioDeMenu>();
+            Check(configAudio != null && Source(configAudio, "fuenteMusica").isPlaying, "Configuracion debe reproducir musica de previsualizacion al entrar desde el menu");
+            var needles = FindObjectsByType<OptionsNeedleMouseUI>(FindObjectsSortMode.None);
+            OptionsNeedleMouseUI m = null, e = null;
+            foreach (var n in needles) { if(n.name=="Aguja_Musica") m=n; if(n.name=="Aguja_Efectos") e=n; }
+            Check(m!=null && e!=null, "Faltan controles reales de audio en Configuracion");
+            Check(Mathf.Approximately(Mathf.DeltaAngle(0f, m.transform.localEulerAngles.z), -90f), "Con volumen 100%, la aguja debe apuntar a la derecha (100 = -90°)");
+            m.EstablecerValor(0f); e.EstablecerValor(0.25f);
+            Check(Mathf.Approximately(Mathf.DeltaAngle(0f, m.transform.localEulerAngles.z), 90f), "Con volumen 0%, la aguja debe apuntar a la izquierda (0 = +90°)");
+            Check(Mathf.Approximately(musical.volume,0f) && Mathf.Approximately(fx.volume,0.15f), "Las agujas deben cambiar musica/efectos independientemente");
+            Check(Mathf.Approximately(Source(configAudio, "fuenteMusica").volume, 0f) && Mathf.Approximately(Source(configAudio, "fuenteEfectos").volume, configAudio.volumenEfectos * 0.25f), "Configuracion debe reflejar volumen de musica y efectos al instante");
+            m.EstablecerValor(0.5f);
+            Check(Mathf.Approximately(Mathf.DeltaAngle(0f, m.transform.localEulerAngles.z), 0f), "Con volumen 50%, la aguja debe apuntar arriba (50 = 0°)");
+            Check(Mathf.Approximately(musical.volume,0.2f), "Subir musica desde cero debe recuperar la mezcla original");
+            AjustesSonido.Guardar(); AjustesSonido.Recargar();
+            Check(Mathf.Approximately(AjustesSonido.Musica,0.5f) && Mathf.Approximately(AjustesSonido.Efectos,0.25f), "Los ajustes deben persistir al recargarlos");
+
+            // Verificar apertura aditiva sobre un nivel en pausa (Time.timeScale == 0).
+            yield return SceneManager.LoadSceneAsync("Assets/02_Niveles/Nivel_01/Nivel_01.unity");
+            yield return null;
+            var nivelAudio = FindAnyObjectByType<AudioDeNivel>();
+            var nave = FindAnyObjectByType<NaveJugador>();
+            var motor = nave != null ? nave.GetComponent<AudioSource>() : null;
+            Check(nivelAudio != null && motor != null, "Nivel_01 necesita AudioDeNivel y motor para validar ajustes en pausa");
+            Time.timeScale = 0f;
+            yield return SceneManager.LoadSceneAsync("Assets/01_Interfaces/Configuracion/Configuracion.unity", LoadSceneMode.Additive);
+            yield return null;
+            int oyentesActivos = 0;
+            foreach (var oyente in FindObjectsByType<AudioListener>(FindObjectsSortMode.None))
+                if (oyente.isActiveAndEnabled) oyentesActivos++;
+            Check(oyentesActivos == 1, "Configuracion aditiva sobre nivel no debe duplicar AudioListener");
+            var configAditivo = FindAnyObjectByType<AudioDeMenu>();
+            Check(configAditivo != null && !Source(configAditivo, "fuenteMusica").isPlaying, "Configuracion desde pausa no debe iniciar una segunda pista musical");
+            m = null; e = null;
+            foreach (var n in FindObjectsByType<OptionsNeedleMouseUI>(FindObjectsSortMode.None)) { if(n.name=="Aguja_Musica") m=n; if(n.name=="Aguja_Efectos") e=n; }
+            m.EstablecerValor(0.8f); e.EstablecerValor(0.4f);
+            Check(Mathf.Approximately(Source(nivelAudio, "fuenteMusica").volume, nivelAudio.volumenMusica * 0.8f), "Ajustar musica en pausa debe actualizar el nivel en tiempo real");
+            Check(Mathf.Approximately(Source(nivelAudio, "fuenteEfectos").volume, nivelAudio.volumenEfectos * 0.4f), "Ajustar efectos en pausa debe actualizar el nivel en tiempo real");
+            Check(Mathf.Approximately(motor.volume, 0.35f * 0.4f), "Ajustar efectos en pausa debe actualizar el motor del avion");
+            yield return SceneManager.UnloadSceneAsync("Configuracion");
+            Time.timeScale = 1f;
+
+            AjustesSonido.Establecer(true, 0.5f); AjustesSonido.Establecer(false, 0.25f); AjustesSonido.Guardar();
+            yield return SceneManager.LoadSceneAsync("Assets/01_Interfaces/MenuPrincipal/MenuPrincipal.unity");
+            yield return null;
+            var menu=FindAnyObjectByType<AudioDeMenu>();
+            Check(Mathf.Approximately(Source(menu,"fuenteMusica").volume,menu.volumenMusica*0.5f),"El menu nuevo debe respetar el volumen guardado");
+            Check(Mathf.Approximately(Source(menu,"fuenteEfectos").volume,menu.volumenEfectos*0.25f),"El menu nuevo debe respetar el volumen de efectos guardado");
+            Pass("Configuracion: agujas con direccion correcta (0 izq / 100 der), AudioListener unico, pausa aditiva y persistencia entre escenas");
+        }
+        finally
+        {
+            Time.timeScale = 1f;
+            for(int i=0;i<keys.Length;i++) { if(had[i]) PlayerPrefs.SetFloat(keys[i],previous[i]); else PlayerPrefs.DeleteKey(keys[i]); }
+            AjustesSonido.Recargar(); AjustesSonido.Guardar();
+            Destroy(musical); Destroy(fx);
+        }
     }
 
     IEnumerator AuditInterfaces()

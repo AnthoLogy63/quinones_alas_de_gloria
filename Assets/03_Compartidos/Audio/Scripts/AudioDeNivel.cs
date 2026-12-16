@@ -37,6 +37,9 @@ public class AudioDeNivel : MonoBehaviour
         fuenteMusica = CrearFuente(volumenMusica);
         fuenteAmbiente = CrearFuente(volumenAmbiente);
         fuenteEfectos = CrearFuente(volumenEfectos);
+        AjustesSonido.Registrar(fuenteMusica, true);
+        AjustesSonido.Registrar(fuenteAmbiente, false);
+        AjustesSonido.Registrar(fuenteEfectos, false);
     }
 
     AudioSource CrearFuente(float volumen)

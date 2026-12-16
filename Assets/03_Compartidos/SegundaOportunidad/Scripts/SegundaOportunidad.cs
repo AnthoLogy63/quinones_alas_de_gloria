@@ -570,6 +570,8 @@ public class SegundaOportunidad : MonoBehaviour
         fuentePitido.clip = pitido;
         fuentePitido.loop = true;
         fuentePitido.volume = 0f;
+        AjustesSonido.Registrar(fuenteEfectos, false);
+        AjustesSonido.Registrar(fuentePitido, false);
     }
 
     AudioSource CrearFuente()

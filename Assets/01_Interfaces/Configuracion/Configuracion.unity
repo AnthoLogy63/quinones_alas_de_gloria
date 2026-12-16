@@ -800,7 +800,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuHoverUI
   hoverVisual: {fileID: 799763578}
-  audioMenu: {fileID: 0}
+  audioMenu: {fileID: 930000102}
   subtitleText: {fileID: 0}
   subtitleCanvasGroup: {fileID: 0}
   hangarTransition: {fileID: 2064963256}
@@ -867,6 +867,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1588817956}
   - component: {fileID: 1588817955}
+  - component: {fileID: 930000103}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1231,7 +1232,74 @@ MonoBehaviour:
   holdSeconds: 1.5
   openSeconds: 1.2
   closeSeconds: 0.85
-  audioMenu: {fileID: 0}
+  audioMenu: {fileID: 930000102}
+--- !u!1 &930000100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 930000101}
+  - component: {fileID: 930000102}
+  m_Layer: 0
+  m_Name: AudioMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &930000101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 930000100}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &930000102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 930000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2d1900dfb5b53ca944c08e4fe5cf302, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::AudioDeMenu
+  musica: {fileID: 8300000, guid: 5a7579fefe47550ab4ce399feb4be75e, type: 3}
+  hover: {fileID: 8300000, guid: b461b330d3b65724a5838274354104dc, type: 3}
+  click: {fileID: 8300000, guid: 0a1e0a4c3ae0585490984d5190d3d405, type: 3}
+  confirmar: {fileID: 8300000, guid: 1ab0e9e50e9e53478574b64cb3883ed0, type: 3}
+  volver: {fileID: 8300000, guid: a53c085a90e752f48cdc9adc297fa520, type: 3}
+  iniciar: {fileID: 8300000, guid: ffe1c588557c5a2a878bd62228a12c5d, type: 3}
+  abrirPausa: {fileID: 8300000, guid: c986181500475620ae0617330619a082, type: 3}
+  cerrarPausa: {fileID: 8300000, guid: ab5674ec04b158aaae4f7ae8d9771630, type: 3}
+  musicaSoloSiNoHayOtra: 1
+  volumenMusica: 0.2
+  volumenEfectos: 0.6
+  puertaAbrir: {fileID: 8300000, guid: ad59d530a55e5f51a72afeaba0181560, type: 3}
+  puertaCerrar: {fileID: 8300000, guid: 19d90f8dfa7e5dcda1a7c0ca2bfad78b, type: 3}
+  volumenPuertas: 0.55
+--- !u!81 &930000103
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1588817954}
+  m_Enabled: 1
+
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1240,3 +1308,4 @@ SceneRoots:
   - {fileID: 1461551343}
   - {fileID: 1355995646}
   - {fileID: 1799955765}
+  - {fileID: 930000101}

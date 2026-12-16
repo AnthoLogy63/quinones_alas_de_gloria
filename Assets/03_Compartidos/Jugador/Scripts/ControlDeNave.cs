@@ -192,6 +192,7 @@ public class ControlDeNave : MonoBehaviour
     {
         rigidBody = GetComponent<Rigidbody>();
         audioSource = GetComponent<AudioSource>();
+        if (audioSource != null) AjustesSonido.Registrar(audioSource, false);
         combustible = GetComponent<CombustibleNave>();
         colisiones = GetComponent<ColisionesNave>();
 

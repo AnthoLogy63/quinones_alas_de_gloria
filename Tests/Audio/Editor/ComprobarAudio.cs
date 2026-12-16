@@ -19,6 +19,7 @@ public static class ComprobarAudio
             Type menu = Type.GetType("AudioDeMenu, Assembly-CSharp");
             Check(nivel != null, "Falta AudioDeNivel: los eventos todavía no reproducen audio.");
             Check(menu != null, "Falta AudioDeMenu.");
+            Check(Type.GetType("AjustesSonido, Assembly-CSharp") != null, "Los controles de sonido todavía no tienen un sistema de volumen persistente.");
             CheckClips();
             RunCases(nivel, menu);
             Debug.Log("AUDIO_VALIDATION_PASS");

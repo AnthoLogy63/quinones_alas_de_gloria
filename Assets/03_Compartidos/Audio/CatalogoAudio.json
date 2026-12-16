@@ -4,16 +4,22 @@
     {
       "ruta": "Assets/01_Interfaces/MenuPrincipal/Audio/Musica/MUS_Menu_Principal.ogg",
       "uso": "MUS_Menu_Principal",
-      "autor": "Brandon Morris (HaelDB)",
-      "licencia": "CC0-1.0",
-      "fuente": "https://opengameart.org/content/orchestra-loop",
-      "original": "menu_music.ogg",
-      "modificacion": "Conversión a OGG Vorbis, 44.1 kHz estéreo; limitador de picos.",
+      "autor": "Banda Sinfónica de la Fuerza Aérea del Perú; digitalización de Vinilos Militares del Perú",
+      "licencia": "Sin licencia abierta verificada para esta grabación",
+      "fuente": "https://www.youtube.com/watch?v=vcmGgplv37E&t=532s",
+      "original": "Mi Perú - Fuerza Aérea Vol. 1, pista Marcha Misión Cumplida; tramo 08:52–12:47",
+      "modificacion": "Recorte de bordes, limpieza ligera, ecualización cálida, reverberación sutil, compresión suave, normalización a -18 LUFS/-3 dBTP y fundidos de 1.2/2.5 s. Mezcla de la grabación, sin reorquestación.",
       "bucle": true,
-      "duracion_segundos": 149.538,
-      "sha256": "efdf4a267b5033cef1362b0fddf56dcfd352fa0d73d1f30ba6a414b1b6c2cea8",
+      "duracion_segundos": 233.987,
+      "sha256": "28b7dd0dd8d7728e424486c7fca4a2c082c338932b0d0c28dbad815970b0fbe2",
       "guid": "5a7579fefe47550ab4ce399feb4be75e",
-      "estado": "Asignado al menú principal; hover y clic conectados a los cinco controles existentes"
+      "estado": "Asignada a menú principal, selector y configuración; distinta a Créditos (Himno a Quiñones)",
+      "titulo": "Marcha Misión Cumplida — menú principal y espera",
+      "fuentes": [
+        "https://www.youtube.com/watch?v=vcmGgplv37E&t=532s",
+        "https://vinilosmilitaresperu.com/vinilos-peruanos.html"
+      ],
+      "fecha_actualizacion": "2026-12-16"
     },
     {
       "ruta": "Assets/01_Interfaces/MenuPrincipal/Audio/SFX/SFX_Menu_Hover.wav",
@@ -585,5 +591,5 @@
       "fecha_actualizacion": "2026-12-13"
     }
   ],
-  "actualizado": "2026-12-13"
+  "actualizado": "2026-12-16"
 }

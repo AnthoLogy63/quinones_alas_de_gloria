@@ -48,9 +48,6 @@ Choque: metal-fork-scrape-01.
 Cambios: recortes, filtros, ajuste de tono, fundidos, mezcla y pico -6 dBFS.
 Licencia y texto del paquete: Licencias/Vehicle_tinysized.txt.
 
-Brandon Morris / HaelDB — "Orchestra Loop" (música del menú; se eligió CC0).
-https://opengameart.org/content/orchestra-loop
-
 Akikazer — "Menu Loop" (música provisional del tutorial).
 https://opengameart.org/content/menu-loop
 
@@ -73,6 +70,20 @@ El archivo CatalogoAudio.json identifica fuente, licencia, adaptación,
 duración y huella SHA-256 de cada uno de los 39 archivos incorporados.
 propulsor.mp3 ya existía antes de esta selección; no se le atribuye una
 licencia ni un autor nuevos y se conserva como respaldo.
+
+MÚSICA DE INICIO, SELECTOR Y CONFIGURACIÓN — GRABACIÓN SELECCIONADA POR EL USUARIO:
+
+«Marcha Misión Cumplida», del disco «Mi Perú - Fuerza Aérea Vol. 1».
+Interpretación: Banda Sinfónica de la Fuerza Aérea del Perú.
+Digitalización publicada por Vinilos Militares del Perú.
+Fuente, tramo 08:52–12:47:
+https://www.youtube.com/watch?v=vcmGgplv37E&t=532s
+Ficha del disco:
+https://vinilosmilitaresperu.com/vinilos-peruanos.html
+Cambios: recorte, limpieza ligera, ecualización cálida, reverberación sutil,
+compresión suave, normalización (-18 LUFS / -3 dBTP) y fundidos.
+No se ha verificado una licencia abierta para esta grabación. No se atribuye CC0.
+Detalles de procedencia: Licencias/Himno_Quinones_Fuente.txt.
 
 MÚSICA DE CRÉDITOS — GRABACIÓN SELECCIONADA POR EL USUARIO:
 
