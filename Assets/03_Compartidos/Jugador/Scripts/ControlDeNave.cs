@@ -41,11 +41,13 @@ public class ControlDeNave : MonoBehaviour
     [Header("Acrobacias - mano izquierda")]
     public KeyCode teclaTonel = KeyCode.Q;
     public KeyCode teclaLooping = KeyCode.E;
-    [Tooltip("Velocidad mínima para intentar una acrobacia.")]
-    public float velocidadMinimaAcrobacia = 17f;
+    [Tooltip("Velocidad mínima para intentar una acrobacia. Se puede intentar también en pérdida (tirando del morro): la acrobacia es justo la forma de salir.")]
+    public float velocidadMinimaAcrobacia = 12f;
+    [Tooltip("El looping se hace al menos a esta velocidad, aunque se empiece más lento.")]
+    public float velocidadMinimaLooping = 16f;
     [Tooltip("Combustible que cuesta cada acrobacia.")]
-    public float costoTonel = 0.8f;
-    public float costoLooping = 1.5f;
+    public float costoTonel = 0.5f;
+    public float costoLooping = 1f;
     public float duracionTonel = 0.75f;
     public float duracionLooping = 2.2f;
     [Tooltip("El looping avanza hacia delante esta fracción de la velocidad (0 = círculo perfecto).")]
@@ -374,14 +376,18 @@ public class ControlDeNave : MonoBehaviour
 
         if (EnTierra)
             return Rechazar("DESPEGA PRIMERO");
-        if (EnPerdida || VelocidadAire < velocidadMinimaAcrobacia)
+        if (VelocidadAire < velocidadMinimaAcrobacia)
             return Rechazar("MUY LENTO PARA ACROBACIAS");
+
+        if (tipo == TipoAcrobacia.Looping && !HayEspacioParaLooping())
+            return Rechazar("SIN ESPACIO ARRIBA PARA EL LOOPING");
 
         float costo = tipo == TipoAcrobacia.Looping ? costoLooping : costoTonel;
         if (combustible != null && !combustible.Gastar(costo))
             return Rechazar("SIN COMBUSTIBLE PARA ACROBACIAS");
 
         AcrobaciaActual = tipo;
+        EnPerdida = false; // la acrobacia retoma el control del avión
         tiempoAcrobacia = 0f;
         ProgresoAcrobacia = 0f;
 
@@ -395,10 +401,24 @@ public class ControlDeNave : MonoBehaviour
         {
             Vector3 v = rigidBody.linearVelocity;
             v.y *= Signo;
-            velocidadLooping = Mathf.Max(v.magnitude, velocidadMinimaAcrobacia);
+            velocidadLooping = Mathf.Max(v.magnitude, velocidadMinimaLooping);
             anguloInicialLooping = anguloVueloLooping = Mathf.Atan2(v.y, v.x) * Mathf.Rad2Deg;
             cabeceoInicioLooping = cabeceo;
         }
+        return true;
+    }
+
+    // El looping sube unos 2 radios por encima del punto de partida: con un techo, una copa o una
+    // torre encima chocaría y se cancelaría. Se avisa antes (sin gastar combustible).
+    bool HayEspacioParaLooping()
+    {
+        float velocidad = Mathf.Max(VelocidadAire, velocidadMinimaLooping);
+        float radio = velocidad * duracionLooping / (2f * Mathf.PI);
+        float alto = radio * 2f + 2f;
+        Vector3 arriba = new Vector3(0f, Signo, 0f);
+        foreach (RaycastHit golpe in Physics.RaycastAll(rigidBody.position, arriba, alto, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            if (!golpe.collider.transform.IsChildOf(transform))
+                return false;
         return true;
     }
 
