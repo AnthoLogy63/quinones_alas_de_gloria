@@ -23,6 +23,7 @@ public class GestorDeNivel : MonoBehaviour
     public ResultadoNivel UltimoResultado { get; private set; }
 
     private float tiempoSinCombustible;
+    private PlataformaDeLlegada meta;
 
     void Awake()
     {
@@ -62,6 +63,7 @@ public class GestorDeNivel : MonoBehaviour
         }
 
         nave.Inicializar(reglas, ProgresoJugador.CombustibleInicialDeNivel(reglas));
+        meta = FindFirstObjectByType<PlataformaDeLlegada>();
 
         // Todo nivel lleva 3 medallas y HUD, aunque la escena no los traiga.
         ColeccionablesDeNivel medallas = FindFirstObjectByType<ColeccionablesDeNivel>();
@@ -83,6 +85,12 @@ public class GestorDeNivel : MonoBehaviour
         if (nave.transform.position.y < reglas.alturaMinimaFueraDeLimites)
         {
             Fallar(MotivoDerrota.FueraDeLimites);
+            return;
+        }
+
+        if (meta != null && nave.transform.position.x >= meta.transform.position.x)
+        {
+            Completar();
             return;
         }
 
