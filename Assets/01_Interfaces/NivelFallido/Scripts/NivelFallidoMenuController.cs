@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -11,9 +12,6 @@ public sealed class NivelFallidoMenuController : MonoBehaviour
     Transform menu;
     Font fuente;
     string escenaDeJuego;
-    HangarDoorTransition hangarTransition;
-    [SerializeField] Sprite puertaIzquierda;
-    [SerializeField] Sprite puertaDerecha;
 
     void OnEnable()
     {
@@ -33,7 +31,31 @@ public sealed class NivelFallidoMenuController : MonoBehaviour
         Transform existente = transform.Find("Menu_NivelFallido_Editable");
         if (existente != null) menu = existente;
         else MostrarMenu();
-        if (Application.isPlaying) CrearTransicionHangar();
+        if (Application.isPlaying)
+        {
+            CanvasGroup aparicion = GetComponent<CanvasGroup>();
+            if (aparicion == null) aparicion = gameObject.AddComponent<CanvasGroup>();
+            aparicion.alpha = 0f;
+            aparicion.interactable = false;
+            aparicion.blocksRaycasts = false;
+            StartCoroutine(AparecerProgresivamente(aparicion));
+        }
+    }
+
+    IEnumerator AparecerProgresivamente(CanvasGroup grupo)
+    {
+        const float duracion = 0.85f;
+        float transcurrido = 0f;
+        while (transcurrido < duracion)
+        {
+            transcurrido += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(transcurrido / duracion);
+            grupo.alpha = t * t * (3f - 2f * t);
+            yield return null;
+        }
+        grupo.alpha = 1f;
+        grupo.interactable = true;
+        grupo.blocksRaycasts = true;
     }
 
     void CargarFuente()
@@ -84,30 +106,25 @@ public sealed class NivelFallidoMenuController : MonoBehaviour
 
     void Reintentar()
     {
+        string escena = string.IsNullOrEmpty(escenaDeJuego) ? SceneManager.GetActiveScene().path : escenaDeJuego;
         Time.timeScale = 1f;
-        SceneManager.LoadScene(string.IsNullOrEmpty(escenaDeJuego) ? SceneManager.GetActiveScene().path : escenaDeJuego);
+        SceneManager.LoadScene(escena);
     }
 
     void VolverAlMenu()
     {
-        Time.timeScale = 0f;
-        if (hangarTransition != null)
-        {
-            hangarTransition.transform.SetAsLastSibling();
-            hangarTransition.CloseThenLoadScene("MenuPrincipal");
-        }
-        else SceneManager.LoadScene("MenuPrincipal");
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MenuPrincipal");
     }
 
     void Salir()
     {
-        Time.timeScale = 0f;
-        if (hangarTransition != null)
-        {
-            hangarTransition.transform.SetAsLastSibling();
-            hangarTransition.CloseThenQuit();
-        }
-        else Application.Quit();
+        Time.timeScale = 1f;
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 
     void Texto(string contenido, int tamano, float x, float y, TextAnchor alineacion, Color color, bool negrita)
@@ -141,26 +158,4 @@ public sealed class NivelFallidoMenuController : MonoBehaviour
         var hover = go.GetComponent<PausaMenuOption>(); hover.band = bandaImage; hover.text = text;
     }
 
-    void CrearTransicionHangar()
-    {
-        var root = new GameObject("00_Transicion_Hangar", typeof(RectTransform), typeof(HangarDoorTransition));
-        root.transform.SetParent(transform, false);
-        var rr = (RectTransform)root.transform; rr.anchorMin = Vector2.zero; rr.anchorMax = Vector2.one; rr.offsetMin = Vector2.zero; rr.offsetMax = Vector2.zero;
-        RectTransform left = CrearPuerta(root.transform, "Puerta_Izquierda", true, puertaIzquierda);
-        RectTransform right = CrearPuerta(root.transform, "Puerta_Derecha", false, puertaDerecha);
-        hangarTransition = root.GetComponent<HangarDoorTransition>(); hangarTransition.abrirAlIniciar = false;
-        hangarTransition.leftDoor = left; hangarTransition.rightDoor = right;
-        hangarTransition.leftImage = left.GetComponent<Image>(); hangarTransition.rightImage = right.GetComponent<Image>();
-    }
-
-    RectTransform CrearPuerta(Transform padre, string nombre, bool izquierda, Sprite sprite)
-    {
-        var go = new GameObject(nombre, typeof(RectTransform), typeof(Image)); go.transform.SetParent(padre, false);
-        var rt = (RectTransform)go.transform;
-        rt.anchorMin = izquierda ? new Vector2(0f, 0f) : new Vector2(0.5f, 0f);
-        rt.anchorMax = izquierda ? new Vector2(0.5f, 1f) : new Vector2(1f, 1f);
-        rt.pivot = izquierda ? new Vector2(1f, 0.5f) : new Vector2(0f, 0.5f); rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
-        var image = go.GetComponent<Image>(); image.sprite = sprite; image.raycastTarget = false;
-        return rt;
-    }
 }

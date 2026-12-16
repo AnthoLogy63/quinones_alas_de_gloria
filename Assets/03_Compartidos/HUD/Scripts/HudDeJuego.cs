@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -22,10 +23,14 @@ public class HudDeJuego : MonoBehaviour
     public string escenaPausa = "Pausa";
     [Tooltip("Escena overlay que se carga al perder una misión.")]
     public string escenaNivelFallido = "NivelFallido";
+    [Tooltip("Pantalla del diario que se muestra al completar un nivel.")]
+    public string escenaCargaSiguienteNivel = "PantallaCargaSiguienteNivel";
     [Tooltip("Segundos que se muestra la ayuda de controles al empezar (0 = no mostrar).")]
     public float segundosDeAyuda = 14f;
     [Tooltip("Segundos de espera antes de mostrar la pantalla de resultado.")]
     public float retrasoResultado = 0.9f;
+    [Tooltip("Espera tras agotar la vida antes de abrir el menú de derrota.")]
+    public float retrasoDerrota = 2f;
 
     // ---------------------------------------------------------------- paleta
     static readonly Color Oliva = new Color(0.11f, 0.14f, 0.08f, 0.86f);
@@ -94,6 +99,12 @@ public class HudDeJuego : MonoBehaviour
     private bool pausado;
     private bool pausaSceneLoaded;
     private bool falloSceneLoaded;
+    private bool derrotaPendiente;
+    private bool nivelCompletado;
+    private bool transicionCargaIniciada;
+    private bool transicionCargaActiva;
+    private RectTransform heliceCarga;
+    private CanvasGroup grupoCarga;
     private float tiempoResultado = -1f;
     private float tiempoInicio;
     private float brilloDestello;
@@ -232,6 +243,8 @@ public class HudDeJuego : MonoBehaviour
 
     void AlCompletar(ResultadoNivel r)
     {
+        derrotaPendiente = false;
+        nivelCompletado = true;
         tiempoResultado = Time.unscaledTime + retrasoResultado;
         txtResultadoTitulo.text = "¡MISIÓN CUMPLIDA!";
         txtResultadoTitulo.color = Tinta;
@@ -246,9 +259,100 @@ public class HudDeJuego : MonoBehaviour
         filaEstrellas.SetActive(true);
     }
 
+
+    private IEnumerator MostrarDiarioYAvanzarNivel()
+    {
+        transicionCargaActiva = true;
+        Time.timeScale = 0f;
+        AsyncOperation carga = SceneManager.LoadSceneAsync(escenaCargaSiguienteNivel, LoadSceneMode.Additive);
+        if (carga == null)
+        {
+            Debug.LogError("No se pudo cargar la pantalla del diario: " + escenaCargaSiguienteNivel);
+            transicionCargaActiva = false;
+            Time.timeScale = 1f;
+            yield break;
+        }
+        while (!carga.isDone) yield return null;
+        Scene escenaCarga = SceneManager.GetSceneByName(escenaCargaSiguienteNivel);
+        GameObject raizCarga = null;
+        foreach (GameObject raizEscena in escenaCarga.GetRootGameObjects())
+            if (raizEscena.name == escenaCargaSiguienteNivel) { raizCarga = raizEscena; break; }
+        if (raizCarga == null)
+        {
+            Debug.LogError("La escena del diario no tiene su Canvas principal.");
+            SceneManager.UnloadSceneAsync(escenaCargaSiguienteNivel);
+            transicionCargaActiva = false;
+            Time.timeScale = 1f;
+            yield break;
+        }
+        Text encabezado = raizCarga.transform.Find("EncabezadoDiario").GetComponent<Text>();
+        Text titulo = raizCarga.transform.Find("TituloNivel").GetComponent<Text>();
+        Text texto = raizCarga.transform.Find("TextoDiario").GetComponent<Text>();
+        heliceCarga = raizCarga.transform.Find("HeliceCarga").GetComponent<RectTransform>();
+        grupoCarga = raizCarga.GetComponent<CanvasGroup>();
+        string[] titulos = {
+            "NIVEL 1 · ALAS DE UN SUEÑO", "NIVEL 2 · EL LLAMADO DE LOS CIELOS",
+            "NIVEL 3 · DESAFIANDO AL CIELO", "NIVEL 4 · ALAS DE ACERO",
+            "NIVEL 5 · VIENTOS DE GUERRA", "NIVEL 6 · SOMBRAS SOBRE LA FRONTERA",
+            "NIVEL 7 · FUEGO EN LOS CIELOS", "NIVEL 8 · EL RUGIDO DE LA TORMENTA",
+            "NIVEL 9 · EL ÚLTIMO AMANECER — PARTE I", "NIVEL 10 · EL ÚLTIMO AMANECER — PARTE II"
+        };
+        string[] diarios = {
+            "Hoy lancé mi pequeño avión de papel y lo vi elevarse impulsado por el viento. Por un instante imaginé que yo viajaba con él, recorriendo aquel inmenso cielo. Quizás algún día mis sueños puedan volar mucho más lejos.",
+            "Hoy tuve la oportunidad de pilotar una aeronave por primera vez. Descubrí que volar requiere mucho más que entusiasmo: hace falta disciplina, paciencia y confianza. Sé que apenas estoy comenzando, pero no pienso detenerme.",
+            "Hoy llevé mis habilidades un poco más allá y enfrenté nuevos desafíos en el aire. Cada maniobra me enseñó a confiar en mi preparación y mantener la calma. El cielo parece inmenso, pero mis ganas de conquistarlo son aún mayores.",
+            "Hoy conocí el NA-50, una aeronave que representa una nueva etapa en mi formación. Su potencia me recuerda que cada vuelo implica una gran responsabilidad. Ya no vuelo solamente por un sueño, sino también por el compromiso que he asumido con mi patria.",
+            "Sobrevolar los territorios del norte me permitió comprender la importancia de cada misión. Desde las alturas, cada camino y cada puesto tienen algo que enseñarnos. Debemos observar con atención, cumplir nuestro deber y regresar preparados para lo que venga.",
+            "Las condiciones del vuelo comienzan a ser cada vez más difíciles. La incertidumbre y el peligro exigen que mantengamos la concentración en todo momento. En situaciones como esta, la serenidad puede ser tan importante como la valentía.",
+            "Hoy el cielo dejó de ser un lugar tranquilo. Entre maniobras y amenazas, tuve que poner a prueba todo lo aprendido durante mi formación. En medio de la tensión, recuerdo que detrás de cada uniforme hay vidas y familias que esperan nuestro regreso.",
+            "La jornada ha sido especialmente difícil y cada decisión parece tener un peso mayor. Pienso en mis compañeros, en su fortaleza y en el compromiso que compartimos. Espero que algún día nuestros cielos vuelvan a conocer la tranquilidad.",
+            "El amanecer nos encuentra preparados para una nueva misión desde Tumbes. Mientras observo a mis compañeros y nuestras aeronaves, recuerdo cuánto ha cambiado mi vida desde aquel primer avión de papel. No sé qué nos espera al llegar, pero estoy dispuesto a cumplir con mi deber.",
+            "Hoy he enfrentado una de las misiones más difíciles de mi vida. En medio del deber, recuerdo cada paso que me llevó hasta este momento y aquel sueño que comenzó siendo un simple juego de niño. Si algo deseo dejar, es el ejemplo de que los sueños, el valor y el amor por nuestra patria pueden trascender el tiempo."
+        };
+        string nombreNivel = gameObject.scene.name;
+        int nivel = 0;
+        int separador = nombreNivel.LastIndexOf('_');
+        if (separador >= 0) int.TryParse(nombreNivel.Substring(separador + 1), out nivel);
+        if (nivel < 1 || nivel > 10)
+        {
+            Debug.LogError("No se reconoció el número del nivel: " + nombreNivel);
+            SceneManager.UnloadSceneAsync(escenaCargaSiguienteNivel);
+            transicionCargaActiva = false;
+            Time.timeScale = 1f;
+            yield break;
+        }
+        encabezado.text = "DIARIO DE VUELO — JOSÉ ABELARDO QUIÑONES";
+        titulo.text = titulos[nivel - 1];
+        texto.text = "«" + diarios[nivel - 1] + "»";
+        float inicio = Time.realtimeSinceStartup;
+        while (Time.realtimeSinceStartup - inicio < 0.45f)
+        {
+            grupoCarga.alpha = Mathf.Clamp01((Time.realtimeSinceStartup - inicio) / 0.45f);
+            yield return null;
+        }
+        grupoCarga.alpha = 1f;
+        while (Time.realtimeSinceStartup - inicio < 4.65f) yield return null;
+        float salida = Time.realtimeSinceStartup;
+        while (Time.realtimeSinceStartup - salida < 0.35f)
+        {
+            grupoCarga.alpha = 1f - Mathf.Clamp01((Time.realtimeSinceStartup - salida) / 0.35f);
+            yield return null;
+        }
+        grupoCarga.alpha = 0f;
+        heliceCarga = null;
+        grupoCarga = null;
+        yield return SceneManager.UnloadSceneAsync(escenaCargaSiguienteNivel);
+        Time.timeScale = 1f;
+        transicionCargaActiva = false;
+        if (nivel >= 10) yield break;
+        HangarDoorTransition.OmitirAperturaEnSiguienteEscena();
+        SceneManager.LoadScene("Nivel_" + (nivel + 1).ToString("00"));
+    }
+
     void AlFallar(MotivoDerrota motivo)
     {
-        tiempoResultado = Time.unscaledTime + retrasoResultado;
+        derrotaPendiente = true;
+        tiempoResultado = Time.unscaledTime + Mathf.Max(0f, retrasoDerrota);
         txtResultadoTitulo.text = "MISIÓN FALLIDA";
         txtResultadoTitulo.color = new Color(0.55f, 0.1f, 0.08f, 1f);
         string causa;
@@ -262,18 +366,18 @@ public class HudDeJuego : MonoBehaviour
         txtResultadoTeclas.text = "[ R ] Reintentar     [ M ] Menú";
         filaEstrellas.SetActive(false);
         capaResultado.SetActive(false);
+        capaPausa.SetActive(false);
+        if (panelAyuda != null) panelAyuda.SetActive(false);
+        if (sugerenciaAyuda != null) sugerenciaAyuda.SetActive(false);
         Time.timeScale = 0f;
-        if (!falloSceneLoaded && !string.IsNullOrEmpty(escenaNivelFallido))
-        {
-            SceneManager.LoadScene(escenaNivelFallido, LoadSceneMode.Additive);
-            falloSceneLoaded = true;
-        }
     }
 
     // =================================================================== bucle
     void Update()
     {
         ManejarTeclas();
+        if (transicionCargaActiva && heliceCarga != null)
+            heliceCarga.Rotate(0f, 0f, -360f * Time.unscaledDeltaTime);
 
         float dt = Time.unscaledDeltaTime;
         GestorDeNivel gestor = GestorDeNivel.Instancia;
@@ -330,16 +434,33 @@ public class HudDeJuego : MonoBehaviour
                 grupoAyuda.alpha = Mathf.Clamp01(restante / 1.5f);
         }
 
-        if (!falloSceneLoaded && tiempoResultado > 0f && Time.unscaledTime >= tiempoResultado && !capaResultado.activeSelf)
+        if (tiempoResultado > 0f && Time.unscaledTime >= tiempoResultado && !capaResultado.activeSelf)
         {
-            capaResultado.SetActive(true);
-            inicioEstrellas = Time.unscaledTime;
             capaPausa.SetActive(false);
+            if (derrotaPendiente)
+            {
+                tiempoResultado = -1f;
+                derrotaPendiente = false;
+                if (!CargarEscenaNivelFallido()) capaResultado.SetActive(true);
+            }
+            else if (nivelCompletado && !transicionCargaIniciada)
+            {
+                tiempoResultado = -1f;
+                transicionCargaIniciada = true;
+                StartCoroutine(MostrarDiarioYAvanzarNivel());
+            }
+            else if (!falloSceneLoaded)
+            {
+                capaResultado.SetActive(true);
+                inicioEstrellas = Time.unscaledTime;
+            }
         }
     }
 
     void ManejarTeclas()
     {
+        if (nivelCompletado || transicionCargaActiva) return;
+
         // La segunda oportunidad controla Time.timeScale: aquí Esc no puede pausar.
         if (SegundaOportunidad.EnCurso)
             return;
@@ -428,6 +549,24 @@ public class HudDeJuego : MonoBehaviour
         if (escena.IsValid() && escena.isLoaded)
             SceneManager.UnloadSceneAsync(escena);
         falloSceneLoaded = false;
+    }
+
+
+    bool CargarEscenaNivelFallido()
+    {
+        if (falloSceneLoaded) return true;
+        if (string.IsNullOrEmpty(escenaNivelFallido)) return false;
+        Scene existente = SceneManager.GetSceneByName(escenaNivelFallido);
+        if (existente.IsValid() && existente.isLoaded)
+        {
+            falloSceneLoaded = true;
+            return true;
+        }
+        AsyncOperation carga = SceneManager.LoadSceneAsync(escenaNivelFallido, LoadSceneMode.Additive);
+        falloSceneLoaded = carga != null;
+        if (carga == null)
+            Debug.LogError("No se pudo iniciar la carga de la escena de derrota '" + escenaNivelFallido + "'.", this);
+        return falloSceneLoaded;
     }
 
     static bool Parpadeo(float hz) { return Mathf.Sin(Time.unscaledTime * hz * Mathf.PI * 2f) > 0f; }

@@ -135,8 +135,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 200}
-  - {fileID: 250}
+  - {fileID: 201}
+  - {fileID: 251}
   m_Father: {fileID: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -181,8 +181,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 6b1f68f976b74b34b9aeac9e7f36c124, type: 3}
   m_EditorClassIdentifier: Assembly-CSharp::NivelFallidoMenuController
-  puertaIzquierda: {fileID: 21300000, guid: 47ea7eff0a014a043affdf871d7c1270, type: 3}
-  puertaDerecha: {fileID: 21300000, guid: 83e8840a8e6f17e4ba847a8641f11f4b, type: 3}
 --- !u!1 &200
 GameObject:
   m_ObjectHideFlags: 0
@@ -190,6 +188,7 @@ GameObject:
   m_Component:
   - component: {fileID: 201}
   - component: {fileID: 202}
+  - component: {fileID: 203}
   m_Name: Fondo_MenuGeneral
   m_IsActive: 1
 --- !u!224 &201
@@ -214,6 +213,14 @@ MonoBehaviour:
   m_RaycastTarget: 0
   m_Sprite: {fileID: 21300000, guid: 575ce4e94c781aa4cbf5b47ebf79744b, type: 3}
   m_Type: 0
+--- !u!222 &203
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200}
+  m_CullTransparentMesh: 1
 --- !u!1 &250
 GameObject:
   m_ObjectHideFlags: 0
@@ -221,6 +228,7 @@ GameObject:
   m_Component:
   - component: {fileID: 251}
   - component: {fileID: 252}
+  - component: {fileID: 253}
   m_Name: Fondo_NivelFallido
   m_IsActive: 1
 --- !u!224 &251
@@ -229,8 +237,8 @@ RectTransform:
   m_GameObject: {fileID: 250}
   m_Children: []
   m_Father: {fileID: 101}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0.48, y: 1}
+  m_AnchorMin: {x: 0.52, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -243,8 +251,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
-  m_Sprite: {fileID: 21300000, guid: 3a142a6f50760904e97e703ca3f270ce, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f13565c1935a4997bd8cc9d81132c8b6, type: 3}
   m_Type: 0
+--- !u!222 &253
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250}
+  m_CullTransparentMesh: 1
 --- !u!1 &500000001
 GameObject:
   m_ObjectHideFlags: 0

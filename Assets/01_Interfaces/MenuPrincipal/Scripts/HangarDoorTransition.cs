@@ -23,9 +23,19 @@ public class HangarDoorTransition : MonoBehaviour
     private string pendingScenePath;
     private string pendingUnloadSceneName;
     private LoadSceneMode pendingLoadMode = LoadSceneMode.Single;
+    private bool pendingQuit;
+    private static bool omitirAperturaSiguienteEscena;
+
+    public static void OmitirAperturaEnSiguienteEscena() { omitirAperturaSiguienteEscena = true; }
 
 private IEnumerator Start()
     {
+        if (omitirAperturaSiguienteEscena)
+        {
+            abrirAlIniciar = false;
+            omitirAperturaSiguienteEscena = false;
+        }
+
         if (leftDoor == null || rightDoor == null)
         {
             Debug.LogError("HangarDoorTransition necesita las dos puertas asignadas.", this);
@@ -43,7 +53,7 @@ private IEnumerator Start()
             float halfWidth = GetHalfWidth();
             leftDoor.anchoredPosition = new Vector2(-halfWidth, 0f);
             rightDoor.anchoredPosition = new Vector2(halfWidth, 0f);
-            if (!string.IsNullOrEmpty(pendingScenePath) || !string.IsNullOrEmpty(pendingUnloadSceneName)) BeginClose();
+            if (!string.IsNullOrEmpty(pendingScenePath) || !string.IsNullOrEmpty(pendingUnloadSceneName) || pendingQuit) BeginClose();
             yield break;
         }
 
@@ -54,7 +64,7 @@ private IEnumerator Start()
         opened = true;
 
         // If the user clicked during the opening animation, close as soon as it finishes.
-        if (!string.IsNullOrEmpty(pendingScenePath))
+        if (!string.IsNullOrEmpty(pendingScenePath) || !string.IsNullOrEmpty(pendingUnloadSceneName) || pendingQuit)
             BeginClose();
     }
 
@@ -64,6 +74,7 @@ public void CloseThenLoadScene(string scenePath)
 
         pendingScenePath = scenePath;
         pendingUnloadSceneName = null;
+        pendingQuit = false;
         pendingLoadMode = LoadSceneMode.Single;
         if (opened)
             BeginClose();
@@ -75,6 +86,7 @@ public void CloseThenLoadScene(string scenePath)
 
         pendingScenePath = scenePath;
         pendingUnloadSceneName = null;
+        pendingQuit = false;
         pendingLoadMode = LoadSceneMode.Additive;
         if (opened) BeginClose();
     }
@@ -85,6 +97,7 @@ public void CloseThenLoadScene(string scenePath)
 
         pendingScenePath = null;
         pendingUnloadSceneName = sceneName;
+        pendingQuit = false;
         if (opened) BeginClose();
     }
 
@@ -100,12 +113,37 @@ public void CloseThenLoadScene(string scenePath)
         if (rightImage != null) rightImage.raycastTarget = false;
     }
 
+    public void AbrirConAnimacion(float delaySeconds = 0f)
+    {
+        if (leftDoor == null || rightDoor == null) return;
+
+        StopAllCoroutines();
+        closing = false;
+        opened = false;
+        leftDoor.anchoredPosition = Vector2.zero;
+        rightDoor.anchoredPosition = Vector2.zero;
+        if (leftImage != null) leftImage.raycastTarget = false;
+        if (rightImage != null) rightImage.raycastTarget = false;
+        StartCoroutine(AbrirConAnimacionRutina(delaySeconds));
+    }
+
+    private IEnumerator AbrirConAnimacionRutina(float delaySeconds)
+    {
+        if (delaySeconds > 0f)
+            yield return new WaitForSecondsRealtime(delaySeconds);
+
+        if (audioMenu != null) audioMenu.AbrirHangar();
+        yield return MoveDoors(-1f, openSeconds);
+        opened = true;
+    }
+
     public void CloseThenQuit()
     {
-        if (!opened || closing) return;
+        if (closing) return;
         pendingScenePath = null;
         pendingUnloadSceneName = null;
-        BeginClose();
+        pendingQuit = true;
+        if (opened) BeginClose();
     }
 
     private void BeginClose()

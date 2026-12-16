@@ -154,7 +154,7 @@ public sealed class PausaMenuController : MonoBehaviour
 
     public void PrepararRegresoDesdeConfiguracion()
     {
-        if (hangarTransition != null) hangarTransition.AbrirSinAnimacion();
+        if (hangarTransition != null) hangarTransition.AbrirConAnimacion(hangarTransition.closeSeconds);
         Time.timeScale = 0f;
     }
 

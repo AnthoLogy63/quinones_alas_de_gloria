@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 public class TransicionFinalNivel10 : MonoBehaviour
 {
     [Tooltip("Segundos entre cruzar la meta y el inicio de la cinemática.")]
-    [Min(0f)] public float retraso = 3f;
+    [Min(0f)] public float retraso = 6f;
 
     [Tooltip("Raíz desactivada con la cámara del video y el panel de homenaje.")]
     public GameObject raizCinematica;

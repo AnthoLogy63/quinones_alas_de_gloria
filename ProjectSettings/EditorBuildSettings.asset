@@ -59,5 +59,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/01_Interfaces/NivelFallido/NivelFallido.unity
     guid: 9f64c5d2f7f34e9b8e55c81b3f3ed021
+  - enabled: 1
+    path: Assets/01_Interfaces/NivelCompletado/PantallaCargaSiguienteNivel.unity
+    guid: 896c37ad0a3f5e14db741bd2753cd3b4
+  - enabled: 1
+    path: Assets/02_Niveles/Nivel_08/Nivel_08.unity
+    guid: ac38656601f4dc748b765c9b7d642730
+  - enabled: 1
+    path: Assets/02_Niveles/Nivel_09/Nivel_09.unity
+    guid: a1b7fdb399099e84c8e9fc8b53e0ffe1
+  - enabled: 1
+    path: Assets/02_Niveles/Nivel_10/Nivel_10.unity
+    guid: e0486dd971753c74fa86738a7367a65d
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

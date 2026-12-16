@@ -166,7 +166,10 @@ public class GestorDeNivel : MonoBehaviour
         int actual = ProgresoEstrellas.NivelActual();
         string siguiente = actual > 0 ? $"Nivel_{actual + 1:00}" : null;
         if (siguiente != null && Application.CanStreamedLevelBeLoaded(siguiente))
+        {
+            HangarDoorTransition.OmitirAperturaEnSiguienteEscena();
             SceneManager.LoadScene(siguiente);
+        }
         else if (Application.CanStreamedLevelBeLoaded("MenuPrincipal"))
             SceneManager.LoadScene("MenuPrincipal");
         else
