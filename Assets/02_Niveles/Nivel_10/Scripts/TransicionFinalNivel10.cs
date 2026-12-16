@@ -44,6 +44,8 @@ public class TransicionFinalNivel10 : MonoBehaviour
     private IEnumerator Reproducir()
     {
         yield return new WaitForSecondsRealtime(retraso);
+        while (HudDeJuego.PantallaDiarioActiva)
+            yield return null;
 
         OcultarHud();
         SilenciarNivel();

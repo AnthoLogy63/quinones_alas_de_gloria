@@ -17,6 +17,8 @@ using UnityEngine.UI;
 [DisallowMultipleComponent]
 public class HudDeJuego : MonoBehaviour
 {
+    public static bool PantallaDiarioActiva { get; private set; }
+
     [Header("Opciones")]
     public string escenaMenu = "MenuPrincipal";
     [Tooltip("Escena overlay que se carga al pausar dentro de un nivel.")]
@@ -263,12 +265,14 @@ public class HudDeJuego : MonoBehaviour
     private IEnumerator MostrarDiarioYAvanzarNivel()
     {
         transicionCargaActiva = true;
+        PantallaDiarioActiva = true;
         Time.timeScale = 0f;
         AsyncOperation carga = SceneManager.LoadSceneAsync(escenaCargaSiguienteNivel, LoadSceneMode.Additive);
         if (carga == null)
         {
             Debug.LogError("No se pudo cargar la pantalla del diario: " + escenaCargaSiguienteNivel);
             transicionCargaActiva = false;
+            PantallaDiarioActiva = false;
             Time.timeScale = 1f;
             yield break;
         }
@@ -282,6 +286,7 @@ public class HudDeJuego : MonoBehaviour
             Debug.LogError("La escena del diario no tiene su Canvas principal.");
             SceneManager.UnloadSceneAsync(escenaCargaSiguienteNivel);
             transicionCargaActiva = false;
+            PantallaDiarioActiva = false;
             Time.timeScale = 1f;
             yield break;
         }
@@ -290,6 +295,27 @@ public class HudDeJuego : MonoBehaviour
         Text texto = raizCarga.transform.Find("TextoDiario").GetComponent<Text>();
         heliceCarga = raizCarga.transform.Find("HeliceCarga").GetComponent<RectTransform>();
         grupoCarga = raizCarga.GetComponent<CanvasGroup>();
+        GameObject continuarGo = new GameObject("TextoContinuar", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+        continuarGo.transform.SetParent(raizCarga.transform, false);
+        RectTransform continuarRect = continuarGo.GetComponent<RectTransform>();
+        continuarRect.anchorMin = Vector2.zero;
+        continuarRect.anchorMax = Vector2.zero;
+        continuarRect.pivot = Vector2.zero;
+        continuarRect.anchoredPosition = new Vector2(90f, 75f);
+        continuarRect.sizeDelta = new Vector2(720f, 54f);
+        Text textoContinuar = continuarGo.GetComponent<Text>();
+        textoContinuar.font = texto.font;
+        textoContinuar.fontSize = 24;
+        textoContinuar.fontStyle = FontStyle.Bold;
+        textoContinuar.color = Color.white;
+        textoContinuar.alignment = TextAnchor.MiddleLeft;
+        textoContinuar.horizontalOverflow = HorizontalWrapMode.Wrap;
+        textoContinuar.verticalOverflow = VerticalWrapMode.Overflow;
+        textoContinuar.text = "PRESIONA CUALQUIER TECLA PARA CONTINUAR";
+        textoContinuar.raycastTarget = false;
+        Outline bordeContinuar = continuarGo.AddComponent<Outline>();
+        bordeContinuar.effectColor = new Color(0f, 0f, 0f, 0.85f);
+        bordeContinuar.effectDistance = new Vector2(2f, -2f);
         string[] titulos = {
             "NIVEL 1 · ALAS DE UN SUEÑO", "NIVEL 2 · EL LLAMADO DE LOS CIELOS",
             "NIVEL 3 · DESAFIANDO AL CIELO", "NIVEL 4 · ALAS DE ACERO",
@@ -318,6 +344,7 @@ public class HudDeJuego : MonoBehaviour
             Debug.LogError("No se reconoció el número del nivel: " + nombreNivel);
             SceneManager.UnloadSceneAsync(escenaCargaSiguienteNivel);
             transicionCargaActiva = false;
+            PantallaDiarioActiva = false;
             Time.timeScale = 1f;
             yield break;
         }
@@ -325,13 +352,17 @@ public class HudDeJuego : MonoBehaviour
         titulo.text = titulos[nivel - 1];
         texto.text = "«" + diarios[nivel - 1] + "»";
         float inicio = Time.realtimeSinceStartup;
-        while (Time.realtimeSinceStartup - inicio < 0.45f)
+        const float duracionAparicion = 4f;
+        while (Time.realtimeSinceStartup - inicio < duracionAparicion)
         {
-            grupoCarga.alpha = Mathf.Clamp01((Time.realtimeSinceStartup - inicio) / 0.45f);
+            grupoCarga.alpha = Mathf.Clamp01((Time.realtimeSinceStartup - inicio) / duracionAparicion);
             yield return null;
         }
         grupoCarga.alpha = 1f;
-        while (Time.realtimeSinceStartup - inicio < 4.65f) yield return null;
+
+        while (!Input.anyKeyDown)
+            yield return null;
+
         float salida = Time.realtimeSinceStartup;
         while (Time.realtimeSinceStartup - salida < 0.35f)
         {
@@ -344,6 +375,7 @@ public class HudDeJuego : MonoBehaviour
         yield return SceneManager.UnloadSceneAsync(escenaCargaSiguienteNivel);
         Time.timeScale = 1f;
         transicionCargaActiva = false;
+        PantallaDiarioActiva = false;
         if (nivel >= 10) yield break;
         HangarDoorTransition.OmitirAperturaEnSiguienteEscena();
         SceneManager.LoadScene("Nivel_" + (nivel + 1).ToString("00"));
