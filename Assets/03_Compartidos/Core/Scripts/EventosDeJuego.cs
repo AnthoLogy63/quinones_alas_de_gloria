@@ -13,6 +13,10 @@ public struct ResultadoNivel
     public int colisiones;
     public float combustibleSobrante;
     public int puntos;
+    public int coleccionables;
+    public int coleccionablesTotal;
+    public int estrellas;         // ganadas en esta partida
+    public int mejorEstrellas;    // mejor marca guardada del nivel
 }
 
 /// <summary>
@@ -45,6 +49,7 @@ public static class EventosDeJuego
     public static event Action<string> AcrobaciaRechazada;         // motivo
     public static event Action<int> PuntosCambiados;                // total
     public static event Action<string, int, int> PuntosGanados;     // concepto, puntos, combo
+    public static event Action<int, int> ColeccionablesCambiados;   // recogidos, total del nivel
 
     // Segunda oportunidad (cabina en primera persona)
     public static event Action SegundaOportunidadIniciada;
@@ -67,6 +72,7 @@ public static class EventosDeJuego
     public static void RaiseAcrobaciaRechazada(string motivo) => AcrobaciaRechazada?.Invoke(motivo);
     public static void RaisePuntos(int total) => PuntosCambiados?.Invoke(total);
     public static void RaisePuntosGanados(string concepto, int puntos, int combo) => PuntosGanados?.Invoke(concepto, puntos, combo);
+    public static void RaiseColeccionables(int recogidos, int total) => ColeccionablesCambiados?.Invoke(recogidos, total);
     public static void RaiseSegundaOportunidadIniciada() => SegundaOportunidadIniciada?.Invoke();
     public static void RaiseSegundaOportunidadProgreso(float progreso) => SegundaOportunidadProgreso?.Invoke(progreso);
     public static void RaiseSegundaOportunidadTerminada(bool salvado) => SegundaOportunidadTerminada?.Invoke(salvado);

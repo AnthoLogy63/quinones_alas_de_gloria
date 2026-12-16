@@ -59,6 +59,7 @@ public class HudDeJuego : MonoBehaviour
     // ---------------------------------------------------------------- UI
     private Font fuente;
     private Sprite spPanel, spBarra, spCirculo, spAro, spPergamino, spViñeta, spCristal;
+    private Sprite spEstrella;
     private Sprite spPlaca, spTecla, spCuero, spPuntadaH, spPuntadaV, spBrillo, spTriangulo;
     private RectTransform raiz;
 
@@ -67,6 +68,14 @@ public class HudDeJuego : MonoBehaviour
     private Text txtCombustible, txtPotencia, txtPuntaje, txtVelocidad, txtAltura, txtCabeceo;
     private Text txtAviso, txtMeta, txtPorcentaje, txtCombo, txtMandos;
     private GameObject panelCombo;
+    private GameObject filaEstrellas;
+    private Image[] estrellasResultado;
+    private int estrellasGanadas;
+    private float inicioEstrellas = -1f;
+    private Image[] medallas;
+    private Text txtMedallas;
+    private int medallasRecogidas, medallasTotal;
+    private float pulsoMedalla = -1f;
     private RectTransform rellenoCombo;
     private GameObject panelAyuda, sugerenciaAyuda;
     private CanvasGroup grupoAyuda;
@@ -104,6 +113,7 @@ public class HudDeJuego : MonoBehaviour
         ConstruirProgreso();
         ConstruirAvisoCentral();
         ConstruirCombo();
+        ConstruirMedallas();
         ConstruirCombustibleYPotencia();
         ConstruirInstrumentos();
         ConstruirAvisosFlotantes();
@@ -123,6 +133,7 @@ public class HudDeJuego : MonoBehaviour
         EventosDeJuego.PuntosCambiados += AlCambiarPuntos;
         EventosDeJuego.PuntosGanados += AlGanarPuntos;
         EventosDeJuego.AcrobaciaRechazada += AlRechazarAcrobacia;
+        EventosDeJuego.ColeccionablesCambiados += AlCambiarMedallas;
     }
 
     void OnDisable()
@@ -137,6 +148,7 @@ public class HudDeJuego : MonoBehaviour
         EventosDeJuego.PuntosCambiados -= AlCambiarPuntos;
         EventosDeJuego.PuntosGanados -= AlGanarPuntos;
         EventosDeJuego.AcrobaciaRechazada -= AlRechazarAcrobacia;
+        EventosDeJuego.ColeccionablesCambiados -= AlCambiarMedallas;
         if (pausado)
             Time.timeScale = 1f;
         CerrarEscenaPausa();
@@ -210,6 +222,14 @@ public class HudDeJuego : MonoBehaviour
 
     void AlRechazarAcrobacia(string motivo) { MostrarAviso(motivo, Rojo); }
 
+    void AlCambiarMedallas(int recogidas, int total)
+    {
+        if (recogidas > medallasRecogidas)
+            pulsoMedalla = Time.unscaledTime;
+        medallasRecogidas = recogidas;
+        medallasTotal = total;
+    }
+
     void AlCompletar(ResultadoNivel r)
     {
         tiempoResultado = Time.unscaledTime + retrasoResultado;
@@ -217,10 +237,13 @@ public class HudDeJuego : MonoBehaviour
         txtResultadoTitulo.color = Tinta;
         txtResultadoCuerpo.text =
             $"Puntos:  {r.puntos:N0}\n" +
+            $"Medallas:  {r.coleccionables} de {r.coleccionablesTotal}\n" +
             $"Integridad del avión:  {r.puntaje:0}%\n" +
             $"Impactos recibidos:  {r.colisiones} de {colisionesMax}\n" +
             $"Combustible sobrante:  {r.combustibleSobrante:0.0}";
         txtResultadoTeclas.text = "[ Enter ] Siguiente nivel     [ R ] Repetir     [ M ] Menú";
+        estrellasGanadas = r.estrellas;
+        filaEstrellas.SetActive(true);
     }
 
     void AlFallar(MotivoDerrota motivo)
@@ -235,8 +258,9 @@ public class HudDeJuego : MonoBehaviour
             case MotivoDerrota.SinCombustible: causa = "Te quedaste sin combustible."; break;
             default: causa = "Saliste de la zona de vuelo."; break;
         }
-        txtResultadoCuerpo.text = $"{causa}\n\nPuntos:  {puntos:N0}\nImpactos:  {colisiones} de {colisionesMax}";
+        txtResultadoCuerpo.text = $"{causa}\n\nPuntos:  {puntos:N0}\nMedallas:  {medallasRecogidas} de {medallasTotal}\nImpactos:  {colisiones} de {colisionesMax}";
         txtResultadoTeclas.text = "[ R ] Reintentar     [ M ] Menú";
+        filaEstrellas.SetActive(false);
         capaResultado.SetActive(false);
         Time.timeScale = 0f;
         if (!falloSceneLoaded && !string.IsNullOrEmpty(escenaNivelFallido))
@@ -279,6 +303,8 @@ public class HudDeJuego : MonoBehaviour
         txtPorcentaje.color = puntaje > 50f ? Crema : (puntaje > 25f ? Ambar : Rojo);
 
         ActualizarCombo();
+        ActualizarMedallas();
+        ActualizarEstrellasResultado();
 
         if (control != null)
             ActualizarInstrumentos(dt);
@@ -307,6 +333,7 @@ public class HudDeJuego : MonoBehaviour
         if (!falloSceneLoaded && tiempoResultado > 0f && Time.unscaledTime >= tiempoResultado && !capaResultado.activeSelf)
         {
             capaResultado.SetActive(true);
+            inicioEstrellas = Time.unscaledTime;
             capaPausa.SetActive(false);
         }
     }
@@ -645,6 +672,56 @@ public class HudDeJuego : MonoBehaviour
         rel.sprite = spBarra; rel.type = Image.Type.Sliced; rel.color = Ambar;
         BrilloDeBarra(rellenoCombo);
         panelCombo.SetActive(false);
+    }
+
+    void ConstruirMedallas()
+    {
+        RectTransform p = Panel(raiz, "Panel_Medallas", new Vector2(0.5f, 1f), new Vector2(0f, -112f), new Vector2(390f, 56f));
+        Etiqueta(p, "MEDALLAS", new Vector2(22f, -15f), new Vector2(120f, 26f), TextAnchor.UpperLeft);
+        medallas = new Image[ColeccionablesDeNivel.Cantidad];
+        for (int i = 0; i < medallas.Length; i++)
+        {
+            RectTransform r = Rect(p, "Medalla_" + i, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(0.5f, 0.5f));
+            r.anchoredPosition = new Vector2(-176f + i * 42f, 0f);
+            r.sizeDelta = new Vector2(34f, 34f);
+            Image borde = r.gameObject.AddComponent<Image>();
+            borde.sprite = spCirculo; borde.color = LatonOscuro;
+            RectTransform c = Rect(r, "Centro", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f));
+            c.sizeDelta = new Vector2(24f, 24f);
+            Image centro = c.gameObject.AddComponent<Image>();
+            centro.sprite = spCirculo; centro.color = new Color(0.07f, 0.08f, 0.05f, 1f);
+            medallas[i] = centro;
+        }
+        txtMedallas = Texto(p, "0/3", 24, Crema, TextAnchor.MiddleRight, new Vector2(-20f, 0f), new Vector2(60f, 34f), new Vector2(1f, 0.5f));
+        Sombra(txtMedallas);
+    }
+
+    void ActualizarEstrellasResultado()
+    {
+        if (!filaEstrellas.activeInHierarchy || inicioEstrellas < 0f)
+            return;
+        for (int i = 0; i < estrellasResultado.Length; i++)
+        {
+            float p = Mathf.Clamp01((Time.unscaledTime - inicioEstrellas - 0.25f - i * 0.4f) / 0.35f);
+            bool ganada = i < estrellasGanadas;
+            // Rebote al aparecer: pasa de 0 a 1,25 y se asienta en 1
+            float escala = p < 0.7f ? Mathf.Lerp(0f, 1.25f, p / 0.7f) : Mathf.Lerp(1.25f, 1f, (p - 0.7f) / 0.3f);
+            estrellasResultado[i].transform.localScale = Vector3.one * escala;
+            estrellasResultado[i].color = ganada ? Ambar : new Color(0.45f, 0.36f, 0.24f, 0.55f);
+        }
+    }
+
+    void ActualizarMedallas()
+    {
+        txtMedallas.text = medallasRecogidas + "/" + Mathf.Max(medallasTotal, medallas.Length);
+        float pulso = pulsoMedalla >= 0f ? Mathf.Clamp01((Time.unscaledTime - pulsoMedalla) / 0.6f) : 1f;
+        for (int i = 0; i < medallas.Length; i++)
+        {
+            bool tiene = i < medallasRecogidas;
+            medallas[i].color = tiene ? Ambar : new Color(0.07f, 0.08f, 0.05f, 1f);
+            bool ultima = i == medallasRecogidas - 1;
+            medallas[i].transform.parent.localScale = Vector3.one * (tiene && ultima ? 1f + 0.5f * Mathf.Sin(pulso * Mathf.PI) : 1f);
+        }
     }
 
     void ConstruirAvisoCentral()
@@ -1015,10 +1092,29 @@ public class HudDeJuego : MonoBehaviour
 
         // Resultado
         capaResultado = Capa("Capa_Resultado", 0.6f);
-        RectTransform rp = Tarjeta(capaResultado.GetComponent<RectTransform>(), new Vector2(760f, 400f));
+        RectTransform rp = Tarjeta(capaResultado.GetComponent<RectTransform>(), new Vector2(760f, 490f));
         txtResultadoTitulo = Texto(rp, "", 58, Tinta, TextAnchor.UpperCenter, new Vector2(0f, -36f), new Vector2(700f, 76f), new Vector2(0.5f, 1f));
         txtResultadoCuerpo = Texto(rp, "", 30, Tinta, TextAnchor.UpperCenter, new Vector2(0f, -140f), new Vector2(700f, 190f), new Vector2(0.5f, 1f));
         txtResultadoTeclas = Texto(rp, "", 24, Cuero, TextAnchor.LowerCenter, new Vector2(0f, 38f), new Vector2(720f, 40f), new Vector2(0.5f, 0f));
+        // Estrellas ganadas (una por medalla)
+        RectTransform fila = Rect(rp, "Estrellas", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f));
+        fila.anchoredPosition = new Vector2(0f, -336f);
+        fila.sizeDelta = new Vector2(300f, 80f);
+        filaEstrellas = fila.gameObject;
+        estrellasResultado = new Image[ProgresoEstrellas.Maximo];
+        for (int i = 0; i < estrellasResultado.Length; i++)
+        {
+            RectTransform e = Rect(fila, "Estrella_" + i, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f));
+            e.anchoredPosition = new Vector2((i - 1) * 96f, 0f);
+            e.sizeDelta = new Vector2(76f, 76f);
+            Image im = e.gameObject.AddComponent<Image>();
+            im.sprite = spEstrella; im.raycastTarget = false;
+            Shadow sh = e.gameObject.AddComponent<Shadow>();
+            sh.effectColor = new Color(0f, 0f, 0f, 0.35f);
+            sh.effectDistance = new Vector2(0f, -4f);
+            estrellasResultado[i] = im;
+        }
+        filaEstrellas.SetActive(false);
         capaResultado.SetActive(false);
     }
 
@@ -1174,6 +1270,7 @@ public class HudDeJuego : MonoBehaviour
         spPuntadaV = Puntada(false);
         spBrillo = Brillo(128);
         spTriangulo = Triangulo(32);
+        spEstrella = Estrella(96);
         spViñeta = Viñeta(128);
         spCristal = Cristal(128);
     }
@@ -1271,6 +1368,40 @@ public class HudDeJuego : MonoBehaviour
                 float dx = Mathf.Abs((x + 0.5f) / tam - 0.5f);
                 float cobertura = Mathf.Clamp01((mitad - dx) * tam * 0.9f + 0.5f);
                 pix[y * tam + x] = new Color(1f, 1f, 1f, alto > 0.04f && alto < 0.96f ? cobertura : 0f);
+            }
+        tex.SetPixels(pix);
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, tam, tam), new Vector2(0.5f, 0.5f), 100f);
+    }
+
+    /// <summary>Estrella de 5 puntas con bordes suavizados.</summary>
+    static Sprite Estrella(int tam)
+    {
+        Texture2D tex = new Texture2D(tam, tam, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+        Vector2[] v = new Vector2[10];
+        for (int i = 0; i < 10; i++)
+        {
+            float ang = Mathf.PI / 2f + i * Mathf.PI / 5f;
+            float rad = (i % 2 == 0 ? 0.46f : 0.19f) * tam;
+            v[i] = new Vector2(tam * 0.5f + Mathf.Cos(ang) * rad, tam * 0.5f + Mathf.Sin(ang) * rad - tam * 0.02f);
+        }
+        Color[] pix = new Color[tam * tam];
+        for (int y = 0; y < tam; y++)
+            for (int x = 0; x < tam; x++)
+            {
+                Vector2 p = new Vector2(x + 0.5f, y + 0.5f);
+                bool dentro = false;
+                float minD = float.MaxValue;
+                for (int i = 0, j = 9; i < 10; j = i++)
+                {
+                    if ((v[i].y > p.y) != (v[j].y > p.y) && p.x < (v[j].x - v[i].x) * (p.y - v[i].y) / (v[j].y - v[i].y) + v[i].x)
+                        dentro = !dentro;
+                    Vector2 ab = v[j] - v[i];
+                    float t = Mathf.Clamp01(Vector2.Dot(p - v[i], ab) / ab.sqrMagnitude);
+                    minD = Mathf.Min(minD, Vector2.Distance(p, v[i] + ab * t));
+                }
+                float cobertura = Mathf.Clamp01((dentro ? 1f : -1f) * minD + 0.5f);
+                pix[y * tam + x] = new Color(1f, 1f, 1f, cobertura);
             }
         tex.SetPixels(pix);
         tex.Apply();

@@ -32,5 +32,5 @@ MonoBehaviour:
     La secuencia jugable es una interpretaci\xF3n narrativa del traslado y no una
     reconstrucci\xF3n exacta de cada movimiento de la escuadrilla."
   fraseConmemorativa: "\xABHay vuelos que ponen a prueba el destino y el deber.\xBB"
-  imagenPreview: {fileID: 0}
+  imagenPreview: {fileID: 21300000, guid: 5c7e1a904b2d4f6a8e3b0c9d1f2a4009, type: 3}
   estrellasObtenidas: 0

@@ -89,6 +89,15 @@ public class PuntosNave : MonoBehaviour
 
     void AlRecolectar(GameObject objeto)
     {
+        // Las medallas dan sus propios puntos, y cuentan para el combo sin multiplicarse.
+        Coleccionable medalla = objeto != null ? objeto.GetComponent<Coleccionable>() : null;
+        if (medalla != null)
+        {
+            Encadenar();
+            Sumar("MEDALLA " + medalla.numero + "/" + ColeccionablesDeNivel.Cantidad, medalla.puntos);
+            return;
+        }
+
         Total += puntosRecolectable;
         EventosDeJuego.RaisePuntos(Total);
     }

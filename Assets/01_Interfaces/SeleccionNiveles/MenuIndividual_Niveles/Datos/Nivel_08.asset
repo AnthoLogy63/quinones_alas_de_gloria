@@ -30,5 +30,5 @@ MonoBehaviour:
     jugador se prepara para el desenlace hist\xF3rico que inspira la \xFAltima parte
     del videojuego, sin presentar los acontecimientos ficticios como hechos documentados."
   fraseConmemorativa: "\xABLa grandeza se revela cuando el deber exige m\xE1s.\xBB"
-  imagenPreview: {fileID: 0}
+  imagenPreview: {fileID: 21300000, guid: 5c7e1a904b2d4f6a8e3b0c9d1f2a4008, type: 3}
   estrellasObtenidas: 0

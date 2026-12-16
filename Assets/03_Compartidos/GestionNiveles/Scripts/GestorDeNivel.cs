@@ -62,6 +62,15 @@ public class GestorDeNivel : MonoBehaviour
         }
 
         nave.Inicializar(reglas, ProgresoJugador.CombustibleInicialDeNivel(reglas));
+
+        // Todo nivel lleva 3 medallas y HUD, aunque la escena no los traiga.
+        ColeccionablesDeNivel medallas = FindFirstObjectByType<ColeccionablesDeNivel>();
+        if (medallas == null)
+            medallas = gameObject.AddComponent<ColeccionablesDeNivel>();
+        medallas.Colocar(nave);
+        if (FindFirstObjectByType<HudDeJuego>() == null)
+            gameObject.AddComponent<HudDeJuego>();
+
         Estado = EstadoNivel.Jugando;
         EventosDeJuego.RaiseNivelIniciado();
     }
@@ -119,15 +128,20 @@ public class GestorDeNivel : MonoBehaviour
         Estado = EstadoNivel.Completado;
         nave.Detener();
 
-        UltimoResultado = new ResultadoNivel
+        ResultadoNivel resultado = new ResultadoNivel
         {
             puntaje = nave.Puntaje.Actual,
             colisiones = nave.Colisiones.Actuales,
             combustibleSobrante = nave.Combustible.Actual,
-            puntos = nave.Puntos != null ? nave.Puntos.Total : 0
+            puntos = nave.Puntos != null ? nave.Puntos.Total : 0,
+            coleccionables = ColeccionablesDeNivel.Instancia != null ? ColeccionablesDeNivel.Instancia.Recogidas : 0,
+            coleccionablesTotal = ColeccionablesDeNivel.Instancia != null ? ColeccionablesDeNivel.Instancia.Total : 0
         };
-        ProgresoJugador.GuardarSobrante(UltimoResultado.combustibleSobrante);
-        EventosDeJuego.RaiseNivelCompletado(UltimoResultado);
+        resultado.estrellas = ProgresoEstrellas.Calcular(resultado.coleccionables);
+        resultado.mejorEstrellas = ProgresoEstrellas.Guardar(ProgresoEstrellas.NivelActual(), resultado.estrellas);
+        UltimoResultado = resultado;
+        ProgresoJugador.GuardarSobrante(resultado.combustibleSobrante);
+        EventosDeJuego.RaiseNivelCompletado(resultado);
     }
 
     public void Fallar(MotivoDerrota motivo)
@@ -146,11 +160,15 @@ public class GestorDeNivel : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
+    /// <summary>Carga el nivel con el número siguiente (Nivel_03 → Nivel_04). Si no hay, vuelve al menú.</summary>
     public void SiguienteNivel()
     {
-        int siguiente = SceneManager.GetActiveScene().buildIndex + 1;
-        if (siguiente < SceneManager.sceneCountInBuildSettings)
+        int actual = ProgresoEstrellas.NivelActual();
+        string siguiente = actual > 0 ? $"Nivel_{actual + 1:00}" : null;
+        if (siguiente != null && Application.CanStreamedLevelBeLoaded(siguiente))
             SceneManager.LoadScene(siguiente);
+        else if (Application.CanStreamedLevelBeLoaded("MenuPrincipal"))
+            SceneManager.LoadScene("MenuPrincipal");
         else
             Debug.Log("No hay más niveles en Build Settings.");
     }

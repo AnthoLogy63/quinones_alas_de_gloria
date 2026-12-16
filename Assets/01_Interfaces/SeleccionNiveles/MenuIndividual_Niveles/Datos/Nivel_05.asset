@@ -34,5 +34,5 @@ MonoBehaviour:
     de reconocimiento fotogr\xE1fico no confirmada."
   fraseConmemorativa: "\xABServir al Per\xFA tambi\xE9n exige observar, prevenir
     y proteger.\xBB"
-  imagenPreview: {fileID: 0}
+  imagenPreview: {fileID: 21300000, guid: 5c7e1a904b2d4f6a8e3b0c9d1f2a4005, type: 3}
   estrellasObtenidas: 0

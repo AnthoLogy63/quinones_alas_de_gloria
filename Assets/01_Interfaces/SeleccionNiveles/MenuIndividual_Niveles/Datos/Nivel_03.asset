@@ -31,5 +31,5 @@ MonoBehaviour:
     constante y la confianza adquirida durante a\xF1os de instrucci\xF3n. El nivel
     toma como inspiraci\xF3n aquella demostraci\xF3n de destreza a\xE9rea de 1939."
   fraseConmemorativa: "\xABEl valor tambi\xE9n se demuestra dominando el cielo.\xBB"
-  imagenPreview: {fileID: 0}
+  imagenPreview: {fileID: 21300000, guid: 5c7e1a904b2d4f6a8e3b0c9d1f2a4003, type: 3}
   estrellasObtenidas: 0

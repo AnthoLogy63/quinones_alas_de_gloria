@@ -120,7 +120,7 @@ public class AudioDeNivel : MonoBehaviour
 
     void AlRecolectar(GameObject objeto)
     {
-        if (!terminado && objeto != null && objeto.GetComponent<RecolectableCombustible>() != null)
+        if (!terminado && objeto != null && (objeto.GetComponent<RecolectableCombustible>() != null || objeto.GetComponent<Coleccionable>() != null))
             Reproducir(recogerCombustible);
     }
 
